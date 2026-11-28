@@ -4,7 +4,7 @@ SantalSabad SEO update (Hark)
 Kya badla:
 1. Ab SABHI 28,790 shabdon ka apna page hai (pehle sirf 3,975 ka tha).
    URL wahi hain: https://santalsabad.pages.dev/w/<shabd>.html
-2. Page par ab JavaScript redirect NAHI hai. Google ko poora arth, Ol Chiki,
+2. Page par ab JavaScript redirect NAHI hai. Google ko poora arth,
    shabd-bhed, udaharan aur mool (origin) dikhega. Neeche "ऐप में पूरा देखें" button hai.
 3. Title mein khaali "()" ab nahi aata.
 4. sitemap.xml mein ab 28,791 URL hain.

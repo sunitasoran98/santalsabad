@@ -12,7 +12,7 @@ function page(slug, e) {
   const hi = [...new Set(e.s.map(s => s.hi).filter(Boolean))].join('; ');
   const en = [...new Set(e.s.map(s => s.en).filter(Boolean))].join('; ');
   const title = hi ? `${w} का हिन्दी अर्थ – Santali to Hindi, English | SantalSabad` : `${w} meaning in English – Santali Dictionary | SantalSabad`;
-  const desc = `संताली शब्द ${e.w}${pr}${e.oc ? ' (' + e.oc + ')' : ''} का अर्थ: ${hi || en}.${hi && en ? ' English: ' + en + '.' : ''} Santali Hindi English Dictionary by BOSC.`.slice(0, 300);
+  const desc = `संताली शब्द ${e.w}${pr} का अर्थ: ${hi || en}.${hi && en ? ' English: ' + en + '.' : ''} Santali Hindi English Dictionary by BOSC.`.slice(0, 300);
   const url = `${SITE}/w/${slug}.html`;
   const app = `/#/word/${encodeURIComponent(e.k)}`;
 
@@ -34,11 +34,11 @@ function page(slug, e) {
 <meta name="theme-color" content="#1f5fae"><link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.json">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <style>
-body{font-family:system-ui,-apple-system,"Noto Sans Devanagari","Noto Sans Ol Chiki",sans-serif;margin:0;background:#f5f8fd;color:#1b2430;line-height:1.6}
+body{font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;margin:0;background:#f5f8fd;color:#1b2430;line-height:1.6}
 header{background:#1f5fae;color:#fff;padding:12px 16px}header a{color:#fff;text-decoration:none;font-weight:700}
 main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
 .card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-h1{margin:0 0 4px;font-size:2rem}.meta{color:#5a6573;margin:0 0 12px}.oc{font-size:1.4rem}
+h1{margin:0 0 4px;font-size:2rem}.meta{color:#5a6573;margin:0 0 12px}
 h2{font-size:1rem;color:#1f5fae;margin:18px 0 4px}ol{padding-left:22px}li p{margin:2px 0}
 blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid #1f5fae;background:#f0f5fc;border-radius:6px}
 .rel{color:#5a6573}.btn{display:inline-block;background:#1f5fae;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;margin-top:16px}
@@ -48,7 +48,7 @@ footer{text-align:center;color:#5a6573;font-size:.85rem;padding:20px}
 <header><a href="/">SantalSabad</a></header>
 <main><article class="card">
 <h1>${esc(w)}</h1>
-<p class="meta">${e.pr ? `उच्चारण: ${esc(e.pr)} · ` : ''}${e.oc ? `<span class="oc" lang="sat-Olck">${esc(e.oc)}</span> · ` : ''}${e.dv ? `${esc(e.dv)} · ` : ''}${e.or ? `मूल: ${esc(e.or)}` : ''}</p>
+<p class="meta">${e.pr ? `उच्चारण: ${esc(e.pr)} · ` : ''}${e.dv ? `${esc(e.dv)} · ` : ''}${e.or ? `मूल: ${esc(e.or)}` : ''}</p>
 ${senses}
 <a class="btn" href="${app}">SantalSabad ऐप में पूरा देखें</a>
 </article>

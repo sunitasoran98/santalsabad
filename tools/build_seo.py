@@ -20,6 +20,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://santalsabad.pages.dev"
 
 
+# Ol Chiki lipi hata di gayi hai: koi bhi U+1C50-U+1C7F akshar data mein nahi aana chahiye
+NO_SCRIPT = re.compile("[\u1c50-\u1c7f]+")
+
+
+def clean(s):
+    s = (s or "").strip()
+    if not NO_SCRIPT.search(s):
+        return s
+    s = NO_SCRIPT.sub("", s)
+    s = re.sub(r",\s*\(", " (", s)
+    s = re.sub(r",\s*$", "", s)
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
 def key(s):
     return (s or "").lower().replace("\u2019", "'").replace("`", "'").strip()
 
@@ -48,18 +62,18 @@ def main():
         if not w:
             continue
         k = key(w)
-        e = words.setdefault(k, {"w": w, "pr": "", "oc": "", "dv": "", "s": []})
-        for f, col in (("pr", "Uchcharan"), ("oc", "Ol Chiki"), ("dv", "Devanagari")):
-            v = (r.get(col) or "").strip()
+        e = words.setdefault(k, {"w": w, "pr": "", "dv": "", "s": []})
+        for f, col in (("pr", "Uchcharan"), ("dv", "Devanagari")):
+            v = clean(r.get(col))
             if v and not e[f]:
                 e[f] = v
         sense = {
-            "p": (r.get("Shabd-bhed") or "").strip(),
-            "hi": (r.get("Hindi") or "").strip(),
-            "en": (r.get("English") or "").strip(),
-            "ex": (r.get("Udaharan (Santali)") or "").strip(),
-            "tr": (r.get("Udaharan ka anuvad") or "").strip(),
-            "rel": (r.get("Sambandhit shabd") or "").strip(),
+            "p": clean(r.get("Shabd-bhed")),
+            "hi": clean(r.get("Hindi")),
+            "en": clean(r.get("English")),
+            "ex": clean(r.get("Udaharan (Santali)")),
+            "tr": clean(r.get("Udaharan ka anuvad")),
+            "rel": clean(r.get("Sambandhit shabd")),
         }
         e["s"].append({a: b for a, b in sense.items() if b})
 

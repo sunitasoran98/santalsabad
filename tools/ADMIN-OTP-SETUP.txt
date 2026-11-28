@@ -1,0 +1,50 @@
+SantalSabad Admin login (Email OTP) – setup
+============================================
+
+Site static hai, isliye OTP email bhejne aur password rakhne ka kaam ek chhota
+Google Apps Script karta hai. Ye sirf EK BAAR karna hai, bosctechedu@gmail.com se.
+
+1. Browser mein bosctechedu@gmail.com se login kijiye aur kholiye:
+      https://script.google.com
+2. "New project" dabaiye. Project ka naam rakhiye: SantalSabad Admin
+3. Wahan jo Code.gs hai, uska sab kuch hata dijiye aur
+   tools/admin-otp-appscript.gs ki poori file copy karke paste kijiye. Save (Ctrl+S).
+4. Upar function list se "authorizeOnce" chuniye aur "Run" dabaiye.
+   Google permission maangega: "Review permissions" > apna account >
+   "Advanced" > "Go to SantalSabad Admin (unsafe)" > "Allow".
+   (Ye aapki apni script hai, isliye ye warning aati hai.)
+   bosctechedu@gmail.com par ek test email aayega.
+5. Upar right mein "Deploy" > "New deployment" > gear icon > "Web app" chuniye:
+      Description:      SantalSabad admin
+      Execute as:       Me (bosctechedu@gmail.com)
+      Who has access:   Anyone
+   "Deploy" dabaiye.
+6. Jo "Web app URL" mile (https://script.google.com/macros/s/..../exec) use copy kijiye.
+7. Ye URL site mein daaliye (koi ek tarika):
+      a) index.html mein ye line dhoondhiye:   const ADMIN_API='';
+         aur URL quotes ke andar daaliye:      const ADMIN_API='https://script.google.com/macros/s/..../exec';
+      ya
+      b) texts.json mein ek line jodiye:       "admin_api": "https://script.google.com/macros/s/..../exec"
+   Phir commit karke push kijiye (push.bat). 1-2 minute mein site update ho jayegi.
+
+Pehli baar login
+----------------
+- Site par 🔒 (Admin) button > "पहली बार सेटअप" > admin email > "OTP भेजें"
+- Email mein aaya 6 ankon ka OTP daaliye (10 minute tak valid)
+- Naya password banaiye (kam se kam 8 akshar). Bas, admin mode chalu.
+
+Aage se
+-------
+- Login: email + password. Login ek baar karne ke baad us device par hamesha bana rehta hai.
+- Password bhool gaye: "पासवर्ड भूल गए?" > email OTP > naya password.
+- Password badalne, reset karne, "सभी डिवाइस से लॉगआउट" ya "पासवर्ड हटाएँ" karne par
+  baaki sab device apne aap logout ho jaate hain.
+- GitHub token wala "Publish" pehle jaisa hi chalta hai (Admin सेटिंग्स > GitHub पब्लिश).
+
+Dhyan dein
+----------
+- Script ki code badalne par: Deploy > Manage deployments > Edit (pencil) >
+  Version: "New version" > Deploy. URL wahi rehta hai.
+- OTP ek ghante mein 5 baar tak aur 1 minute mein 1 baar hi bheja ja sakta hai.
+- 5 baar galat password par login 15 minute ke liye band ho jaata hai.
+- Password script ki "Script Properties" mein sirf hash ke roop mein rehta hai.
