@@ -1273,7 +1273,7 @@ copyright:['कॉपीराइट और लाइसेंस',`<p>साइ
 <p>डेटा या सामग्री का व्यावसायिक उपयोग करना हो तो पहले BOSC से अनुमति लें।</p>`],
 credits:['स्रोत और श्रेय',`<ul><li>स्लाइडर की 372 तस्वीरें: Wikimedia Commons (संताल संस्कृति, बाहा परब, संताल संस्कृति संग्रहालय बिष्णुबाटी आदि श्रेणियाँ), CC BY / CC BY-SA / CC0 / पब्लिक डोमेन। हर फ़ोटो पर फ़ोटोग्राफ़र, लाइसेंस और मूल पेज का लिंक दिया गया है।</li><li>Rev. P. O. Bodding, <i>A Santal Dictionary</i>, 5 खंड (Oslo, 1929–1936), पब्लिक डोमेन; डिजिटल प्रति: National Library of Norway।</li><li>Rev. A. Campbell, <i>A Santali-English Dictionary</i> (1899), पब्लिक डोमेन।</li><li>Wiktionary योगदानकर्ता, kaikki.org द्वारा निकाला गया डेटा (CC BY-SA 4.0)।</li><li>फ़ॉन्ट: DM Serif Display, Open Sans, Noto Sans Devanagari (Google Fonts, SIL Open Font License)।</li><li>होस्टिंग: Cloudflare Pages।</li></ul><p>सभी संताली शब्द असली स्रोतों से लिए गए हैं। सुझाव और सुधार का स्वागत है।</p>`],
 accessibility:['सुगम्यता (Accessibility)',`<p>हम चाहते हैं कि SantalSabad हर किसी के लिए आसान हो।</p><ul><li>मोबाइल, टैबलेट और डेस्कटॉप पर चलता है, और एक बार खुलने के बाद ऑफ़लाइन भी।</li><li>कीबोर्ड से सर्च: लिखिए, ↑ ↓ से चुनिए, Enter दबाइए।</li><li>ब्राउज़र ज़ूम (Ctrl +) से अक्षर बड़े किए जा सकते हैं।</li><li>Home / End बटन से पेज के ऊपर या नीचे तुरंत जाइए।</li></ul><p>कोई दिक्कत हो तो हमें ज़रूर बताइए।</p>`],
-contact:['सम्पर्क (Contact)',`<p><b>BOSC (Baski Online Service Center)</b></p><p data-t="contact_info">गलत अर्थ, नया शब्द या कोई सुझाव भेजने के लिए BOSC से सम्पर्क करें।</p><p>ईमेल: <a href="mailto:bosctechedu@gmail.com">bosctechedu@gmail.com</a></p><p><a href="#/feedback">सुझाव फ़ॉर्म खोलिए →</a></p><p>शब्द भेजते समय रोमन संताली शब्द, हिन्दी अर्थ, अंग्रेज़ी अर्थ और हो सके तो एक उदाहरण वाक्य ज़रूर लिखिए।</p>`]};
+contact:['सम्पर्क (Contact)',`<p><b>BOSC (Baski Online Service Center)</b></p><p data-t="contact_info">गलत अर्थ, नया शब्द या कोई सुझाव भेजने के लिए BOSC से सम्पर्क करें।</p><p>ईमेल: <a href="mailto:dulartolashinfo@gmail.com">dulartolashinfo@gmail.com</a></p><p><a href="#/feedback">सुझाव फ़ॉर्म खोलिए →</a></p><p>शब्द भेजते समय रोमन संताली शब्द, हिन्दी अर्थ, अंग्रेज़ी अर्थ और हो सके तो एक उदाहरण वाक्य ज़रूर लिखिए।</p>`]};
 function legalHTML(v){const [t,b]=LEGAL[v];return `<div class="card lp"><div class="crumb"><a href="#/">Home</a> › ${t}</div><h2 class="dm" style="margin-top:0;font-size:32px">${t}</h2>${b}<p class="upd">Antim badlav: ${UPD}</p></div>`}
 
 /* ===== Advance search ===== */
@@ -1340,8 +1340,8 @@ function aiBind(q){const f=$('#aif');if(!f)return;f.onsubmit=e=>{e.preventDefaul
 
 /* ================= ADMIN / EDIT MODE ================= */
 let EDIT=localStorage.getItem('ss_edit')==='1';
-const OWNER='bosctechedu@gmail.com';
-/* Admin OTP सर्वर: tools/admin-otp-appscript.gs को bosctechedu@gmail.com से Web app डिप्लॉय करके उसका URL यहाँ डालिए (या texts.json में "admin_api")। तरीका: tools/ADMIN-OTP-SETUP.txt */
+const OWNER='dulartolashinfo@gmail.com';
+/* Admin OTP सर्वर: tools/admin-otp-appscript.gs को dulartolashinfo@gmail.com से Web app डिप्लॉय करके उसका URL यहाँ डालिए (या texts.json में "admin_api")। तरीका: tools/ADMIN-OTP-SETUP.txt */
 const ADMIN_API='';
 /* ===== Admin लॉगिन: ईमेल OTP + पासवर्ड (Google Apps Script सर्वर, tools/admin-otp-appscript.gs) ===== */
 const ADMIN_API_URL=()=>EJ_OK()?'emailjs':'';
@@ -1781,7 +1781,7 @@ function openEntry(k,o={}){closeModal();const e=k&&entries[k];const rows=(e?e.ro
  <div class="lft">${e?'<button class="aebtn red aedw">पूरा शब्द हटाएँ</button>':'<span></span>'}<div class="aeact"><button class="aebtn sec aeoff">सिर्फ़ इस डिवाइस पर सेव</button><button class="lok aelive"><span>सेव करें और लाइव करें</span></button></div></div></div>`;
  document.body.appendChild(m);document.body.style.overflow='hidden';aeNum(m);
  const msg=(t,ok)=>{const x=m.querySelector('#aemsg');x.className='aemsg on'+(ok?' ok':'');x.textContent=t};
- const need=()=>{if(isAdmin())return true;msg('सेव करने के लिए पहले Admin लॉगिन कीजिए (bosctechedu@gmail.com)। लॉगिन के बाद फिर से बटन दबाइए।');openLogin();return false};
+ const need=()=>{if(isAdmin())return true;msg('सेव करने के लिए पहले Admin लॉगिन कीजिए (dulartolashinfo@gmail.com)। लॉगिन के बाद फिर से बटन दबाइए।');openLogin();return false};
  const collect=()=>{const M={};m.querySelectorAll('[data-m]').forEach(i=>M[i.dataset.m]=i.value.trim());
   return [...m.querySelectorAll('.aes')].map(d=>{const r={};COLS.forEach(c=>r[c]='');Object.assign(r,M);d.querySelectorAll('[data-c]').forEach(i=>r[i.dataset.c]=i.value.trim());return r}).filter(r=>r.Hindi||r.English||r['Udaharan (Santali)']||r['Shabd-bhed'])};
  const apply=()=>{const nr=collect();if(!nr.length){msg('कम से कम एक अर्थ (हिन्दी या अंग्रेज़ी) भरिए।');return null}if(!nr[0].Shabd){msg('शब्द भरिए।');return null}

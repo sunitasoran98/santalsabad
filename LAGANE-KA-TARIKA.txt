@@ -5,7 +5,8 @@ SantalSabad update v3: EmailJS OTP (28 Nov 2026)
    const EMAILJS={serviceId:'service_abc123',templateId:'template_xyz789',publicKey:'AbCdEf12345'};
 2. Ye index.html repo ke root mein replace kijiye, push.bat chalaiye.
    (Deploy na dikhe to Cloudflare > Deployments > Create deployment > main.)
-3. Site par taala icon > "Pehli baar setup" > OTP bhejein > email ka OTP > naya password.
+3. Admin email ab dulartolashinfo@gmail.com hai (EmailJS mein Gmail service isi se jodiye).
+4. Site par taala icon > "Pehli baar setup" > OTP bhejein > email ka OTP > naya password.
 Tip: Setup se pehle Admin settings mein GitHub token save ho to password sabhi devices par chalega
 (admin.json repo mein ban jayegi); warna sirf usi device par.
 Isme v2 ke sab badlav bhi hain (chevron Home/End, click-to-edit, naya feedback form).
