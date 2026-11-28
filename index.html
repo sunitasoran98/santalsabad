@@ -1344,15 +1344,58 @@ const OWNER='bosctechedu@gmail.com';
 /* Admin OTP सर्वर: tools/admin-otp-appscript.gs को bosctechedu@gmail.com से Web app डिप्लॉय करके उसका URL यहाँ डालिए (या texts.json में "admin_api")। तरीका: tools/ADMIN-OTP-SETUP.txt */
 const ADMIN_API='';
 /* ===== Admin लॉगिन: ईमेल OTP + पासवर्ड (Google Apps Script सर्वर, tools/admin-otp-appscript.gs) ===== */
-const ADMIN_API_URL=()=>String((TEXTS&&TEXTS.admin_api)||ADMIN_API||'').trim();
-const ADMIN_NOCFG='OTP सर्वर अभी जुड़ा नहीं है, इसलिए OTP/लॉगिन अभी नहीं हो पाएगा। (Admin: tools/ADMIN-OTP-SETUP.txt देखिए)';
+const ADMIN_API_URL=()=>EJ_OK()?'emailjs':'';
+const ADMIN_NOCFG='EmailJS अभी जुड़ा नहीं है, इसलिए OTP नहीं जाएगा। (index.html में EMAILJS के 3 ID डालिए)';
 const AERR={not_admin:'यह ईमेल admin नहीं है। सिर्फ़ BOSC का admin ईमेल ही चल सकता है।',already_set:'पासवर्ड पहले से बना है। लॉगिन कीजिए या “पासवर्ड भूल गए?” से नया बनाइए।',no_password:'अभी कोई पासवर्ड नहीं बना है। पहले “पहली बार सेटअप” कीजिए।',
  wait:'थोड़ा रुकिए, नया OTP 1 मिनट बाद ही भेजा जा सकता है।',too_many:'बहुत ज़्यादा OTP माँगे गए। 1 घंटे बाद फिर कोशिश कीजिए।',no_otp:'पहले OTP मँगवाइए।',otp_expired:'OTP की समय-सीमा (10 मिनट) ख़त्म हो गई। नया OTP मँगवाइए।',
  otp_wrong:'OTP गलत है।',otp_locked:'बहुत बार गलत OTP डाला गया। नया OTP मँगवाइए।',bad_ticket:'सत्यापन की समय-सीमा ख़त्म हो गई। फिर से OTP मँगवाइए।',weak_password:'पासवर्ड कम से कम 8 अक्षर का हो।',
- wrong_password:'गलत ईमेल या पासवर्ड।',locked:'बहुत बार गलत पासवर्ड डाला गया। 15 मिनट बाद कोशिश कीजिए।',invalid_session:'आपका लॉगिन ख़त्म हो गया (पासवर्ड बदला/हटाया गया)। फिर से लॉगिन कीजिए।',mail_failed:'ईमेल नहीं भेजा जा सका। Apps Script की अनुमति (MailApp) जाँचिए।',bad_request:'गलत अनुरोध।'};
-async function aApi(action,data){const url=ADMIN_API_URL();if(!url)throw new Error('nocfg');
- const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},data||{})),redirect:'follow'});
- const j=await r.json();return j}
+ wrong_password:'गलत ईमेल या पासवर्ड।',locked:'बहुत बार गलत पासवर्ड डाला गया। 15 मिनट बाद कोशिश कीजिए।',invalid_session:'आपका लॉगिन ख़त्म हो गया (पासवर्ड बदला/हटाया गया)। फिर से लॉगिन कीजिए।',mail_failed:'ईमेल नहीं भेजा जा सका। EmailJS के Service/Template ID और Public Key जाँचिए।',bad_request:'गलत अनुरोध।'};
+/* ===== EmailJS OTP (server नहीं चाहिए). emailjs.com से ये 3 ID यहाँ डालिए ===== */
+const EMAILJS={serviceId:'',templateId:'',publicKey:''};
+const EJ_OK=()=>!!(EMAILJS.serviceId&&EMAILJS.templateId&&EMAILJS.publicKey);
+const _b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const _rnd=n=>_b64(crypto.getRandomValues(new Uint8Array(n))).replace(/[^a-zA-Z0-9]/g,'');
+async function _hash(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ return _b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256))}
+async function _sha(t){return _b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))}
+/* पासवर्ड hash + session version: admin.json (repo, GitHub token हो तो सभी डिवाइस पर) + इस डिवाइस पर कॉपी */
+async function _stGet(){let st=null;try{const r=await fetch('admin.json?nc='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ver)st=j}}catch(_){}
+ const loc=JSON.parse(localStorage.getItem('ss_admstate')||'null');
+ if(loc&&(!st||(loc.t||0)>(st.t||0)))st=loc;return st}
+async function _stPut(st){st.t=Date.now();localStorage.setItem('ss_admstate',JSON.stringify(st));
+ const tok=localStorage.getItem('ss_gh_token'),repo=localStorage.getItem('ss_gh_repo')||'sunitasoran98/santalsabad';
+ if(tok){try{await ghPut('admin.json',JSON.stringify(st,null,1),tok,repo)}catch(_){}}}
+const _tokFor=st=>st.ver+'.'+_rnd(18);
+const _tokOk=(st,tok)=>!!(st&&st.hash&&tok&&String(tok).split('.')[0]===String(st.ver));
+async function _ejSend(email,otp,purpose){const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({service_id:EMAILJS.serviceId,template_id:EMAILJS.templateId,user_id:EMAILJS.publicKey,template_params:{to_email:email,otp,purpose:purpose==='reset'?'पासवर्ड रीसेट':'पहली बार सेटअप'}})});return r.ok}
+async function aApi(action,d){if(!EJ_OK())throw new Error('nocfg');d=d||{};const st=await _stGet();const now=Date.now();
+ const em=String(d.email||'').toLowerCase();
+ if(action==='status')return{ok:true,hasPassword:!!(st&&st.hash)};
+ if(action==='checkSession')return _tokOk(st,d.token)?{ok:true}:{ok:false,error:st&&st.hash?'invalid_session':'no_password'};
+ if(action==='sendOtp'){if(em!==OWNER)return{ok:false,error:'not_admin'};
+  if(d.purpose==='setup'&&st&&st.hash)return{ok:false,error:'already_set'};if(d.purpose==='reset'&&!(st&&st.hash))return{ok:false,error:'no_password'};
+  const L=JSON.parse(localStorage.getItem('ss_otplog')||'[]').filter(x=>now-x<3600e3);if(L.length&&now-L[L.length-1]<60e3)return{ok:false,error:'wait'};if(L.length>=5)return{ok:false,error:'too_many'};
+  const otp=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+  if(!await _ejSend(em,otp,d.purpose))return{ok:false,error:'mail_failed'};
+  L.push(now);localStorage.setItem('ss_otplog',JSON.stringify(L));sessionStorage.setItem('ss_otp',JSON.stringify({h:await _sha(otp+em),exp:now+600e3,n:0,p:d.purpose}));return{ok:true}}
+ if(action==='verifyOtp'){const o=JSON.parse(sessionStorage.getItem('ss_otp')||'null');if(!o)return{ok:false,error:'no_otp'};
+  if(now>o.exp)return{ok:false,error:'otp_expired'};if(o.n>=5)return{ok:false,error:'otp_locked'};
+  if(await _sha(String(d.otp)+em)!==o.h){o.n++;sessionStorage.setItem('ss_otp',JSON.stringify(o));return{ok:false,error:'otp_wrong'}}
+  const t=_rnd(16);sessionStorage.setItem('ss_ticket',JSON.stringify({t,exp:now+900e3,p:o.p}));sessionStorage.removeItem('ss_otp');return{ok:true,ticket:t}}
+ if(action==='setPassword'||action==='resetPassword'){const k=JSON.parse(sessionStorage.getItem('ss_ticket')||'null');if(!k||k.t!==d.ticket||now>k.exp)return{ok:false,error:'bad_ticket'};
+  if(String(d.password||'').length<8)return{ok:false,error:'weak_password'};const salt=_rnd(12);
+  const ns={salt,hash:await _hash(d.password,salt),ver:((st&&st.ver)||0)+1};await _stPut(ns);sessionStorage.removeItem('ss_ticket');return{ok:true,token:_tokFor(ns)}}
+ if(action==='login'){if(em!==OWNER)return{ok:false,error:'not_admin'};if(!(st&&st.hash))return{ok:false,error:'no_password'};
+  const F=JSON.parse(localStorage.getItem('ss_lfail')||'{"n":0,"t":0}');if(F.n>=5&&now-F.t<900e3)return{ok:false,error:'locked'};
+  if(await _hash(d.password||'',st.salt)!==st.hash){localStorage.setItem('ss_lfail',JSON.stringify({n:(now-F.t<900e3?F.n:0)+1,t:now}));return{ok:false,error:'wrong_password'}}
+  localStorage.removeItem('ss_lfail');return{ok:true,token:_tokFor(st)}}
+ if(!_tokOk(st,d.token))return{ok:false,error:'invalid_session'};
+ if(action==='logoutAll'){const ns=Object.assign({},st,{ver:st.ver+1});await _stPut(ns);return{ok:true,token:_tokFor(ns)}}
+ if(action==='changePassword'){if(await _hash(d.oldPassword||'',st.salt)!==st.hash)return{ok:false,error:'wrong_password'};if(String(d.password||'').length<8)return{ok:false,error:'weak_password'};
+  const salt=_rnd(12),ns={salt,hash:await _hash(d.password,salt),ver:st.ver+1};await _stPut(ns);return{ok:true,token:_tokFor(ns)}}
+ if(action==='deletePassword'){if(d.password!=null&&await _hash(d.password,st.salt)!==st.hash)return{ok:false,error:'wrong_password'};await _stPut({salt:'',hash:'',ver:st.ver+1});return{ok:true}}
+ return{ok:false,error:'bad_request'}}
 const aMsg=j=>AERR[j&&j.error]||(j&&j.error)||'सर्वर से जवाब नहीं मिला। इंटरनेट जाँचिए।';
 const isAdmin=()=>!!localStorage.getItem('ss_atok')&&(localStorage.getItem('ss_user')||'').toLowerCase()===OWNER;
 const keepLogin=()=>{try{localStorage.setItem('ss_keep','1');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(_){}};

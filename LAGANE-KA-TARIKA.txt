@@ -1,6 +1,11 @@
-SantalSabad update v2 (28 Nov 2026)
-1. Is index.html ko repo ke root mein purani index.html ki jagah rakhiye (Replace).
-2. push.bat chalaiye. Deploy na dikhe to Cloudflare > Deployments > Create deployment > main.
-Isme hai: naya Admin login form, chevron Home/End buttons (hover/click par neela),
-admin mode mein content par click karke add/edit/update/delete, aur naya feedback form.
-OTP login ke liye Apps Script deploy karke URL  const ADMIN_API='';  mein daaliye (tools/ADMIN-OTP-SETUP.txt).
+SantalSabad update v3: EmailJS OTP (28 Nov 2026)
+1. index.html kholiye, ye line dhoondhiye:
+   const EMAILJS={serviceId:'',templateId:'',publicKey:''};
+   aur apni 3 ID quotes ke andar daaliye, jaise:
+   const EMAILJS={serviceId:'service_abc123',templateId:'template_xyz789',publicKey:'AbCdEf12345'};
+2. Ye index.html repo ke root mein replace kijiye, push.bat chalaiye.
+   (Deploy na dikhe to Cloudflare > Deployments > Create deployment > main.)
+3. Site par taala icon > "Pehli baar setup" > OTP bhejein > email ka OTP > naya password.
+Tip: Setup se pehle Admin settings mein GitHub token save ho to password sabhi devices par chalega
+(admin.json repo mein ban jayegi); warna sirf usi device par.
+Isme v2 ke sab badlav bhi hain (chevron Home/End, click-to-edit, naya feedback form).
