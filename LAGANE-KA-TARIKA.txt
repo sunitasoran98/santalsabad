@@ -1,0 +1,6 @@
+SantalSabad update v2 (28 Nov 2026)
+1. Is index.html ko repo ke root mein purani index.html ki jagah rakhiye (Replace).
+2. push.bat chalaiye. Deploy na dikhe to Cloudflare > Deployments > Create deployment > main.
+Isme hai: naya Admin login form, chevron Home/End buttons (hover/click par neela),
+admin mode mein content par click karke add/edit/update/delete, aur naya feedback form.
+OTP login ke liye Apps Script deploy karke URL  const ADMIN_API='';  mein daaliye (tools/ADMIN-OTP-SETUP.txt).

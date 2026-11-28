@@ -576,7 +576,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}
 .fic{padding:10px;background:rgba(255,255,255,.2);border-radius:16px;display:flex;color:#fef3c7}
 .fk{margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fde68a}
 .fhd h2{margin:0;font-size:18px;font-weight:900;color:#fff;font-family:"Noto Sans Devanagari","Open Sans",sans-serif}
-.fx{border:0;padding:6px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex}.fx:hover{background:rgba(255,255,255,.2)}
+.fx{border:0;padding:6px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex}.fx:hover{background:rgba(255,255,255,.2)}
 .fbd{padding:24px;overflow-y:auto}
 .fbm .fb{display:flex;flex-direction:column;gap:4px;font-size:12px}
 .fwel{display:flex;gap:12px;align-items:flex-start;padding:16px;background:linear-gradient(135deg,#fffbeb,#fff7ed);border:1px solid rgba(253,230,138,.9);border-radius:16px;margin-bottom:12px}
@@ -835,6 +835,17 @@ body.embed>*:not(#view):not(main),body.embed header,body.embed footer,body.embed
 #lmodal .lalert{border-radius:10px;padding:8px 12px;font-size:12.5px}
 #lmodal .lfoot{padding:10px;border-top:1px solid #eef2f7;font-size:10px;letter-spacing:.12em;color:#94a3b8;gap:0}
 #lmodal .lfoot span{display:none}
+.ltabs.lmain{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;margin-bottom:10px}.ltabs.lmain button{flex:1 1 0!important;width:auto!important;white-space:nowrap}.ltabs.lmain button{font-size:12.5px;padding:8px 4px}
+.lsteps{display:flex;justify-content:space-between;list-style:none;margin:0 0 10px;padding:0;counter-reset:s}
+.lsteps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#94a3b8;font-weight:700;position:relative}
+.lsteps li span{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#64748b;font-size:12px;z-index:1}
+.lsteps li:not(:last-child)::after{content:'';position:absolute;top:13px;left:calc(50% + 15px);right:calc(-50% + 15px);height:2px;background:#e2e8f0}
+.lsteps li.cur{color:#1d4ed8}.lsteps li.cur span{background:#2563eb;color:#fff;box-shadow:0 0 0 4px #dbeafe}
+.lsteps li.done{color:#047857}.lsteps li.done span{background:#10b981;color:#fff}.lsteps li.done::after{background:#10b981}
+.lotpf input{text-align:center;letter-spacing:.6em;font-size:22px;font-weight:800;padding-left:.6em}
+.lnote{margin-top:10px;padding:8px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12px}
+.lsafe{margin:10px 0 0;font-size:11.5px;color:#64748b;text-align:center}
+html.dark .lnote{background:#3b2f0b;border-color:#78350f;color:#fde68a}
 </style>
 <style>
 .ddw{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.ddb{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}.ddb.rg{background:#fff7ed;color:#9a3412;border-color:#fed7aa}.ddb.lk{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;text-decoration:none}
@@ -880,6 +891,102 @@ html.dark .tools .circ svg,html.dark .dnh svg{filter:invert(1) hue-rotate(180deg
 .dnpage{text-align:center;max-width:520px;margin:0 auto}.dnpage .crumb{text-align:left}
 .fdon{text-align:center;margin:18px 0 4px}
 .dnbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;border-radius:999px;padding:9px 18px;font:700 14px "Noto Sans Devanagari","Open Sans",sans-serif;cursor:pointer;text-decoration:none}.dnbtn:hover{background:#ffe4e6}.dnbtn svg{width:18px;height:18px}
+</style>
+<style id="v2ui">
+/* ===== v2: Home/End chevron buttons ===== */
+.hebtn{gap:12px}
+.hebtn button,.hebtn .h,.hebtn .e{width:46px;height:46px;border-radius:50%;padding:0;border:1px solid rgba(15,42,74,.12);background:rgba(255,255,255,.82);color:#64748b;backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 4px 14px -4px rgba(15,42,74,.22),0 1px 2px rgba(15,42,74,.08);transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .18s ease;background-image:none;-webkit-tap-highlight-color:transparent}
+.hebtn button svg{width:22px;height:22px;transition:transform .2s ease}
+.hebtn button:hover,.hebtn button:focus-visible,.hebtn button:active{background:linear-gradient(135deg,#2b74c9,#1f5fae 55%,#174a8a);color:#fff;border-color:transparent;box-shadow:0 10px 22px -8px rgba(31,95,174,.65);transform:translateY(-2px)}
+.hebtn button:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 5px #1f5fae,0 10px 22px -8px rgba(31,95,174,.65)}
+.hebtn button:active{transform:translateY(0) scale(.94);box-shadow:0 4px 10px -4px rgba(31,95,174,.7)}
+.hebtn .h:hover svg{transform:translateY(-1px)}.hebtn .e:hover svg{transform:translateY(1px)}
+html.dark .hebtn button{filter:invert(1) hue-rotate(180deg);background:rgba(30,41,59,.82);color:#cbd5e1;border-color:rgba(148,163,184,.25);box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
+html.dark .hebtn button:hover,html.dark .hebtn button:focus-visible,html.dark .hebtn button:active{background:linear-gradient(135deg,#3b82d6,#1f5fae 55%,#174a8a);color:#fff;border-color:transparent}
+@media(max-width:640px){.hebtn button,.hebtn .h,.hebtn .e{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.hebtn button,.hebtn button svg{transition:none}}
+
+/* ===== v2: Admin inline edit mode (only body.admedit) ===== */
+#admchip{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;padding:5px 8px 6px 12px;border-radius:0 0 14px 14px;white-space:nowrap;background:rgba(15,42,74,.92);color:#e2e8f0;font:600 12.5px "Noto Sans Devanagari","Open Sans",sans-serif;box-shadow:0 10px 28px -10px rgba(2,12,27,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#admchip b{color:#fff;font-weight:800}
+#admchip .adot{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex:none}
+#admchip.on .adot{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+#admchip .asw{position:relative;width:38px;height:22px;border-radius:999px;border:0;background:#475569;cursor:pointer;padding:0;transition:background .2s;flex:none}
+#admchip .asw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#admchip.on .asw{background:#1f5fae}#admchip.on .asw i{transform:translateX(16px)}
+#admchip .asw:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+@media(max-width:640px){#admchip{font-size:11px;padding:4px 6px 5px 10px}}
+body.embed #admchip{display:none!important}
+body.admedit [contenteditable="true"],body.admedit .list a.item,body.admedit .wl a,body.admedit .side a[href^="#/word/"],body.admedit tr[data-ek] td.c1,body.admedit tr[data-ek] td.c2,body.admedit tr[data-ek] td.c7,body.admedit .tk .tkl,body.admedit #sl .sli.on img{outline:1.5px dashed transparent;outline-offset:2px;transition:outline-color .15s ease,background-color .15s ease}
+body.admedit [contenteditable="true"],body.admedit .list a.item,body.admedit .wl a,body.admedit tr[data-ek] td.c1{position:relative}
+body.admedit [contenteditable="true"]:hover,body.admedit .list a.item:hover,body.admedit .wl a:hover,body.admedit .side a[href^="#/word/"]:hover,body.admedit tr[data-ek]:hover td.c1,body.admedit tr[data-ek]:hover td.c2,body.admedit tr[data-ek]:hover td.c7,body.admedit .tk .tkl:hover{outline-color:rgba(31,95,174,.7);background-color:rgba(31,95,174,.05);cursor:pointer}
+body.admedit [contenteditable="true"]:hover{cursor:text;border-radius:4px}
+body.admedit [contenteditable="true"]:focus{outline:2px solid #1f5fae;outline-offset:2px;background-color:rgba(255,255,255,.9);border-radius:4px}
+body.admedit .list a.item:hover::after,body.admedit .wl a:hover::after,body.admedit tr[data-ek]:hover td.c1::after,body.admedit [contenteditable="true"]:hover::after{content:"";position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:#1f5fae url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E") center/11px no-repeat;box-shadow:0 2px 6px rgba(31,95,174,.45);pointer-events:none;z-index:3}
+body.admedit [contenteditable="true"]:focus::after{display:none}
+body.admedit #sl .sli.on img:hover{outline-color:#1f5fae;outline-offset:-6px;cursor:pointer}
+.et .epen{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;border:1px solid #c7d7ee;background:#eef4fc;color:#1f5fae;border-radius:6px;width:28px;height:28px;padding:0;cursor:pointer;margin:0 4px 4px 0;transition:.15s}
+.et .epen:hover,.et .epen:focus-visible{background:#1f5fae;color:#fff;border-color:#1f5fae;outline:0}
+.abtn.abl{background:linear-gradient(135deg,#2b74c9,#1f5fae)}
+.adm-row{flex-wrap:wrap}
+.aem .aes.aefocus{box-shadow:0 0 0 2px #1f5fae,0 8px 20px -10px rgba(31,95,174,.5);border-radius:12px}
+.aem .aepg{font-size:12px;font-weight:700;color:#1f5fae;text-decoration:none;padding:6px 10px;border:1px solid #c7d7ee;border-radius:999px;white-space:nowrap}
+.aem .aepg:hover{background:#eef4fc}
+.aem .aenw{background:#eef4fc!important;color:#1f5fae!important;border:1px solid #c7d7ee!important}
+
+/* ===== v2: Feedback form (professional) ===== */
+.fbbox{max-width:600px;border-radius:20px;border:1px solid #e3e8f0}
+.fhd{background:linear-gradient(135deg,#0f2a4a 0%,#173f6e 55%,#1f5fae 100%);padding:18px 22px}
+.fic{background:rgba(255,255,255,.14);color:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.fk{color:#bcd3f1;letter-spacing:.08em}
+.fhd h2{font-weight:800;font-size:19px}
+.fbd{padding:22px 24px 20px}
+.fb2,.fbm .fb2,.mdl .mc .fb2{display:flex;flex-direction:column;gap:16px;font:14px/1.5 "Noto Sans Devanagari","Open Sans",system-ui,sans-serif;color:#1e293b}
+.fb2 .fintro{margin:0;padding:12px 14px;border-radius:12px;background:#f3f7fc;border:1px solid #e1e9f4;color:#334155;font-size:13.5px;line-height:1.65}
+.fb2 .ff{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fb2 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.fb2 .fgrid{grid-template-columns:1fr}}
+.fb2 label,.fb2 .flab,.fbm .fb2 .flab{display:block;margin:0;font:700 13px "Noto Sans Devanagari","Open Sans",sans-serif;color:#0f2a4a;text-transform:none;letter-spacing:0}
+.fb2 label small,.fb2 .flab small{font-weight:500;color:#94a3b8;margin-left:4px;font-size:12px}
+.fb2 input,.fb2 textarea,.fbm .fb2 input,.fbm .fb2 textarea{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #d5dde8;border-radius:10px;background:#fff;color:#0f172a;font:14px "Open Sans","Noto Sans Devanagari",sans-serif;outline:0;transition:border-color .15s,box-shadow .15s}
+.fb2 input::placeholder,.fb2 textarea::placeholder{color:#a0aec0}
+.fb2 input:hover,.fb2 textarea:hover{border-color:#b8c5d6}
+.fb2 input:focus,.fb2 textarea:focus,.fbm .fb2 input:focus,.fbm .fb2 textarea:focus{border-color:#1f5fae;box-shadow:0 0 0 3px rgba(31,95,174,.16);background:#fff}
+.fb2 textarea{min-height:110px;resize:vertical}
+.fb2 .fcnt{align-self:flex-end;font-size:11.5px;color:#94a3b8;font-variant-numeric:tabular-nums}.fb2 .fcnt.near{color:#c2410c}
+.fb2 .types,.fbm .fb2 .types{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.fb2 .types button,.fbm .fb2 .types button{padding:7px 14px;border-radius:999px;border:1px solid #d5dde8;background:#fff;color:#475569;font:600 13px "Noto Sans Devanagari",sans-serif;cursor:pointer;transition:.15s;box-shadow:none}
+.fb2 .types button:hover{border-color:#1f5fae;color:#1f5fae}
+.fb2 .types button:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(31,95,174,.25)}
+.fb2 .types button.on,.fbm .fb2 .types button.on{background:#0f2a4a;border-color:#0f2a4a;color:#fff;box-shadow:none}
+.fb2 .acl{position:relative}
+.fb2 .acl .sg{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:5;background:#fff;border:1px solid #d5dde8;border-radius:10px;box-shadow:0 14px 30px -14px rgba(15,42,74,.35);display:none;max-height:220px;overflow:auto}
+.fb2 .acl .sg div{padding:8px 12px;cursor:pointer;font-size:14px}.fb2 .acl .sg div:hover{background:#eef4fc}.fb2 .acl .sg small{color:#64748b;margin-left:6px}
+.fb2 .cur{display:none;margin:-6px 0 0;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px dashed #c3cfdf;font-size:13px;color:#334155}.fb2 .cur.on{display:block}.fb2 .cur b{color:#0f2a4a}
+.fb2 .fbx{display:none}.fb2 .fbx.on{display:grid}
+.fb2 .ok{display:none;margin:0;padding:10px 13px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13px}.fb2 .ok.on{display:block}
+.fb2 .ok.err{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.fb2 .acts,.fbm .fb2 .acts{display:flex;justify-content:flex-end;gap:10px;margin:2px 0 0;padding-top:16px;border-top:1px solid #eef2f7}
+.fb2 .acts button,.fbm .fb2 .acts button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font:700 14px "Noto Sans Devanagari",sans-serif;cursor:pointer;border:0;transition:background .2s,box-shadow .2s,transform .1s}
+.fb2 .acts .sec,.fbm .fb2 .acts .sec{background:#f1f5f9;color:#475569}.fb2 .acts .sec:hover{background:#e2e8f0}
+.fb2 .acts .pri,.fbm .fb2 .acts .pri{min-width:150px;background:linear-gradient(135deg,#1f5fae,#0f2a4a);color:#fff;box-shadow:0 6px 16px -8px rgba(31,95,174,.8)}
+.fb2 .acts .pri:hover{box-shadow:0 10px 22px -8px rgba(31,95,174,.9)}
+.fb2 .acts .pri:active{transform:scale(.98)}
+.fb2 .acts button:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 5px #1f5fae}
+.fb2 .acts .pri:disabled{cursor:default;opacity:.92}
+.fb2 .fspin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:fbspin .7s linear infinite}
+.fb2 .pri.busy .fspin{display:inline-block}
+.fb2 .pri.done,.fbm .fb2 .acts .pri.done{background:#059669;box-shadow:none}
+@keyframes fbspin{to{transform:rotate(360deg)}}
+.fhd .fx,.fhd .fx.mx{color:#fff!important;opacity:1!important;background:rgba(255,255,255,.14)!important;width:36px;height:36px;align-items:center;justify-content:center}.fhd .fx:hover{background:rgba(255,255,255,.26)!important}.fhd .fx:focus-visible{outline:2px solid #bcd3f1;outline-offset:2px}
+.fb2 .fpriv{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:#94a3b8}
+.fdi{background:#e6f0fb;color:#1f5fae}
+.fdone{background:#0f2a4a}
+.fdh{color:#1f5fae}
+.lmain .fbin{padding:20px}
+@media(max-width:560px){.fbd{padding:18px 16px}.fb2 .acts{flex-direction:column-reverse}.fb2 .acts button{width:100%}}
+html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:invert(1) hue-rotate(180deg)}
+
 </style>
 </head>
 <body>
@@ -944,7 +1051,7 @@ html.dark .tools .circ svg,html.dark .dnh svg{filter:invert(1) hue-rotate(180deg
     <div class="copy">कॉपीराइट © <span id="yr">2026</span> BOSC (Baski Online Service Center) · SantalSabad. सर्वाधिकार सुरक्षित।<br>शब्द-डेटा के कुछ हिस्से CC BY-SA 4.0 और पब्लिक डोमेन स्रोतों से लिए गए हैं।</div><script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
   </div>
 </footer>
-<button class="fbfab" type="button" onclick="openFeedback()" aria-label="सुझाव / फ़ीडबैक"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>सुझाव</span></button><div class="hebtn"><button class="h" title="सबसे ऊपर (Home)" aria-label="सबसे ऊपर जाएँ (Home)" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14M12 20V9.5M7 14l5-5 5 5"/></svg></button><button class="e" title="सबसे नीचे (End)" aria-label="सबसे नीचे जाएँ (End)" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5h14M12 4v10.5M7 10l5 5 5-5"/></svg></button></div>
+<button class="fbfab" type="button" onclick="openFeedback()" aria-label="सुझाव / फ़ीडबैक"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>सुझाव</span></button><div class="hebtn"><button type="button" class="h" title="सबसे ऊपर (Home)" aria-label="सबसे ऊपर जाएँ (Home)" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" transform="rotate(90 12 12)"/></svg></button><button type="button" class="e" title="सबसे नीचे (End)" aria-label="सबसे नीचे जाएँ (End)" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" transform="rotate(-90 12 12)"/></svg></button></div>
 
 <script>
 let entries={}, order=[];
@@ -1040,16 +1147,16 @@ function entryHTML(k){const e=entries[k];if(!e)return`<div class="card"><p class
   <div class="tw"><table class="et et7"><thead><tr><th>Words</th><th>Stl. Mean.</th><th>Stl. Ucch.</th><th>Eng. Mean.</th><th>Eng. Ucch.</th><th>Hin. Mean.</th><th>Sent. Ex.</th>${EDIT?'<th></th>':''}</tr></thead><tbody>`;
   const all=[];for(const p in e.pos)e.pos[p].forEach(s=>all.push([p,s]));all.sort((a,b)=>a[1].n-b[1].n||a[1].i-b[1].i);
   all.forEach(([p,s])=>{const en=s.ex?((s.tr||'').split(' / ').find(x=>/[a-z]/i.test(x))||s.tr):s.tr;
-    h+=`<tr><td class="c1"><span class="rw">${esc(cap(e.w))}</span><span class="pn">${EDIT?`<span class="ed" contenteditable="true" data-i="${s.i}" data-f="Arth no.">${s.n}</span>`:s.n} · ${EDIT?`<select data-i="${s.i}" class="possel"><option value="">—</option>${POS.concat(POS.includes(p)||!p?[]:[p]).map(x=>`<option${x===p?' selected':''}>${esc(x)}</option>`).join('')}</select>`:esc(p||'—')}</span></td>
+    h+=`<tr${EDIT?` data-ek="${esc(k)}" data-ei="${s.i}"`:''}><td class="c1"><span class="rw">${esc(cap(e.w))}</span><span class="pn">${EDIT?`<span class="ed" contenteditable="true" data-i="${s.i}" data-f="Arth no.">${s.n}</span>`:s.n} · ${EDIT?`<select data-i="${s.i}" class="possel"><option value="">—</option>${POS.concat(POS.includes(p)||!p?[]:[p]).map(x=>`<option${x===p?' selected':''}>${esc(x)}</option>`).join('')}</select>`:esc(p||'—')}</span></td>
       <td class="c2"><span class="lb">Rom-</span>${esc(cap(e.w))}<br><span class="lb">Dev-</span><span class="dvc">${esc(e.dv)}</span></td>
       <td class="c7">${esc(cap(e.w))}${e.dv?`/<span class="dvc">${esc(e.dv)}</span>`:''}</td>
       <td class="c4">${ed(s.i,'English',s.en)}</td>
       <td class="c8">${enIpaHTML(s.en)}</td>
       <td class="c3h">${ed(s.i,'Hindi',s.hi)}</td>
       <td class="c5">${EDIT?`${ed(s.i,'Udaharan (Santali)',s.ex,'exs')}${ed(s.i,'Udaharan ka anuvad',s.tr,'exe')}`:(s.ex?`<span class="exs"><span class="lb">Stl-</span>${exLink(s.ex,k)}</span>${en?`<span class="exe"><span class="lb">Eng-</span>${esc(en)}</span>`:''}`:'<span class="na">—</span>')}</td>
-      ${EDIT?`<td class="c6"><button class="del" data-del="${s.i}" title="यह अर्थ हटाएँ">✕</button></td>`:''}</tr>`});
+      ${EDIT?`<td class="c6"><button type="button" class="epen" data-epen="${s.i}" title="इस अर्थ को पैनल में एडिट करें" aria-label="एडिट"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button><button class="del" data-del="${s.i}" title="यह अर्थ हटाएँ">✕</button></td>`:''}</tr>`});
   h+='</tbody></table></div>';
-  if(EDIT)h+=`<div class="adm-row"><button class="abtn" data-addsense="${esc(k)}">+ नया अर्थ जोड़ें</button><button class="abtn red" data-delword="${esc(k)}">पूरा शब्द हटाएँ</button></div>`;
+  if(EDIT)h+=`<div class="adm-row"><button class="abtn abl" data-aedit="${esc(k)}">✎ एडिट पैनल खोलें</button><button class="abtn" data-addsense="${esc(k)}">+ नया अर्थ जोड़ें</button><button class="abtn" data-newword="1">+ नया शब्द जोड़ें</button><button class="abtn red" data-delword="${esc(k)}">पूरा शब्द हटाएँ</button></div>`;
   if(e.rel)h+=`<div class="rel"><b>संबंधित शब्द:</b> ${e.rel.split(/[;,]/).map(x=>x.trim()).filter(Boolean).map(x=>`<a href="#/word/${encodeURIComponent(key(x))}">${esc(x)}</a>`).join('')}</div>`;
   h+=`<div class="wtools"><button type="button" class="wbtn" data-sayall="${esc(k)}">🔊 पूरा सुनें</button><button type="button" class="wbtn" data-say="${esc(k)}">🔈 सिर्फ़ शब्द</button><button type="button" class="wbtn wbm${BM().includes(k)?' on':''}" data-bm="${esc(k)}">${BM().includes(k)?'★ सेव है':'☆ सेव करें'}</button><button type="button" class="wbtn" data-share="${esc(k)}">📤 शेयर</button><button type="button" class="wbtn" data-copy="${esc(k)}">📋 कॉपी</button>${isAdmin()?`<button type="button" class="wbtn wadm" data-rec="${esc(k)}">🎙 ${AUD()[k]?'आवाज़ बदलें':'आवाज़ रिकॉर्ड'}</button>`:''}<button type="button" class="wbtn" data-fbw="${esc(k)}">✎ इस शब्द पर सुझाव</button><button type="button" class="wbtn wadm" data-aedit="${esc(k)}">🛡 Admin</button></div>`;
   h+=`<div class="cite">SantalSabad: Santali Hindi English Dictionary, “${esc(cap(e.w))}”, by BOSC.</div></div>`;return h}
@@ -1238,7 +1345,7 @@ const OWNER='bosctechedu@gmail.com';
 const ADMIN_API='';
 /* ===== Admin लॉगिन: ईमेल OTP + पासवर्ड (Google Apps Script सर्वर, tools/admin-otp-appscript.gs) ===== */
 const ADMIN_API_URL=()=>String((TEXTS&&TEXTS.admin_api)||ADMIN_API||'').trim();
-const ADMIN_NOCFG='Admin लॉगिन सर्वर अभी सेट नहीं है। BOSC admin को Google Apps Script (tools/admin-otp-appscript.gs) डिप्लॉय करके उसका URL index.html में <code>ADMIN_API</code> (या texts.json में <code>admin_api</code>) में डालना है। तरीका: tools/ADMIN-OTP-SETUP.txt';
+const ADMIN_NOCFG='OTP सर्वर अभी जुड़ा नहीं है, इसलिए OTP/लॉगिन अभी नहीं हो पाएगा। (Admin: tools/ADMIN-OTP-SETUP.txt देखिए)';
 const AERR={not_admin:'यह ईमेल admin नहीं है। सिर्फ़ BOSC का admin ईमेल ही चल सकता है।',already_set:'पासवर्ड पहले से बना है। लॉगिन कीजिए या “पासवर्ड भूल गए?” से नया बनाइए।',no_password:'अभी कोई पासवर्ड नहीं बना है। पहले “पहली बार सेटअप” कीजिए।',
  wait:'थोड़ा रुकिए, नया OTP 1 मिनट बाद ही भेजा जा सकता है।',too_many:'बहुत ज़्यादा OTP माँगे गए। 1 घंटे बाद फिर कोशिश कीजिए।',no_otp:'पहले OTP मँगवाइए।',otp_expired:'OTP की समय-सीमा (10 मिनट) ख़त्म हो गई। नया OTP मँगवाइए।',
  otp_wrong:'OTP गलत है।',otp_locked:'बहुत बार गलत OTP डाला गया। नया OTP मँगवाइए।',bad_ticket:'सत्यापन की समय-सीमा ख़त्म हो गई। फिर से OTP मँगवाइए।',weak_password:'पासवर्ड कम से कम 8 अक्षर का हो।',
@@ -1269,24 +1376,27 @@ function openLogin(view){let m=$('#lmodal');if(!m){m=document.createElement('div
       <p class="lhint">पासवर्ड बदलते ही बाकी सभी डिवाइस से लॉगआउट हो जाएगा।</p>
       <div class="lbar"><button type="button" class="llink" onclick="logoutAll()">सभी डिवाइस से लॉगआउट</button><button type="button" class="llink red" onclick="delPw()">पासवर्ड हटाएँ</button></div></div>
      <div class="lbar"><span class="lhint">🔒 पासवर्ड बदलने/हटाने तक इस डिवाइस पर लॉगिन रहेगा</span><button type="button" class="llink red" onclick="adminOff()">लॉगआउट</button></div>`}
-  else if(!cfg){sub='Admin लॉगिन';body=`<div class="lalert">${ADMIN_NOCFG}</div>`}
-  else if(V==='otp1'){const R=LSTATE.purpose==='reset';sub=R?'पासवर्ड भूल गए?':'पहली बार सेटअप';body=`<p class="lhint">${R?'Admin ईमेल पर OTP भेजा जाएगा, उससे नया पासवर्ड बनाइए।':'Admin ईमेल पर 6 अंकों का OTP भेजा जाएगा। उसे डालकर पासवर्ड बनाइए।'}</p><label class="llab">Admin ईमेल</label>${fld('lu','user','name@example.com','email',LSTATE.email||'')}
+  else if(V==='otp1'){const R=LSTATE.purpose==='reset';sub=R?'पासवर्ड भूल गए?':'पहली बार सेटअप';body=`<p class="lhint">${R?'Admin ईमेल पर OTP भेजा जाएगा, उससे नया पासवर्ड बनाइए।':'Admin ईमेल पर 6 अंकों का OTP भेजा जाएगा। उसे डालकर पासवर्ड बनाइए।'}</p><label class="llab">Admin ईमेल</label>${fld('lu','user','name@example.com','email',LSTATE.email||OWNER)}
      <button class="lbtn pri" onclick="otpSend()">OTP भेजें</button><div class="lrow"><button type="button" class="llink" onclick="openLogin('login')">← लॉगिन पर वापस</button></div>`}
-  else if(V==='otp2'){sub='OTP डालिए';body=`<p class="lhint">${esc(LSTATE.email)} पर भेजा गया 6 अंकों का OTP डालिए (10 मिनट तक मान्य)।</p><label class="llab">OTP</label>${fld('lotp','key','••••••','text','')}
+  else if(V==='otp2'){sub='OTP डालिए';body=`<p class="lhint">${esc(LSTATE.email)} पर भेजा गया 6 अंकों का OTP डालिए (10 मिनट तक मान्य)।</p><label class="llab">OTP</label><div class="lf lotpf"><input id="lotp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="• • • • • •" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)"></div>
      <button class="lbtn pri" onclick="otpVerify()">OTP जाँचें</button><div class="lrow"><button type="button" class="llink" onclick="otpSend(1)">OTP फिर से भेजें</button><button type="button" class="llink" onclick="openLogin('login')">रद्द करें</button></div>`}
   else if(V==='otp3'){sub='नया पासवर्ड बनाइए';body=`<p class="lhint">✅ ईमेल सत्यापित हो गया। अब admin पासवर्ड बनाइए।</p><label class="llab">नया पासवर्ड</label>${fld('lp','lock','कम से कम 8 अक्षर','password')}<label class="llab">पासवर्ड दोबारा</label>${fld('lp2','key','Confirm','password')}
      <button class="lbtn pri" onclick="pwSet()">पासवर्ड सेट करें</button>`}
   else{sub='Admin लॉगिन';body=`<label class="llab">ईमेल</label>${fld('lu','user','name@example.com','email',u)}<label class="llab">पासवर्ड</label>${fld('lp','lock','पासवर्ड डालिए','password')}
-     <div class="lrow"><button type="button" class="llink" onclick="LSTATE.purpose='setup';openLogin('otp1')">पहली बार सेटअप</button><button type="button" class="llink" onclick="LSTATE.purpose='reset';openLogin('otp1')">पासवर्ड भूल गए?</button></div>
-     <button class="lbtn pri" onclick="doLogin()">Login</button>`}
+     <button class="lbtn pri" onclick="doLogin()">लॉगिन करें</button>`}
   m.innerHTML=`<div class="lov" onclick="if(event.target===this)closeLogin()"><div class="lcard" role="dialog" aria-modal="true" aria-label="SantalSabad Admin">
     <div class="lhead"><div class="lav">${IC.shield}</div><div class="lttl"><b>SantalSabad</b><small>${sub}${on?` · <span class="lon">ACTIVE</span>`:''}</small></div><button class="lx" onclick="closeLogin()" aria-label="बंद करें">${IC.x}</button></div>
-    ${on?`<div class="lwho">${esc(u)}</div>`:''}<div class="lin"><div id="lmsg"></div>${body}</div><div class="lfoot">BOSC@TECH&amp;EDU</div></div></div>`;
+    ${on?`<div class="lwho">${esc(u)}</div>`:''}<div class="lin">${on?'':lTop(V)}<div id="lmsg"></div>${body}${(!on&&!cfg)?`<div class="lnote">ⓘ ${ADMIN_NOCFG}</div>`:''}${on?'':'<p class="lsafe">🔒 एक बार लॉगिन के बाद इस डिवाइस पर लॉगिन बना रहेगा, जब तक पासवर्ड बदला या हटाया न जाए।</p>'}</div><div class="lfoot">BOSC@TECH&amp;EDU</div></div></div>`;
   m.style.display='block';
   m.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{m.querySelectorAll('[data-lt]').forEach(x=>x.classList.toggle('on',x===b));m.querySelectorAll('[data-lp]').forEach(p=>p.hidden=p.dataset.lp!==b.dataset.lt);$('#lmsg').innerHTML='';const f=m.querySelector(`[data-lp="${b.dataset.lt}"] input`);f&&f.focus()});
   setTimeout(()=>{const f=m.querySelector('.lin input:not([type=checkbox])');if(f&&!on)f.focus()},50);
   m.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){const p=i.closest('.lpane')||m;const b=p.querySelector('.lbtn.pri');b&&b.click()}}));
   if(!on&&cfg&&!view&&!LSTATE.v){aApi('status',{}).then(j=>{if(j&&j.ok&&!j.hasPassword&&!isAdmin()&&$('#lmodal').style.display==='block'&&!LSTATE.v){LSTATE.purpose='setup';openLogin('otp1');lmsg('अभी कोई admin पासवर्ड नहीं बना है। पहली बार सेटअप कीजिए।',1)}}).catch(()=>{})}}
+function lTop(V){const P=LSTATE.purpose,tab=V==='login'?'login':(P==='reset'?'reset':'setup');
+  const T=[['login','लॉगिन',"openLogin('login')"],['setup','पहली बार सेटअप',"LSTATE.purpose='setup';openLogin('otp1')"],['reset','पासवर्ड भूल गए',"LSTATE.purpose='reset';openLogin('otp1')"]];
+  let h=`<div class="ltabs lmain" role="tablist">${T.map(t=>`<button type="button" role="tab" class="${t[0]===tab?'on':''}" onclick="${t[2]}">${t[1]}</button>`).join('')}</div>`;
+  if(V!=='login'){const st=V==='otp1'?1:V==='otp2'?2:3;h+=`<ol class="lsteps">${['ईमेल','OTP','पासवर्ड'].map((x,i)=>`<li class="${i+1<st?'done':i+1===st?'cur':''}"><span>${i+1<st?'✓':i+1}</span>${x}</li>`).join('')}</ol>`}
+  return h}
 function closeLogin(){const m=$('#lmodal');if(m)m.style.display='none';LSTATE={v:'',email:'',ticket:'',purpose:''};if(location.hash==='#/admin')location.hash='#/'}
 const lmsg=(t,ok)=>{const x=$('#lmsg');if(x)x.innerHTML=`<div class="lalert ${ok?'ok':''}">${t}</div>`};
 const lbusy=on=>{const b=document.querySelector('#lmodal .lbtn.pri');if(b){b.disabled=on;b.style.opacity=on?.6:1}};
@@ -1374,7 +1484,7 @@ function remember(k){if(EDIT)return;let r=recentList();r=[k,...r.filter(x=>x!==k
 
 function route(){const [,v,a]=(location.hash||'#/').split('/');const arg=decodeURIComponent(a||'');let h;
   const isHome=!v;$('#hero').classList.toggle('compact',!isHome);document.title='SantalSabad: Santali Hindi English Dictionary';
-  if(v==='feedback'){history.replaceState(null,'','#/');openFeedback();v=undefined}
+  if(v==='feedback'){history.replaceState(null,'','#/');route();openFeedback();return}
   if(v==='olchiki'){location.replace('#/roman');return}
   if(v==='random'){location.hash='#/word/'+encodeURIComponent(order[Math.floor(Math.random()*order.length)]);return}
   if(isHome){$('#view').innerHTML=home();applyTexts();stats();slPlay();window.scrollTo(0,0);return}
@@ -1560,42 +1670,50 @@ document.addEventListener('click',e=>{const a=e.target.closest('footer a[href^="
 
 /* feedback modal (HorKatha style, light) */
 function openFeedback(w){closeModal();const m=document.createElement('div');m.className='mdl fbm';m.id='mdl';
- m.innerHTML=`<div class="fbbox" role="dialog" aria-modal="true" aria-labelledby="fbt"><div class="fhd"><div class="fhl"><div class="fic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><p class="fk">समुदाय की आवाज़ और सुझाव</p><h2 id="fbt">सुझाव / फ़ीडबैक</h2></div></div><button class="fx mx" aria-label="बंद करें"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+ m.innerHTML=`<div class="fbbox" role="dialog" aria-modal="true" aria-labelledby="fbt"><div class="fhd"><div class="fhl"><div class="fic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><p class="fk">SantalSabad · BOSC</p><h2 id="fbt">सुझाव / फ़ीडबैक भेजें</h2></div></div><button class="fx mx" aria-label="बंद करें"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
  <div class="fbd">${fbHTML()}</div></div>`;
  document.body.appendChild(m);document.body.style.overflow='hidden';
  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.mx,.fcancel,.fdone'))closeModal()});
  fbBind(w);const g=i=>document.getElementById(i);
  window._fbDone=()=>{if(document.body.contains(m)){m.querySelector('.fbd').innerHTML=`<div class="fdoneb"><div class="fdi">${CHK.replace(/14/g,'36')}</div><h3>सारहाव! आमाक् काथा ञामेना!</h3><p class="fdh">धन्यवाद! आपका सुझाव मिल गया।</p><p class="fds">आपके सुझाव से SantalSabad के शब्द और अर्थ और बेहतर होंगे।</p><button class="fdone">बंद करें और आगे देखें</button></div>`}}}
-function fbHTML(){return `<div class="fb"><div class="fwel"><div class="fwi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div><div><div class="fwt"><b>जोहार! SantalSabad फ़ीडबैक में आपका स्वागत है</b><span>जोहार</span></div><p>नया संताली शब्द, गलत अर्थ का सुधार, स्पेलिंग या उदाहरण, कुछ भी बताइए। शब्द लिखते ही शब्दकोश में मौजूद अर्थ दिख जाएगा।</p><p class="fwq">“हमारी भाषा, हमारी पहचान · BOSC”</p></div></div>
-<label class="flab">आप क्या बताना चाहते हैं?</label><div class="types">${['गलत अर्थ','नया शब्द','स्पेलिंग सुधार','उदाहरण जोड़ें','साइट पर राय'].map((t,i)=>`<button type="button" data-ft="${t}" class="${i?'':'on'}">${t}</button>`).join('')}</div>
-<div class="acl"><label class="flab">संताली शब्द (रोमन या देवनागरी)</label><input id="fb_w" autocomplete="off" placeholder="जैसे: dak'"><div class="sg"></div></div>
+function fbHTML(){const CT=['शब्द सुधार','नया शब्द','गलती','सुझाव','अन्य'];
+ return `<form class="fb fb2" novalidate onsubmit="return false">
+<p class="fintro">नया संताली शब्द, किसी अर्थ का सुधार, साइट में कोई गलती या आपका सुझाव, हमें बताइए। हर संदेश BOSC टीम ख़ुद पढ़ती है।</p>
+<div class="fgrid"><div class="ff"><label for="fb_n">नाम <small>(वैकल्पिक)</small></label><input id="fb_n" autocomplete="name" placeholder="आपका नाम"></div>
+<div class="ff"><label for="fb_c">ईमेल / फ़ोन <small>(वैकल्पिक)</small></label><input id="fb_c" autocomplete="email" placeholder="जवाब चाहिए तो लिखिए"></div></div>
+<div class="ff"><span class="flab" id="fb_tl">श्रेणी</span><div class="types" role="radiogroup" aria-labelledby="fb_tl">${CT.map((t,i)=>`<button type="button" role="radio" aria-checked="${i?'false':'true'}" data-ft="${t}" class="${i?'':'on'}">${t}</button>`).join('')}</div></div>
+<div class="ff acl"><label for="fb_w">संबंधित शब्द <small>(वैकल्पिक · रोमन या देवनागरी)</small></label><input id="fb_w" autocomplete="off" placeholder="जैसे: dak'"><div class="sg" role="listbox"></div></div>
 <div class="cur" id="fb_cur"></div>
-<div class="grid"><div><label class="flab">सही हिन्दी अर्थ</label><input id="fb_hi" placeholder="जैसे: पानी"></div><div><label class="flab">सही अंग्रेज़ी अर्थ</label><input id="fb_en" placeholder="e.g. water"></div></div>
-<label class="flab">अनुभव रेटिंग</label><div class="stars" id="fb_s">${'<span>★</span>'.repeat(5)}</div>
-<div class="grid"><div><label class="flab">आपका नाम (वैकल्पिक)</label><input id="fb_n" placeholder="नाम"></div><div><label class="flab">गाँव / जगह (वैकल्पिक)</label><input id="fb_loc" placeholder="गाँव, ज़िला"></div></div>
-<label class="flab">आपका संदेश / सुझाव / शब्द <small>संताली देवनागरी और रोमन दोनों चलेंगे</small></label><textarea id="fb_note" placeholder="संताली वाक्य, उसका अर्थ, या आपका सुझाव"></textarea>
-<div class="ok" id="fb_ok"></div>
-<div class="acts"><button type="button" class="sec fcancel">रद्द करें</button><button type="button" class="sec" id="fb_copy">कॉपी करें</button><button type="button" class="pri" id="fb_send">सुझाव भेजें</button></div></div>`}
-function fbBind(pre){const g=i=>document.getElementById(i);let type='गलत अर्थ',stars=0;const w=g('fb_w'),sg=w.parentNode.querySelector('.sg');
- document.querySelectorAll('.fb .types button').forEach(b=>b.onclick=()=>{type=b.dataset.ft;document.querySelectorAll('.fb .types button').forEach(x=>x.classList.toggle('on',x===b))});
- const showCur=k=>{const c=g('fb_cur');if(k&&entries[k]){const e=entries[k],s=first(e);c.innerHTML=`<b>${esc(cap(e.w))}</b> (${esc(e.dv)}) — अभी का अर्थ: ${esc(s.hi||'—')} · <i>${esc(s.en||'')}</i>`;c.classList.add('on')}else c.classList.remove('on')};
- w.oninput=()=>{const r=w.value.trim()?search(w.value,'sat').slice(0,6):[];sg.innerHTML=r.map(k=>`<div data-k="${esc(k)}">${esc(cap(entries[k].w))}<small>${esc(gloss(entries[k]).slice(0,50))}</small></div>`).join('');sg.style.display=r.length?'block':'none';showCur(entries[key(w.value)]?key(w.value):null)};
+<div class="fgrid fbx" id="fb_mx"><div class="ff"><label for="fb_hi">सही हिन्दी अर्थ <small>(वैकल्पिक)</small></label><input id="fb_hi" placeholder="जैसे: पानी"></div><div class="ff"><label for="fb_en">सही अंग्रेज़ी अर्थ <small>(वैकल्पिक)</small></label><input id="fb_en" placeholder="e.g. water"></div></div>
+<div class="ff"><label for="fb_note">संदेश</label><textarea id="fb_note" maxlength="1000" rows="4" placeholder="संताली वाक्य, उसका अर्थ, या आपका सुझाव लिखिए"></textarea><div class="fcnt"><span id="fb_cnt">0</span> / 1000</div></div>
+<div class="ok" id="fb_ok" role="status" aria-live="polite"></div>
+<div class="acts"><button type="button" class="sec fcancel">रद्द करें</button><button type="submit" class="pri" id="fb_send"><span class="fspin" aria-hidden="true"></span><span class="flbl">सुझाव भेजें</span></button></div>
+<p class="fpriv"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> आपकी जानकारी सिर्फ़ BOSC टीम तक जाती है, कहीं और साझा नहीं होती।</p></form>`}
+function fbBind(pre){const g=i=>document.getElementById(i);let type='शब्द सुधार';const w=g('fb_w');if(!w)return;const sg=w.parentNode.querySelector('.sg'),form=w.closest('form'),mx=g('fb_mx'),note=g('fb_note'),cnt=g('fb_cnt');
+ const mxShow=()=>mx.classList.toggle('on',['शब्द सुधार','नया शब्द','गलती'].includes(type));mxShow();
+ form.querySelectorAll('.types button').forEach(b=>b.onclick=()=>{type=b.dataset.ft;form.querySelectorAll('.types button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b?'true':'false')});mxShow()});
+ note.addEventListener('input',()=>{cnt.textContent=note.value.length;cnt.parentNode.classList.toggle('near',note.value.length>900)});
+ const showCur=k=>{const c=g('fb_cur');if(k&&entries[k]){const e=entries[k],s=first(e);c.innerHTML=`<b>${esc(cap(e.w))}</b> (${esc(e.dv)}) · अभी का अर्थ: ${esc(s.hi||'—')} · <i>${esc(s.en||'')}</i>`;c.classList.add('on')}else c.classList.remove('on')};
+ w.oninput=()=>{const r=w.value.trim()?search(w.value,'sat').slice(0,6):[];sg.innerHTML=r.map(k=>`<div role="option" data-k="${esc(k)}">${esc(cap(entries[k].w))}<small>${esc(gloss(entries[k]).slice(0,50))}</small></div>`).join('');sg.style.display=r.length?'block':'none';showCur(entries[key(w.value)]?key(w.value):null)};
+ w.onblur=()=>setTimeout(()=>sg.style.display='none',180);
  sg.onclick=e=>{const d=e.target.closest('[data-k]');if(d){w.value=entries[d.dataset.k].w;sg.style.display='none';showCur(d.dataset.k)}};
- g('fb_s').onclick=e=>{const sp=[...g('fb_s').children],i=sp.indexOf(e.target);if(i>=0){stars=i+1;sp.forEach((x,j)=>x.classList.toggle('on',j<stars))}};
  if(pre&&entries[pre]){w.value=entries[pre].w;showCur(pre)}
- const txt=()=>`SantalSabad सुझाव\nप्रकार: ${type}\nशब्द: ${w.value}\nहिन्दी अर्थ: ${g('fb_hi').value}\nअंग्रेज़ी अर्थ: ${g('fb_en').value}\nटिप्पणी: ${g('fb_note').value}\nनाम: ${g('fb_n').value} (${(g('fb_loc')||{}).value||''})\nरेटिंग: ${stars?stars+'/5':'-'}\nपेज: ${location.href}`;
- const sobj=()=>({t:type,w:w.value.trim(),hi:g('fb_hi').value.trim(),en:g('fb_en').value.trim(),note:g('fb_note').value.trim().slice(0,300),n:g('fb_n').value.trim()});
- const ok=m=>{const o=g('fb_ok');o.textContent=m;o.classList.add('on')};
- const valid=()=>{if(!w.value.trim()&&!g('fb_note').value.trim()){ok('कृपया शब्द या टिप्पणी लिखिए।');return false}return true};
+ const V=i=>(g(i)||{}).value||'';
+ const txt=()=>`SantalSabad सुझाव\nश्रेणी: ${type}\nशब्द: ${w.value}\nहिन्दी अर्थ: ${V('fb_hi')}\nअंग्रेज़ी अर्थ: ${V('fb_en')}\nसंदेश: ${note.value}\nनाम: ${V('fb_n')}\nईमेल/फ़ोन: ${V('fb_c')}\nपेज: ${location.href}`;
+ const sobj=()=>({t:type,w:w.value.trim(),hi:V('fb_hi').trim(),en:V('fb_en').trim(),note:note.value.trim().slice(0,300),n:V('fb_n').trim()});
+ const ok=(m,err)=>{const o=g('fb_ok');o.textContent=m;o.classList.add('on');o.classList.toggle('err',!!err)};
+ const valid=()=>{if(!w.value.trim()&&!note.value.trim()){ok('कृपया संदेश या संबंधित शब्द लिखिए।',1);note.focus();return false}return true};
  const save=()=>{const L=JSON.parse(localStorage.getItem('ss_feedback')||'[]');L.push({t:Date.now(),text:txt(),link:sugLink(sobj())});localStorage.setItem('ss_feedback',JSON.stringify(L.slice(-50)))};
- g('fb_copy').onclick=async()=>{if(!valid())return;try{await navigator.clipboard.writeText(txt());ok('कॉपी हो गया। अब इसे BOSC को भेज दीजिए।')}catch(e){ok(txt())}};
- g('fb_send').onclick=async()=>{if(!valid())return;save();const bt=g('fb_send');bt.disabled=true;ok('भेजा जा रहा है…');
-  const data={_subject:'SantalSabad सुझाव: '+(w.value||type),_template:'table',_captcha:'false','प्रकार':type,'शब्द':w.value,'हिन्दी अर्थ':g('fb_hi').value,'अंग्रेज़ी अर्थ':g('fb_en').value,'संदेश':g('fb_note').value,'नाम':g('fb_n').value,'गाँव/जगह':(g('fb_loc')||{}).value||'','रेटिंग':stars?stars+'/5':'-','पेज':location.href};
+ const bt=g('fb_send'),lbl=bt.querySelector('.flbl');
+ const send=async()=>{if(bt.disabled||!valid())return;save();bt.disabled=true;bt.classList.add('busy');lbl.textContent='भेजा जा रहा है…';g('fb_ok').classList.remove('on');
+  const c=V('fb_c').trim();
+  const data={_subject:'SantalSabad सुझाव: '+(w.value||type),_template:'table',_captcha:'false','प्रकार':type,'शब्द':w.value,'हिन्दी अर्थ':V('fb_hi'),'अंग्रेज़ी अर्थ':V('fb_en'),'संदेश':note.value,'नाम':V('fb_n'),'ईमेल/फ़ोन':c,'पेज':location.href};
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))data._replyto=c;
   data['Admin लिंक (क्लिक करके जोड़ें)']=sugLink(sobj());
   try{const r=await fetch('https://formsubmit.co/ajax/'+(TEXTS.fb_formid||OWNER),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
-   if(!r.ok||j.success==='false'||j.success===false)throw 0;ok('धन्यवाद! आपका सुझाव BOSC को भेज दिया गया।');window._fbDone&&window._fbDone()}
-  catch(e){ok('इंटरनेट या सर्वर की दिक़्क़त से नहीं भेजा जा सका। ईमेल ऐप खुल रहा है।');location.href='mailto:'+OWNER+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(txt())}
-  finally{bt.disabled=false}}}
+   if(!r.ok||j.success==='false'||j.success===false)throw 0;bt.classList.remove('busy');bt.classList.add('done');lbl.textContent='✓ भेज दिया गया';ok('धन्यवाद! आपका सुझाव BOSC को भेज दिया गया।');setTimeout(()=>{window._fbDone&&window._fbDone()},700)}
+  catch(e){bt.classList.remove('busy');bt.disabled=false;lbl.textContent='सुझाव भेजें';ok('इंटरनेट या सर्वर की दिक़्क़त से नहीं भेजा जा सका। ईमेल ऐप खुल रहा है।',1);location.href='mailto:'+OWNER+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(txt())}};
+ form.onsubmit=e=>{e.preventDefault();send();return false}}
 
 
 /* ===== v32: Admin entry form (full format) ===== */
@@ -2849,6 +2967,42 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-upi]');if(
  const c=e.target.closest('[data-upicp]');if(c){const id=c.dataset.upicp,done=()=>{c.textContent='✓ कॉपी हो गया';setTimeout(()=>c.textContent='📋 कॉपी',1500)};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(id).then(done,()=>prompt('UPI ID कॉपी कीजिए:',id));else prompt('UPI ID कॉपी कीजिए:',id)}});
 XR.donate=()=>`<div class="card dnpage">${crumb('सहयोग दें')}${dnBody()}</div>`;
+/* ===== v2: Admin इनलाइन एडिट मोड (सिर्फ़ admin + एडिट मोड में) ===== */
+const admOn=()=>isAdmin()&&EDIT;
+function admSync(){const on=admOn();document.body.classList.toggle('admedit',on);let c=document.getElementById('admchip');
+ if(!isAdmin()){if(c)c.remove();return}
+ if(!c){c=document.createElement('div');c.id='admchip';document.body.appendChild(c)}
+ c.className=on?'on':'';
+ c.innerHTML=`<span class="adot" aria-hidden="true"></span><span class="atx"><b>Admin मोड</b> · ${on?'क्लिक करके एडिट करें':'एडिट बंद है'}</span><button type="button" class="asw" role="switch" aria-checked="${on}" aria-label="एडिट मोड चालू / बंद" title="एडिट मोड चालू / बंद"><i></i></button>`}
+{const _ab0=adminBar;adminBar=function(){const r=_ab0.apply(this,arguments);admSync();return r}}
+{const _oe0=openEntry;openEntry=function(k,o){o=o||{};_oe0(k,o);const m=document.querySelector('#mdl.aem');if(!m)return;const e=k&&entries[k];
+  /* हेडर: शब्द पेज लिंक */
+  if(e){const hb=m.querySelector('.lhb');if(hb)hb.insertAdjacentHTML('afterbegin',`<a class="aepg" href="#/word/${encodeURIComponent(k)}">शब्द पेज ↗</a>`);const pg=m.querySelector('.aepg');if(pg)pg.addEventListener('click',()=>closeModal())}
+  /* फ़ुटर: नया शब्द जोड़ें */
+  const act=m.querySelector('.aeact');if(act&&e)act.insertAdjacentHTML('afterbegin','<button type="button" class="aebtn sec aenw">+ नया शब्द जोड़ें</button>');
+  m.addEventListener('click',ev=>{const t=ev.target;
+   if(t.closest('.aenw')){ev.stopPropagation();openEntry(null);return}
+   const d=t.closest('.aedel');if(d){const box=d.closest('.aes');const filled=[...box.querySelectorAll('[data-c]')].some(i=>i.dataset.c!=='Arth no.'&&i.value.trim());
+    if(m.querySelectorAll('.aes').length>1&&filled&&!confirm('यह अर्थ हटाएँ? (सेव करने पर ही पक्का होगा)')){ev.stopPropagation();ev.preventDefault()}}},true);
+  /* किसी खास अर्थ पर क्लिक से खुला हो तो वही अर्थ दिखाएँ */
+  if(e&&o.focus!=null){const pos=e.rows.filter(i=>hasMeaning(ROWS[i])).indexOf(+o.focus);
+   setTimeout(()=>{const S=m.querySelectorAll('.aes'),x=S[pos];if(!x)return;S.forEach(y=>y.classList.remove('aefocus'));x.classList.add('aefocus');x.scrollIntoView({block:'nearest'})},140)}}}
+const wkFromHref=h=>{const m=/^#\/word\/(.+)$/.exec(h||'');if(!m)return null;try{return decodeURIComponent(m[1])}catch(_){return null}};
+document.addEventListener('click',e=>{const t=e.target;
+ const sw=t.closest('#admchip .asw');if(sw){EDIT=!EDIT;localStorage.setItem('ss_edit',EDIT?'1':'0');adminBar();route();return}
+ if(!admOn())return;
+ if(t.closest('#admchip,#abar,.mdl,#lmodal,.sladm,input,select,textarea'))return;
+ if(t.closest('[data-newword]')){e.preventDefault();openEntry(null);return}
+ const pen=t.closest('[data-epen]');if(pen){e.preventDefault();e.stopPropagation();const tr=pen.closest('tr[data-ek]');openEntry(tr?tr.dataset.ek:null,{focus:+pen.dataset.epen});return}
+ const ce=t.closest('[contenteditable="true"]');if(ce){if(ce.closest('a')){e.preventDefault();e.stopPropagation()}return}
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+ const tr=t.closest('tr[data-ek]');if(tr&&!t.closest('button,a')&&t.closest('td.c1,td.c2,td.c7')){openEntry(tr.dataset.ek,{focus:+tr.dataset.ei});return}
+ const a=t.closest('.list a.item,.wl a,.side a[href^="#/word/"]');if(a){const k=wkFromHref(a.getAttribute('href'));if(k&&entries[k]){e.preventDefault();e.stopPropagation();openEntry(k)}return}
+ if(t.closest('.tk .tkl')&&!t.closest('[data-tkedit]')&&typeof tkEdit==='function'){e.preventDefault();tkEdit();return}
+ if(t.closest('#sl .sli.on img')){const f=document.getElementById('slrep');if(f){e.preventDefault();f.click()}return}
+},true);
+admSync();
+
 </script>
 </body>
 </html>
