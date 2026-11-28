@@ -1351,7 +1351,7 @@ const AERR={not_admin:'यह ईमेल admin नहीं है। सि�
  otp_wrong:'OTP गलत है।',otp_locked:'बहुत बार गलत OTP डाला गया। नया OTP मँगवाइए।',bad_ticket:'सत्यापन की समय-सीमा ख़त्म हो गई। फिर से OTP मँगवाइए।',weak_password:'पासवर्ड कम से कम 8 अक्षर का हो।',
  wrong_password:'गलत ईमेल या पासवर्ड।',locked:'बहुत बार गलत पासवर्ड डाला गया। 15 मिनट बाद कोशिश कीजिए।',invalid_session:'आपका लॉगिन ख़त्म हो गया (पासवर्ड बदला/हटाया गया)। फिर से लॉगिन कीजिए।',mail_failed:'ईमेल नहीं भेजा जा सका। EmailJS के Service/Template ID और Public Key जाँचिए।',bad_request:'गलत अनुरोध।'};
 /* ===== EmailJS OTP (server नहीं चाहिए). emailjs.com से ये 3 ID यहाँ डालिए ===== */
-const EMAILJS={serviceId:'',templateId:'',publicKey:''};
+const EMAILJS={serviceId:'service_g9r21ae',templateId:'template_3ty3n6f',publicKey:'MN-zWISCnUV63SiR6'};
 const EJ_OK=()=>!!(EMAILJS.serviceId&&EMAILJS.templateId&&EMAILJS.publicKey);
 const _b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const _rnd=n=>_b64(crypto.getRandomValues(new Uint8Array(n))).replace(/[^a-zA-Z0-9]/g,'');
