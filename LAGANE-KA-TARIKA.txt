@@ -1,13 +1,10 @@
-SantalSabad update v8 (29 Nov 2026): v7 + Learn & Play heading center, har section ek box mein
-Naya: har save par auto-live, heading Hindi + Santali (जैसे दुलड़ (Dulăr̤)), Admin button sirf lock icon,
-buttons par professional hover, delete ke liye professional confirm box, Admin bar mein "Find & Replace" + "Replace All",
-naya Disclaimer & Cultural Advisory. EmailJS IDs pehle se daali hain.
+SantalSabad update v9 (29 Nov 2026)
+Is zip mein 2 files hain: index.html aur sw.js. Dono repo ke root mein replace kijiye, phir push.bat (ya Cloudflare > Create deployment > main).
 
-1. index.html repo ke root mein replace kijiye, push.bat chalaiye (ya Cloudflare > Deployments > Create deployment > main).
-
-2. Auto-live ke liye EK BAAR deploy hook banaiye:
-   Cloudflare dashboard > Workers & Pages > santalsabad > Settings > Builds > Deploy hooks > Add deploy hook
-   Naam: admin-save, Branch: main > Save > jo URL mile use copy kijiye.
-   Site par Admin login > ⚙ सेटिंग्स > "Cloudflare Deploy Hook" mein paste > सेव करें.
-   (GitHub token bhi wahin saved hona chahiye.)
-   Ab har save/edit/delete/replace ke ~2 sec baad GitHub par commit hoga aur Cloudflare apne aap build karega (1-2 min mein live).
+Naya:
+1. Shabd-bhed list mein Hindi ke saath Santali: संज्ञा (ञुनुम), क्रिया (कानवा), विशेषण (गुनुन), सर्वनाम (उञुम),
+   क्रिया-विशेषण (तोनोड़), समुच्चयबोधक (तोंगे), संबंधबोधक (गानात). Chunne par dono saath dikhte hain.
+   Baaki (संख्यावाचक, निपात, निर्धारक, विस्मयादिबोधक, वाक्यांश) ke Santali naam bata dijiye, jod denge.
+2. Admin bar > "🖼 चित्र अपलोड": ek saath 1000+ tasveerein. File ka naam shabd jaisa rakhein (kuṛi.jpg ya कुड़ि.jpg).
+   Tasveerein apne aap chhoti (720px WebP) hokar EK hi commit mein live hoti hain. GitHub token zaroori.
+3. App tez: offline cache se turant khulta hai, naya data background mein aata hai (PWA).

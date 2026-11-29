@@ -1133,6 +1133,8 @@ const first=e=>Object.values(e.pos)[0][0];
 function gloss(e){const s=first(e);return [s.hi,s.en].filter(Boolean).join(' · ')}
 const wlink=k=>`<a href="#/word/${encodeURIComponent(k)}">${esc(cap(entries[k].w))}</a>`;
 
+const POSST={'संज्ञा':'ञुनुम','क्रिया':'कानवा','विशेषण':'गुनुन','सर्वनाम':'उञुम','क्रिया-विशेषण':'तोनोड़','समुच्चयबोधक':'तोंगे','संबंधबोधक':'गानात'};
+const posL=p=>{if(!p)return'';const m=Object.assign({},POSST,(typeof TEXTS!=='undefined'&&TEXTS&&TEXTS.pos_st)||{});return m[p]?`${p} (${m[p]})`:p};
 const POS=['संज्ञा','क्रिया','विशेषण','सर्वनाम','क्रिया-विशेषण','संख्यावाचक','निपात','निर्धारक','समुच्चयबोधक','संबंधबोधक','विस्मयादिबोधक','वाक्यांश'];
 const ed=(i,f,v,cls='')=>EDIT?`<span class="ed ${cls}" contenteditable="true" data-i="${i}" data-f="${esc(f)}">${esc(v)}</span>`:(v?`<span class="${cls}">${esc(v)}</span>`:'<span class="na">—</span>');
 let ENIPA=null;fetch('en_ipa.json').then(r=>r.json()).then(j=>{ENIPA=j;if(/^#\/word\//.test(location.hash)&&typeof entries!=="undefined"&&entries&&Object.keys(entries).length)route()}).catch(()=>{});
@@ -1147,7 +1149,7 @@ function entryHTML(k){const e=entries[k];if(!e)return`<div class="card"><p class
   <div class="tw"><table class="et et7"><thead><tr><th>Words</th><th>Stl. Mean.</th><th>Stl. Ucch.</th><th>Eng. Mean.</th><th>Eng. Ucch.</th><th>Hin. Mean.</th><th>Sent. Ex.</th>${EDIT?'<th></th>':''}</tr></thead><tbody>`;
   const all=[];for(const p in e.pos)e.pos[p].forEach(s=>all.push([p,s]));all.sort((a,b)=>a[1].n-b[1].n||a[1].i-b[1].i);
   all.forEach(([p,s])=>{const en=s.ex?((s.tr||'').split(' / ').find(x=>/[a-z]/i.test(x))||s.tr):s.tr;
-    h+=`<tr${EDIT?` data-ek="${esc(k)}" data-ei="${s.i}"`:''}><td class="c1"><span class="rw">${esc(cap(e.w))}</span><span class="pn">${EDIT?`<span class="ed" contenteditable="true" data-i="${s.i}" data-f="Arth no.">${s.n}</span>`:s.n} · ${EDIT?`<select data-i="${s.i}" class="possel"><option value="">—</option>${POS.concat(POS.includes(p)||!p?[]:[p]).map(x=>`<option${x===p?' selected':''}>${esc(x)}</option>`).join('')}</select>`:esc(p||'—')}</span></td>
+    h+=`<tr${EDIT?` data-ek="${esc(k)}" data-ei="${s.i}"`:''}><td class="c1"><span class="rw">${esc(cap(e.w))}</span><span class="pn">${EDIT?`<span class="ed" contenteditable="true" data-i="${s.i}" data-f="Arth no.">${s.n}</span>`:s.n} · ${EDIT?`<select data-i="${s.i}" class="possel"><option value="">—</option>${POS.concat(POS.includes(p)||!p?[]:[p]).map(x=>`<option value="${esc(x)}"${x===p?' selected':''}>${esc(posL(x))}</option>`).join('')}</select>`:esc(posL(p)||'—')}</span></td>
       <td class="c2"><span class="lb">Rom-</span>${esc(cap(e.w))}<br><span class="lb">Dev-</span><span class="dvc">${esc(e.dv)}</span></td>
       <td class="c7">${esc(cap(e.w))}${e.dv?`/<span class="dvc">${esc(e.dv)}</span>`:''}</td>
       <td class="c4">${ed(s.i,'English',s.en)}</td>
@@ -1284,7 +1286,7 @@ function advHTML(){return `<div class="card"><div class="crumb"><a href="#/">Hom
   <label>शब्द कैसे मिले<select id="av_m"><option value="start">शुरू में</option><option value="has">कहीं भी</option><option value="end">अंत में</option><option value="exact">पूरा शब्द</option></select></label>
   <label>हिन्दी अर्थ में<input id="av_hi" placeholder="जैसे: पानी"></label>
   <label>अंग्रेज़ी अर्थ में<input id="av_en" placeholder="जैसे: water"></label>
-  <label>शब्द-भेद<select id="av_p"><option value="">सब</option>${POS.map(p=>`<option>${p}</option>`).join('')}</select></label>
+  <label>शब्द-भेद<select id="av_p"><option value="">सब</option>${POS.map(p=>`<option value="${p}">${posL(p)}</option>`).join('')}</select></label>
   <label>अक्षर से शुरू<select id="av_l"><option value="">सब</option>${'abcdefghijklmnopqrstuvwxyz'.split('').map(l=>`<option value="${l}">${l.toUpperCase()}</option>`).join('')}</select></label>
   <label class="chk"><input type="checkbox" id="av_x"> सिर्फ़ उदाहरण वाले शब्द</label>
  </div><div class="advn" id="av_n"></div><div class="list" id="av_r"></div></div>`}
@@ -1474,12 +1476,12 @@ function dl(name,txt,type){const a=document.createElement('a');a.href=URL.create
 function adminBar(){let b=$('#abar');if(!isAdmin()){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='abar';document.body.appendChild(b)}
   const dirty=localStorage.getItem('ss_draft')||localStorage.getItem('ss_texts_draft')||localStorage.getItem('ss_slides_draft');
-  b.innerHTML=`<span class="abtxt"><b>एडमिन लाइव मोड सक्रिय</b> नया जोड़ें (Add), सुधारें (Edit) या हटाएँ (Delete)</span><button data-a="edit" class="${EDIT?'on':''}">${EDIT?'✎ एडिट मोड: चालू':'✎ एडिट मोड: बंद'}</button><button data-a="new">+ नया शब्द</button><button data-a="fill">🈯 हिन्दी भरें</button><button data-a="fr">🔍 Find & Replace</button><button data-a="tools">🧰 टूल</button><button data-a="inbox">📥 सुझाव</button><button data-a="tk">📢 टिकर</button>
+  b.innerHTML=`<span class="abtxt"><b>एडमिन लाइव मोड सक्रिय</b> नया जोड़ें (Add), सुधारें (Edit) या हटाएँ (Delete)</span><button data-a="edit" class="${EDIT?'on':''}">${EDIT?'✎ एडिट मोड: चालू':'✎ एडिट मोड: बंद'}</button><button data-a="new">+ नया शब्द</button><button data-a="fill">🈯 हिन्दी भरें</button><button data-a="fr">🔍 Find & Replace</button><button data-a="picup">🖼 चित्र अपलोड</button><button data-a="tools">🧰 टूल</button><button data-a="inbox">📥 सुझाव</button><button data-a="tk">📢 टिकर</button>
    <button data-a="publish" class="pub">⬆ लाइव पर पब्लिश</button><button data-a="csv">⬇ words.csv</button>${dirty?'<span class="dot">बिना सेव बदलाव</span><button data-a="discard">बदलाव हटाएँ</button>':''}<button data-a="settings">⚙ सेटिंग्स</button>`}
 document.addEventListener('click',async e=>{const t=e.target;
   const a=t.closest('#abar [data-a]')?.dataset.a;
   if(a==='edit'){EDIT=!EDIT;localStorage.setItem('ss_edit',EDIT?'1':'0');adminBar();route();return}
-  if(a==='new'){openEntry(null);return}if(a==='fr'){openFR();return}
+  if(a==='new'){openEntry(null);return}if(a==='fr'){openFR();return}if(a==='picup'){location.hash='#/picup';return}
   if(a==='fill'){location.hash='#/fill';return}if(a==='tools'){location.hash='#/admintools';return}if(a==='inbox'){location.hash='#/inbox';return}if(a==='tk'){tkEdit();return}
   if(a==='csv'){dl('words.csv',toCSV(),'csv');dl('texts.json',JSON.stringify(TEXTS,null,1),'json');return}
   if(a==='discard'){if(confirm('सारे बिना सेव बदलाव हटा दें?')){localStorage.removeItem('ss_draft');localStorage.removeItem('ss_texts_draft');localStorage.removeItem('ss_slides_draft');location.reload()}return}
@@ -1780,7 +1782,7 @@ function openEntry(k,o={}){closeModal();const e=k&&entries[k];const rows=(e?e.ro
  m.innerHTML=`<div class="lpbox aebox" role="dialog" aria-modal="true" aria-labelledby="aet">
  <div class="lhd"><div class="lhl"><div class="lem">✎</div><div><p class="lkick">ADMIN · शब्द एंट्री</p><h2 id="aet">${e?'शब्द बदलें: '+esc(cap(e.w)):'नया शब्द जोड़ें'}</h2></div></div>
   <div class="lhb"><span class="aest ${isAdmin()?'on':''}">${isAdmin()?'Admin लॉगिन है':'सेव के लिए Admin लॉगिन चाहिए'}</span><button class="lib mx" aria-label="बंद करें"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div></div>
- <div class="aebd"><datalist id="aepos">${POSL.map(x=>`<option value="${x}">`).join('')}</datalist>
+ <div class="aebd"><datalist id="aepos">${POSL.map(x=>`<option value="${x}" label="${posL(x)}">`).join('')}</datalist>
   <div class="lsec"><div class="lsh"><span class="lck">${CHK}</span><h4>मुख्य शब्द</h4></div><div class="aeg">
    <label>शब्द (रोमन संताली) *<input id="ae_w" data-m="Shabd" value="${v('Shabd')}"></label><label>देवनागरी<input data-m="Devanagari" value="${v('Devanagari')}" placeholder="${e?esc(e.dv):'खाली छोड़ें तो अपने आप बनेगा'}"></label>
    <label>उच्चारण<input data-m="Uchcharan" value="${v('Uchcharan')}"></label>
@@ -2925,9 +2927,9 @@ async function remTick(){try{if(localStorage.getItem('ss_rem')!=='1'||Notificati
 setTimeout(remTick,4000);
 
 /* सब नए पेज एक जगह */
-let PICS=null;fetch('pics.json').then(r=>r.json()).then(j=>{PICS=j;if(/^#\/(word|pics|picquiz)/.test(location.hash)&&typeof entries!=="undefined"&&entries&&Object.keys(entries).length)route()}).catch(()=>{});
-const picURL=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+(w||320);
-function picHTML(k){const p=PICS&&PICS[k];if(!p)return'';return `<figure class="wpic"><img src="${picURL(p[0],360)}" alt="${esc(entries[k].w)}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[0])}" target="_blank" rel="noopener">चित्र: Wikimedia Commons</a></figcaption></figure>`}
+let PICS=null;fetch('pics.json?v='+(localStorage.getItem('ss_picv')||'1')).then(r=>r.json()).then(j=>{PICS=j;if(/^#\/(word|pics|picquiz)/.test(location.hash)&&typeof entries!=="undefined"&&entries&&Object.keys(entries).length)route()}).catch(()=>{});
+const picURL=(f,w)=>/^img\//.test(f)?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+(w||320);
+function picHTML(k){const p=PICS&&PICS[k];if(!p)return'';return `<figure class="wpic"><img src="${picURL(p[0],360)}" alt="${esc(entries[k].w)}" loading="lazy" onerror="this.closest('figure').remove()">${/^img\//.test(p[0])?'':`<figcaption><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p[0])}" target="_blank" rel="noopener">चित्र: Wikimedia Commons</a></figcaption>`}</figure>`}
 XR.pics=()=>{if(!PICS)return'<div class="card"><p>तस्वीरें लोड हो रही हैं…</p></div>';const K=Object.keys(PICS).filter(k=>entries[k]).sort();
  return `<div class="card"><div class="crumb"><a href="#/">Home</a> › चित्र शब्दकोश</div><h2 class="dm" style="margin-top:0">🖼 चित्र शब्दकोश</h2><p class="xsub">${K.length} शब्द तस्वीरों के साथ। तस्वीर पर क्लिक करके पूरा अर्थ देखिए। <a href="#/picquiz">🧩 चित्र पहचानो खेल ›</a></p>
  <div class="pgrid">${K.map(k=>`<a href="#/word/${encodeURIComponent(k)}"><img src="${picURL(PICS[k][0],220)}" loading="lazy" alt="" onerror="this.parentNode.remove()"><b>${esc(cap(entries[k].w))}</b><span>${esc(hi1(entries[k])||(first(entries[k]).en||'').split(/[;,]/)[0])}</span></a>`).join('')}</div><p class="xsub" style="margin-top:14px">सभी तस्वीरें Wikimedia Commons से हैं; हर तस्वीर का लाइसेंस उसके पेज पर है।</p></div>`};
@@ -3108,6 +3110,60 @@ function openFR(){if(!isAdmin())return;document.getElementById('frm')?.remove();
 .learn .lbox .lgh::before{content:"";width:5px;height:20px;border-radius:3px;background:#1f5fae}
 .learn .lbox .lrngrid{margin:0}
 @media(max-width:560px){.learn .lbox{padding:14px 12px 16px;border-radius:12px}}
+</style>
+
+<script>
+/* ===== थोक चित्र अपलोड (1000+): सब एक commit में ===== */
+const PU={files:[],busy:false};
+function puSlug(k){const b=k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'w';let h=0;for(const c of k)h=(h*31+c.codePointAt(0))>>>0;return b+'-'+h.toString(36)}
+function puMatch(name){const base=name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').replace(/\s*\(\d+\)$/,'').trim();const k=key(base);if(entries[k])return k;
+ if(!window._dvIdx){window._dvIdx={};for(const kk in entries){const d=(entries[kk].dv||'').trim();if(d&&!window._dvIdx[d])window._dvIdx[d]=kk}}return window._dvIdx[base]||null}
+async function puShrink(file,max=720,q=.8){const bm=await createImageBitmap(file);const r=Math.min(1,max/Math.max(bm.width,bm.height)),w=Math.round(bm.width*r),h=Math.round(bm.height*r);
+ const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bm,0,0,w,h);bm.close&&bm.close();
+ let d=c.toDataURL('image/webp',q);if(!/^data:image\/webp/.test(d))d=c.toDataURL('image/jpeg',q);return{d,w,h}}
+async function ghJ(u,o={}){const H={Authorization:'Bearer '+String(GHT()||'').replace(/[^\x21-\x7e]/g,''),Accept:'application/vnd.github+json','Content-Type':'application/json'};
+ for(let n=0;n<4;n++){let r;try{r=await fetch('https://api.github.com/repos/'+GHR()+u,Object.assign({headers:H},o))}catch(e){await new Promise(z=>setTimeout(z,1500*(n+1)));continue}
+  if(r.status===403||r.status===429){const ra=+r.headers.get('retry-after')||20;if(n<3){await new Promise(z=>setTimeout(z,ra*1000));continue}}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||r.status);return j}throw new Error('GitHub से कनेक्ट नहीं हो पाया')}
+XR.picup=()=>{if(!isAdmin())return'<div class="card"><p>यह पेज सिर्फ़ Admin के लिए है।</p></div>';setTimeout(puBind,0);
+ return `<div class="card pu"><div class="crumb"><a href="#/">Home</a> › चित्र अपलोड</div><h2 class="dm" style="margin-top:0">🖼 थोक चित्र अपलोड</h2>
+ <p class="xsub">एक साथ 1000+ तस्वीरें चुनिए। फ़ाइल का नाम शब्द जैसा रखें (जैसे <b>kuṛi.jpg</b> या <b>कुड़ि.jpg</b>), नाम से शब्द अपने आप जुड़ जाएगा। तस्वीरें छोटी (WebP, 720px) करके एक ही बार में लाइव होंगी।</p>
+ <label class="pu-drop" id="pudrop"><input type="file" id="pufile" accept="image/*" multiple hidden><span class="pu-ic">⬆</span><b>तस्वीरें चुनें या यहाँ खींचकर छोड़ें</b><small>JPG, PNG, WebP · जितनी चाहें</small></label>
+ <div id="pusum" class="pu-sum"></div><div id="pulist" class="pu-list"></div>
+ <div class="pu-act"><button type="button" class="abtn abl" id="pugo" disabled>⬆ सभी अपलोड करके लाइव करें</button><span id="pust" class="pu-st"></span></div><div class="pu-bar"><i id="pubar"></i></div></div>`};
+function puBind(){const f=$('#pufile'),dz=$('#pudrop');if(!f)return;f.onchange=()=>puAdd([...f.files]);
+ dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');puAdd([...e.dataTransfer.files].filter(x=>/^image\//.test(x.type)))};
+ $('#pugo').onclick=puRun;$('#pulist').onchange=e=>{const i=e.target.dataset.pui;if(i!=null){const k=key(e.target.value.trim());PU.files[+i].k=entries[k]?k:null;puDraw()}};puDraw()}
+function puAdd(L){L.forEach(file=>PU.files.push({file,k:puMatch(file.name)}));puDraw()}
+function puDraw(){const ok=PU.files.filter(x=>x.k).length,bad=PU.files.length-ok;const sm=$('#pusum');if(!sm)return;
+ sm.innerHTML=PU.files.length?`<span class="g">✅ ${ok} शब्द से जुड़ीं</span>${bad?`<span class="r">⚠ ${bad} नहीं जुड़ीं (नीचे शब्द लिखें)</span>`:''}<button type="button" class="lbtn" onclick="PU.files=[];puDraw()">सब हटाएँ</button>`:'';
+ const bads=PU.files.map((x,i)=>[x,i]).filter(([x])=>!x.k).slice(0,200);
+ $('#pulist').innerHTML=bads.map(([x,i])=>`<div class="pu-r"><span>${esc(x.file.name)}</span><input data-pui="${i}" placeholder="सही शब्द (Roman)" list="puwl"></div>`).join('')+(bads.length?'<datalist id="puwl">'+order.slice(0,3000).map(k=>`<option value="${esc(entries[k].w)}">`).join('')+'</datalist>':'');
+ $('#pugo').disabled=!ok||PU.busy}
+async function puRun(){if(PU.busy)return;if(!GHT()){ssToast('पहले ⚙ सेटिंग्स में GitHub token डालिए',0);return}
+ const L=PU.files.filter(x=>x.k);if(!L.length)return;PU.busy=true;puDraw();const st=$('#pust'),bar=$('#pubar');const set=(t,p)=>{st.textContent=t;bar.style.width=p+'%'};
+ try{const ref=await ghJ('/git/ref/heads/main'),head=ref.object.sha,hc=await ghJ('/git/commits/'+head);let base=hc.tree.sha;
+  const pics=Object.assign({},PICS||{});let batch=[],size=0,done=0;
+  const flush=async()=>{if(!batch.length)return;const t=await ghJ('/git/trees',{method:'POST',body:JSON.stringify({base_tree:base,tree:batch})});base=t.sha;batch=[];size=0};
+  for(const x of L){const {d,w,h}=await puShrink(x.file);const path='img/w/'+puSlug(x.k)+'.svg';
+   const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" xlink:href="${d}"/></svg>`;
+   batch.push({path,mode:'100644',type:'blob',content:svg});size+=svg.length;pics[x.k]=[path,'local'];done++;set(`तैयार: ${done}/${L.length}`,Math.round(done/L.length*85));
+   if(size>3.5e6)await flush()}
+  await flush();set('लाइव कर रहे हैं…',92);
+  batch.push({path:'pics.json',mode:'100644',type:'blob',content:JSON.stringify(pics)});await flush();
+  const c=await ghJ('/git/commits',{method:'POST',body:JSON.stringify({message:`Admin: ${L.length} चित्र अपलोड`,tree:base,parents:[head]})});
+  await ghJ('/git/refs/heads/main',{method:'PATCH',body:JSON.stringify({sha:c.sha})});await deployHook();
+  PICS=pics;localStorage.setItem('ss_picv',String(Date.now()));PU.files=PU.files.filter(x=>!x.k);set(`✅ ${L.length} चित्र लाइव हो रहे हैं (1-2 मिनट)`,100);ssToast(`${L.length} चित्र अपलोड हो गए`,1)}
+ catch(err){set('❌ '+err.message,0);ssToast('अपलोड नहीं हुआ: '+err.message,0)}
+ PU.busy=false;puDraw()}
+</script>
+<style>
+.pu-drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed #9cc0ea;border-radius:16px;padding:34px 16px;background:#f7faff;cursor:pointer;text-align:center;transition:.15s}.pu-drop:hover,.pu-drop.on{background:#eaf2fd;border-color:#1f5fae}
+.pu-ic{width:48px;height:48px;border-radius:50%;background:#1f5fae;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}.pu-drop small{color:#64748b}
+.pu-sum{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}.pu-sum .g{color:#0f5132;font-weight:700}.pu-sum .r{color:#b45309;font-weight:700}
+.pu-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}.pu-r{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid #e5eaf1;border-radius:8px;padding:6px 10px}.pu-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pu-r input{border:1px solid #cfd8e3;border-radius:6px;padding:6px 8px;min-width:180px}
+.pu-act{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.pu-act .abtn:disabled{opacity:.5;cursor:not-allowed}.pu-st{font-weight:600;color:#1f5fae}
+.pu-bar{height:6px;background:#e8eef6;border-radius:4px;margin-top:10px;overflow:hidden}.pu-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2b74c9,#1f5fae);transition:width .3s}
 </style>
 </body>
 </html>
