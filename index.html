@@ -1133,7 +1133,7 @@ const first=e=>Object.values(e.pos)[0][0];
 function gloss(e){const s=first(e);return [s.hi,s.en].filter(Boolean).join(' · ')}
 const wlink=k=>`<a href="#/word/${encodeURIComponent(k)}">${esc(cap(entries[k].w))}</a>`;
 
-const POSST={'संज्ञा':'ञुनुम','क्रिया':'कानवा','विशेषण':'गुनुन','सर्वनाम':'उञुम','क्रिया-विशेषण':'तोनोड़','समुच्चयबोधक':'तोंगे','संबंधबोधक':'गानात'};
+const POSST={'संज्ञा':'ञुनुम','क्रिया':'काजञुनुम/कानवा','विशेषण':'गुणुम','सर्वनाम':'उञुनुम','क्रिया-विशेषण':'काजञुनुम गुणुम','समुच्चयबोधक':'जोनोड़','संबंधबोधक':'तोपोल','विस्मयादिबोधक':'हाहाड़ा उनुदुक्'};
 const posL=p=>{if(!p)return'';const m=Object.assign({},POSST,(typeof TEXTS!=='undefined'&&TEXTS&&TEXTS.pos_st)||{});return m[p]?`${p} (${m[p]})`:p};
 const POS=['संज्ञा','क्रिया','विशेषण','सर्वनाम','क्रिया-विशेषण','संख्यावाचक','निपात','निर्धारक','समुच्चयबोधक','संबंधबोधक','विस्मयादिबोधक','वाक्यांश'];
 const ed=(i,f,v,cls='')=>EDIT?`<span class="ed ${cls}" contenteditable="true" data-i="${i}" data-f="${esc(f)}">${esc(v)}</span>`:(v?`<span class="${cls}">${esc(v)}</span>`:'<span class="na">—</span>');

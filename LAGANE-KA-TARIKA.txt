@@ -1,4 +1,4 @@
-SantalSabad update v10 (29 Nov 2026): v9 + ye naya
+SantalSabad update v11 (29 Nov 2026): v10 + shabd-bhed ke Santali naam aapki sheet (Sabad-Oparom) se
 - Admin bar: "🚀 एक क्लिक में लाइव" (koi popup nahi, upar chhota sandesh aata hai)
 - Padhkar sunana turant shuru: device ki apni (offline) aawaz pehle chuni jaati hai
 - Neeche reader bar mein "👆 टैप-पढ़ें": chalu karke kisi bhi line/shabd par click kijiye, turant padhega
