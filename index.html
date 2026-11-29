@@ -2242,7 +2242,7 @@ learnBand=function(){const q=LS('ss_quiz',{}),due=srsDue().length,B=badges().fil
   ['खेल',[['#/games/listen','🔊','सुनकर पहचानो','आवाज़ से शब्द'],['#/games/jumble','🔀','अक्षर जोड़ो','बिखरे अक्षर'],['#/games/match','🧩','जोड़ी मिलाओ','संताली-हिन्दी'],['#/games/ws','🔎','शब्द खोज','अक्षरों के जाल में'],['#/kids','🧒','बच्चों का कोना','चित्र वाले शब्द'],['#/badges','🏅','बैज',`${B} बैज मिले`]]],
   ['लिपि और टूल',[['#/roman','Aa','रोमन चार्ट','अक्षर और चिह्न'],['#/devanagari','अ','देवनागरी चार्ट','अक्षर और मात्राएँ'],['#/convert','🔄','लिपि बदलें','रोमन ⇄ देवनागरी'],['#/gloss','🧾','वाक्य समझो','हर शब्द का अर्थ'],['#/hindi','🔤','हिन्दी → संताली','हिन्दी से खोजें'],['#/saved','⭐','मेरे शब्द',n?`${n} शब्द सेव`:'⭐ से सेव कीजिए']]],
   ['और देखें',[['#/stories','📖','कहानी और गीत','हिन्दी अर्थ के साथ'],['#/festivals','🎉','त्योहार','सोहराय, बाहा, करम…'],['#/gallery','🖼','चित्र शब्दकोश','तस्वीरों में'],['#/cards/family','✂','फ़्लैशकार्ड प्रिंट','काटने वाले कार्ड'],['#/offline','📴','ऑफ़लाइन',localStorage.getItem('ss_offline')?'✅ तैयार':'बिना इंटरनेट'],['#/stats','📊','आँकड़े','कितने शब्द'],['#/thanks','🙏','धन्यवाद','योगदानकर्ता'],['#/poster','🔳','QR पोस्टर','गाँव-स्कूल के लिए'],['#/developers','🧑‍💻','डेवलपर / डेटा','JSON, widget']]]];
- return `<section class="learn"><div class="wrap"><h2 class="dm sec">सीखें और खेलें</h2>${G.map(([h,T])=>`<h3 class="lgh">${h}</h3><div class="lrngrid">${T.map(t=>`<a class="ltile" href="${t[0]}"><span class="li">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></a>`).join('')}${h==='और देखें'?'<button type="button" class="ltile linst" data-install="1"><span class="li">📲</span><b>App इंस्टॉल करें</b><small>फ़ोन पर ऐप की तरह</small></button>':''}</div>`).join('')}</div></section>`};
+ return `<section class="learn"><div class="wrap"><h2 class="dm sec">सीखें और खेलें</h2>${G.map(([h,T])=>`<div class="lbox"><h3 class="lgh">${h}</h3><div class="lrngrid">${T.map(t=>`<a class="ltile" href="${t[0]}"><span class="li">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></a>`).join('')}${h==='और देखें'?'<button type="button" class="ltile linst" data-install="1"><span class="li">📲</span><b>App इंस्टॉल करें</b><small>फ़ोन पर ऐप की तरह</small></button>':''}</div></div>`).join('')}</div></section>`};
 
 
 /* ===== v44 ===== */
@@ -3100,7 +3100,14 @@ function openFR(){if(!isAdmin())return;document.getElementById('frm')?.remove();
 .dsc-hd{border-left:4px solid #1f5fae;padding:4px 12px;margin-bottom:12px}.dsc-k{margin:0;font-weight:700;color:#011f43;font-size:17px}.dsc-v{margin:2px 0 0;color:#64748b;font-size:13px}
 .dsc-note{background:#f2f7ff;border:1px solid #d6e4f5;border-radius:10px;padding:12px 14px;margin-bottom:14px}.dsc-note p{margin:0}.dsc-en{margin-top:6px!important;color:#475569;font-size:14px}.dsc-s{font-weight:500;color:#64748b;font-size:.85em}
 @media(max-width:560px){.fr-g{grid-template-columns:1fr}}
-body.dark .sscf-b{background:#0f1b2d;color:#e5ecf5}body.dark .sscf-b h3{color:#e5ecf5}body.dark .sscf-b p{color:#b6c3d4}body.dark .dsc-note{background:#13233a;border-color:#24406a}
+</style>
+<style>
+.learn h2.sec{text-align:center!important;margin-left:auto;margin-right:auto}
+.learn .lbox{background:#fff;border:1px solid #dfe6ef;border-radius:16px;padding:18px 20px 20px;margin:0 0 22px;box-shadow:0 4px 16px rgba(1,31,67,.06)}
+.learn .lbox .lgh{margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid #e8eef6;color:#011f43;font-size:20px;display:flex;align-items:center;gap:8px}
+.learn .lbox .lgh::before{content:"";width:5px;height:20px;border-radius:3px;background:#1f5fae}
+.learn .lbox .lrngrid{margin:0}
+@media(max-width:560px){.learn .lbox{padding:14px 12px 16px;border-radius:12px}}
 </style>
 </body>
 </html>

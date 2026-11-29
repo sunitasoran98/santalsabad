@@ -1,4 +1,4 @@
-SantalSabad update v7 (29 Nov 2026): v6 + GitHub publish fix (retry, saaf error message, 2.5 MB words.csv support)
+SantalSabad update v8 (29 Nov 2026): v7 + Learn & Play heading center, har section ek box mein
 Naya: har save par auto-live, heading Hindi + Santali (जैसे दुलड़ (Dulăr̤)), Admin button sirf lock icon,
 buttons par professional hover, delete ke liye professional confirm box, Admin bar mein "Find & Replace" + "Replace All",
 naya Disclaimer & Cultural Advisory. EmailJS IDs pehle se daali hain.
