@@ -623,7 +623,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}
 .lmain .fbin{padding:20px}
 .lmain .fbin .fwel{display:none}
 
-.wbtn.wadm{border-color:#059669!important;color:#047857!important}.wbtn.wadm:hover{background:#ecfdf5!important;color:#047857!important;border-color:#34d399!important}.wbtn.wlock{padding:8px 12px;display:inline-flex;align-items:center}.wbtn.wlock svg{width:17px;height:17px}
+.wbtn.wadm{border-color:#059669!important;color:#047857!important}.wbtn.wadm:hover{background:#ecfdf5!important;color:#047857!important;border-color:#34d399!important}.wbtn.wadm.wlock{padding:7px 12px;display:inline-flex;align-items:center;border-color:var(--line)!important}.wbtn.wadm.wlock:hover{background:#fff8eb!important;border-color:#f3c98b!important}.wbtn.wlock svg{width:20px;height:20px}
 .aebox{max-width:900px}
 .aebd{flex:1;overflow-y:auto;padding:20px;background:#f8fafc;display:flex;flex-direction:column;gap:14px}
 @media(min-width:640px){.aebd{padding:24px 28px}}
@@ -1160,7 +1160,7 @@ function entryHTML(k){const e=entries[k];if(!e)return`<div class="card"><p class
   h+='</tbody></table></div>';
   if(EDIT)h+=`<div class="adm-row"><button class="abtn abl" data-aedit="${esc(k)}">✎ एडिट पैनल खोलें</button><button class="abtn" data-addsense="${esc(k)}">+ नया अर्थ जोड़ें</button><button class="abtn" data-newword="1">+ नया शब्द जोड़ें</button><button class="abtn red" data-delword="${esc(k)}">पूरा शब्द हटाएँ</button></div>`;
   if(e.rel)h+=`<div class="rel"><b>संबंधित शब्द:</b> ${e.rel.split(/[;,]/).map(x=>x.trim()).filter(Boolean).map(x=>`<a href="#/word/${encodeURIComponent(key(x))}">${esc(x)}</a>`).join('')}</div>`;
-  h+=`<div class="wtools"><button type="button" class="wbtn" data-sayall="${esc(k)}">🔊 पूरा सुनें</button><button type="button" class="wbtn" data-say="${esc(k)}">🔈 सिर्फ़ शब्द</button><button type="button" class="wbtn wbm${BM().includes(k)?' on':''}" data-bm="${esc(k)}">${BM().includes(k)?'★ सेव है':'☆ सेव करें'}</button><button type="button" class="wbtn" data-share="${esc(k)}">📤 शेयर</button><button type="button" class="wbtn" data-copy="${esc(k)}">📋 कॉपी</button>${isAdmin()?`<button type="button" class="wbtn wadm" data-rec="${esc(k)}">🎙 ${AUD()[k]?'आवाज़ बदलें':'आवाज़ रिकॉर्ड'}</button>`:''}<button type="button" class="wbtn" data-fbw="${esc(k)}">✎ इस शब्द पर सुझाव</button><button type="button" class="wbtn wadm wlock" data-aedit="${esc(k)}" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></button></div>`;
+  h+=`<div class="wtools"><button type="button" class="wbtn" data-sayall="${esc(k)}">🔊 पूरा सुनें</button><button type="button" class="wbtn" data-say="${esc(k)}">🔈 सिर्फ़ शब्द</button><button type="button" class="wbtn wbm${BM().includes(k)?' on':''}" data-bm="${esc(k)}">${BM().includes(k)?'★ सेव है':'☆ सेव करें'}</button><button type="button" class="wbtn" data-share="${esc(k)}">📤 शेयर</button><button type="button" class="wbtn" data-copy="${esc(k)}">📋 कॉपी</button>${isAdmin()?`<button type="button" class="wbtn wadm" data-rec="${esc(k)}">🎙 ${AUD()[k]?'आवाज़ बदलें':'आवाज़ रिकॉर्ड'}</button>`:''}<a class="wbtn wwa" href="https://wa.me/?text=${encodeURIComponent(cap(e.w)+(e.dv?" ("+e.dv+")":"")+" = "+(hi1(e)||first(e).en||"")+"\nSantalSabad: "+location.origin+location.pathname+"#/word/"+encodeURIComponent(k))}" target="_blank" rel="noopener">🟢 WhatsApp</a><button type="button" class="wbtn" data-fc="${esc(k)}">🃏 फ़्लैशकार्ड में जोड़ें</button><button type="button" class="wbtn" data-fbw="${esc(k)}">✎ इस शब्द पर सुझाव</button>${isAdmin()?`<button type="button" class="wbtn wadm" data-pic1="${esc(k)}">📷 ${PICS&&PICS[k]?"चित्र बदलें":"चित्र जोड़ें"}</button>`:''}<button type="button" class="wbtn wadm wlock" data-aedit="${esc(k)}" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7.6 10.5V7.6a4.4 4.4 0 018.8 0v2.9" fill="none" stroke="#64748b" stroke-width="2.2"/><rect x="4.5" y="10" width="15" height="11.2" rx="2.6" fill="#f59e0b"/><circle cx="12" cy="14.6" r="1.8" fill="#7c2d12"/><rect x="11.15" y="15.3" width="1.7" height="3.3" rx=".85" fill="#7c2d12"/></svg></button></div>`;
   h+=`<div class="cite">SantalSabad: Santali Hindi English Dictionary, “${esc(cap(e.w))}”, by BOSC.</div></div>`;return h}
 
 function listHTML(title,keys){return `<div class="card"><div class="crumb"><a href="#/">Home</a> › ${esc(title)}</div><h2 class="dm" style="margin-top:0;font-size:32px">${esc(title)}</h2>${keys.length?'<div class="xact noprint"><button class="xbtn sec" data-print="1">🖨 प्रिंट / PDF</button></div>':''}
@@ -3141,7 +3141,7 @@ function puDraw(){const ok=PU.files.filter(x=>x.k).length,bad=PU.files.length-ok
  $('#pulist').innerHTML=bads.map(([x,i])=>`<div class="pu-r"><span>${esc(x.file.name)}</span><input data-pui="${i}" placeholder="सही शब्द (Roman)" list="puwl"></div>`).join('')+(bads.length?'<datalist id="puwl">'+order.slice(0,3000).map(k=>`<option value="${esc(entries[k].w)}">`).join('')+'</datalist>':'');
  $('#pugo').disabled=!ok||PU.busy}
 async function puRun(){if(PU.busy)return;if(!GHT()){ssToast('पहले ⚙ सेटिंग्स में GitHub token डालिए',0);return}
- const L=PU.files.filter(x=>x.k);if(!L.length)return;PU.busy=true;puDraw();const st=$('#pust'),bar=$('#pubar');const set=(t,p)=>{st.textContent=t;bar.style.width=p+'%'};
+ const L=PU.files.filter(x=>x.k);if(!L.length)return;PU.busy=true;puDraw();const st=$('#pust'),bar=$('#pubar');const set=(t,p)=>{if(st)st.textContent=t;if(bar)bar.style.width=p+'%';if(!st&&(p===100||p===0||p>=92))ssToast(t,p!==0)};
  try{const ref=await ghJ('/git/ref/heads/main'),head=ref.object.sha,hc=await ghJ('/git/commits/'+head);let base=hc.tree.sha;
   const pics=Object.assign({},PICS||{});let batch=[],size=0,done=0;
   const flush=async()=>{if(!batch.length)return;const t=await ghJ('/git/trees',{method:'POST',body:JSON.stringify({base_tree:base,tree:batch})});base=t.sha;batch=[];size=0};
@@ -3184,5 +3184,13 @@ document.addEventListener('click',e=>{if(localStorage.getItem('ss_tap')!=='1'||!
  u.rate=+(localStorage.getItem('ss_rate')||0.9);el.classList.add('tapread');u.onend=u.onerror=()=>el.classList.remove('tapread');speechSynthesis.speak(u)},true);
 </script>
 <style>.tapread{background:#fff6cc!important;box-shadow:0 0 0 3px #fde68a;border-radius:6px;transition:background .2s}#rdbar button.on{background:#1f5fae;color:#fff}</style>
+
+<script>
+document.addEventListener('click',e=>{const f=e.target.closest('[data-fc]');if(f){const k=f.dataset.fc;const a=BM();if(!a.includes(k)){a.push(k);localStorage.setItem('ss_bm',JSON.stringify(a))}
+  const S=JSON.parse(localStorage.getItem('ss_srs')||'{}');S[k]={b:0,d:0};localStorage.setItem('ss_srs',JSON.stringify(S));ssToast('🃏 फ़्लैशकार्ड/दोहराव में जुड़ गया',1);return}
+ const p=e.target.closest('[data-pic1]');if(p){if(!GHT()){ssToast('पहले ⚙ सेटिंग्स में GitHub token डालिए',0);return}const k=p.dataset.pic1,inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=async()=>{const file=inp.files[0];if(!file)return;PU.files=[{file,k}];ssToast('चित्र अपलोड हो रहा है…',1);await puRun();if(PICS&&PICS[k])route()};inp.click()}});
+</script>
+<style>.wbtn.wwa{text-decoration:none;display:inline-flex;align-items:center}.wbtn.wwa:hover{background:#ecfdf3;border-color:#86efac;color:#15803d}</style>
 </body>
 </html>

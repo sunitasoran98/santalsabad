@@ -1,4 +1,4 @@
-SantalSabad update v11 (29 Nov 2026): v10 + shabd-bhed ke Santali naam aapki sheet (Sabad-Oparom) se
+SantalSabad update v13 (29 Nov 2026): v12 + har shabd par WhatsApp share, फ़्लैशकार्ड में जोड़ें, aur Admin ke liye 📷 चित्र जोड़ें/बदलें
 - Admin bar: "🚀 एक क्लिक में लाइव" (koi popup nahi, upar chhota sandesh aata hai)
 - Padhkar sunana turant shuru: device ki apni (offline) aawaz pehle chuni jaati hai
 - Neeche reader bar mein "👆 टैप-पढ़ें": chalu karke kisi bhi line/shabd par click kijiye, turant padhega
