@@ -1477,7 +1477,7 @@ function adminBar(){let b=$('#abar');if(!isAdmin()){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='abar';document.body.appendChild(b)}
   const dirty=localStorage.getItem('ss_draft')||localStorage.getItem('ss_texts_draft')||localStorage.getItem('ss_slides_draft');
   b.innerHTML=`<span class="abtxt"><b>एडमिन लाइव मोड सक्रिय</b> नया जोड़ें (Add), सुधारें (Edit) या हटाएँ (Delete)</span><button data-a="edit" class="${EDIT?'on':''}">${EDIT?'✎ एडिट मोड: चालू':'✎ एडिट मोड: बंद'}</button><button data-a="new">+ नया शब्द</button><button data-a="fill">🈯 हिन्दी भरें</button><button data-a="fr">🔍 Find & Replace</button><button data-a="picup">🖼 चित्र अपलोड</button><button data-a="tools">🧰 टूल</button><button data-a="inbox">📥 सुझाव</button><button data-a="tk">📢 टिकर</button>
-   <button data-a="publish" class="pub">⬆ लाइव पर पब्लिश</button><button data-a="csv">⬇ words.csv</button>${dirty?'<span class="dot">बिना सेव बदलाव</span><button data-a="discard">बदलाव हटाएँ</button>':''}<button data-a="settings">⚙ सेटिंग्स</button>`}
+   <button data-a="publish" class="pub">🚀 एक क्लिक में लाइव</button><button data-a="csv">⬇ words.csv</button>${dirty?'<span class="dot">बिना सेव बदलाव</span><button data-a="discard">बदलाव हटाएँ</button>':''}<button data-a="settings">⚙ सेटिंग्स</button>`}
 document.addEventListener('click',async e=>{const t=e.target;
   const a=t.closest('#abar [data-a]')?.dataset.a;
   if(a==='edit'){EDIT=!EDIT;localStorage.setItem('ss_edit',EDIT?'1':'0');adminBar();route();return}
@@ -1512,11 +1512,11 @@ async function ghPut(path,content,tok,repo){tok=String(tok||'').replace(/[^\x21-
   if(r.status===403||r.status===404)throw new Error('Token को repo पर लिखने की अनुमति नहीं है (Contents: Read and write चुनें)।');
   if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||r.status)}
 async function publish(){const tok=localStorage.getItem('ss_gh_token'),repo=localStorage.getItem('ss_gh_repo')||'sunitasoran98/santalsabad';
-  if(!tok){alert('पहले Admin सेटिंग्स (⚙) में GitHub token डालिए।');openLogin();return}
-  const b=$('#abar .pub');b.textContent='पब्लिश हो रहा है…';b.disabled=true;
+  if(!tok){ssToast('पहले ⚙ सेटिंग्स में GitHub token डालिए',0);openLogin();return}
+  const b=$('#abar .pub');if(b.disabled)return;b.textContent='⏳ लाइव हो रहा है…';b.disabled=true;ssToast('लाइव हो रहा है…',1);
   try{await publishSlides(tok,repo);await ghPut('words.csv',toCSV(),tok,repo);await ghPut('texts.json',JSON.stringify(TEXTS,null,1),tok,repo);
-    await deployHook();localStorage.removeItem('ss_draft');localStorage.removeItem('ss_texts_draft');adminBar();alert('पब्लिश हो गया! 1-2 मिनट में साइट पर दिखेगा।')}
-  catch(err){alert('पब्लिश नहीं हुआ: '+err.message);adminBar()}}
+    await deployHook();localStorage.removeItem('ss_draft');localStorage.removeItem('ss_texts_draft');adminBar();ssToast('✅ लाइव हो गया! 1-2 मिनट में सबको दिखेगा',1)}
+  catch(err){ssToast('पब्लिश नहीं हुआ: '+err.message,0);adminBar()}}
 const IC={user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>',
  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>',
@@ -2957,14 +2957,14 @@ function rdText(){const root=document.querySelector('#view section');if(!root)re
   return sat?['hi',ws.map(w=>deva(w).replace(/'/g,'')).join(' ')]:['en',x]}).filter(Boolean)}
 function rdUI(){let b=document.getElementById('rdbar');if(!b){b=document.createElement('div');b.id='rdbar';b.className='noprint';document.body.appendChild(b)}
  b.innerHTML=RD.on?`<button data-rd2="p" title="${RD.paused?'चलाएँ':'रोकें'}">${RD.paused?'▶':'⏸'}</button><span>${Math.min(RD.i,RD.q.length)}/${RD.q.length}</span><button data-rd2="s" title="बंद करें">⏹</button><button data-rd2="v" title="आवाज़ सेटिंग">⚙</button>`
- :`<button data-rd2="go" title="यह पन्ना पढ़कर सुनें">🔊 पढ़कर सुनें</button><button data-rd2="v" title="आवाज़ सेटिंग (टॉप 10)">⚙</button>`}
+ :`<button data-rd2="go" title="यह पन्ना पढ़कर सुनें">🔊 पढ़कर सुनें</button><button data-rd2="tap" class="${localStorage.getItem('ss_tap')==='1'?'on':''}" title="किसी भी लाइन पर क्लिक करें, तुरंत सुनें">👆 ${localStorage.getItem('ss_tap')==='1'?'टैप-पढ़ें: चालू':'टैप-पढ़ें'}</button><button data-rd2="v" title="आवाज़ सेटिंग (टॉप 10)">⚙</button>`}
 function rdNext(){if(!RD.on||RD.paused)return;if(RD.i>=RD.q.length){rdStop();return}const [l,t]=RD.q[RD.i++],V=rdVoices(),v=l==='en'?V.en:V.hi,u=new SpeechSynthesisUtterance(t);
  if(v){u.voice=v;u.lang=v.lang}else u.lang=l==='en'?'en-IN':'hi-IN';u.rate=+(localStorage.getItem('ss_rate')||0.9);u.pitch=+(localStorage.getItem('ss_pitch')||1.05);
  u.onend=()=>{if(RD.on&&!RD.paused)rdNext()};u.onerror=e=>{if(RD.on&&!RD.paused&&e.error!=='interrupted'&&e.error!=='canceled')rdNext()};speechSynthesis.speak(u);rdUI()}
 function rdStart(){if(!window.speechSynthesis){alert('इस ब्राउज़र में पढ़कर सुनाने की सुविधा नहीं है। Chrome या Edge में खोलिए।');return}speechSynthesis.cancel();RD.q=rdText();RD.i=0;RD.on=RD.q.length>0;RD.paused=false;rdUI();rdNext()}
 function rdStop(){RD.on=false;RD.paused=false;if(window.speechSynthesis)speechSynthesis.cancel();rdUI()}
 function rdPause(){if(!RD.on)return;if(RD.paused){RD.paused=false;rdNext()}else{RD.paused=true;RD.i=Math.max(0,RD.i-1);speechSynthesis.cancel();rdUI()}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rd2]');if(b){const a=b.dataset.rd2;if(a==='go')rdStart();else if(a==='p')rdPause();else if(a==='s')rdStop();else if(a==='v')voicePop(b);e.stopPropagation();return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rd2]');if(b){const a=b.dataset.rd2;if(a==='go')rdStart();else if(a==='tap'){const on=localStorage.getItem('ss_tap')!=='1';localStorage.setItem('ss_tap',on?'1':'0');rdUI();ssToast(on?'टैप-पढ़ें चालू: किसी भी लाइन पर क्लिक कीजिए':'टैप-पढ़ें बंद',1)}else if(a==='p')rdPause();else if(a==='s')rdStop();else if(a==='v')voicePop(b);e.stopPropagation();return}
  const k=e.target.closest('[data-kvoice]');if(k){voicePop(k,{kids:1});e.stopPropagation()}});
 window.addEventListener('hashchange',()=>{if(RD.on)rdStop()});
 setTimeout(rdUI,300);
@@ -3165,5 +3165,24 @@ async function puRun(){if(PU.busy)return;if(!GHT()){ssToast('पहले ⚙ �
 .pu-act{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.pu-act .abtn:disabled{opacity:.5;cursor:not-allowed}.pu-st{font-weight:600;color:#1f5fae}
 .pu-bar{height:6px;background:#e8eef6;border-radius:4px;margin-top:10px;overflow:hidden}.pu-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2b74c9,#1f5fae);transition:width .3s}
 </style>
+
+<script>
+/* ===== तुरंत पढ़ना: आवाज़ें पहले से तैयार, लोकल आवाज़ प्राथमिक, Chrome pause-bug ठीक ===== */
+(function(){const S=window.speechSynthesis;if(!S)return;const warm=()=>S.getVoices();warm();S.addEventListener&&S.addEventListener('voiceschanged',warm);
+ const orig=S.speak.bind(S);S.speak=function(u){try{if(localStorage.getItem('ss_fast')!=='0'){const V=S.getVoices(),lp=((u.voice&&u.voice.lang)||u.lang||'hi').slice(0,2).toLowerCase();
+   if(!u.voice||!u.voice.localService){const loc=V.find(v=>v.localService&&v.lang.toLowerCase().startsWith(lp));if(loc){u.voice=loc;u.lang=loc.lang}}}}catch(_){}
+  if(S.paused)S.resume();orig(u)};})();
+/* ===== 👆 टैप-पढ़ें: किसी भी लाइन पर क्लिक करते ही पढ़े ===== */
+document.addEventListener('click',e=>{if(localStorage.getItem('ss_tap')!=='1'||!window.speechSynthesis)return;const t=e.target;
+ if(t.closest('a,button,input,select,textarea,label,[contenteditable="true"],#rdbar,#abar,.sscf,.mdl,[data-say],[data-sayall]'))return;
+ const el=t.closest('h1,h2,h3,h4,p,li,td,th,dd,dt,figcaption,small,b,.dvh,.exs,.exe,.ltile,blockquote');if(!el)return;
+ let txt=(el.innerText||'').replace(/\s+/g,' ').trim();if(!txt||txt.length>600)txt=txt.slice(0,600);if(!txt)return;
+ const isDev=/[\u0900-\u097F]/.test(txt);let lang='hi-IN';
+ if(!isDev){const ws=txt.split(/\s+/),sant=ws.filter(w=>entries[key(w.replace(/[.,;:!?()]/g,''))]).length;if(sant&&sant>=ws.length/2&&typeof deva==='function'){txt=deva(txt)}else lang='en-IN'}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang;const V=speechSynthesis.getVoices();const c=typeof curVoice==='function'?curVoice():null;
+ const v=(c&&c.lang.slice(0,2)===lang.slice(0,2))?c:V.find(x=>x.lang.replace('_','-').startsWith(lang.slice(0,2)));if(v){u.voice=v;u.lang=v.lang}
+ u.rate=+(localStorage.getItem('ss_rate')||0.9);el.classList.add('tapread');u.onend=u.onerror=()=>el.classList.remove('tapread');speechSynthesis.speak(u)},true);
+</script>
+<style>.tapread{background:#fff6cc!important;box-shadow:0 0 0 3px #fde68a;border-radius:6px;transition:background .2s}#rdbar button.on{background:#1f5fae;color:#fff}</style>
 </body>
 </html>

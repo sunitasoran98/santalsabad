@@ -1,10 +1,6 @@
-SantalSabad update v9 (29 Nov 2026)
-Is zip mein 2 files hain: index.html aur sw.js. Dono repo ke root mein replace kijiye, phir push.bat (ya Cloudflare > Create deployment > main).
-
-Naya:
-1. Shabd-bhed list mein Hindi ke saath Santali: संज्ञा (ञुनुम), क्रिया (कानवा), विशेषण (गुनुन), सर्वनाम (उञुम),
-   क्रिया-विशेषण (तोनोड़), समुच्चयबोधक (तोंगे), संबंधबोधक (गानात). Chunne par dono saath dikhte hain.
-   Baaki (संख्यावाचक, निपात, निर्धारक, विस्मयादिबोधक, वाक्यांश) ke Santali naam bata dijiye, jod denge.
-2. Admin bar > "🖼 चित्र अपलोड": ek saath 1000+ tasveerein. File ka naam shabd jaisa rakhein (kuṛi.jpg ya कुड़ि.jpg).
-   Tasveerein apne aap chhoti (720px WebP) hokar EK hi commit mein live hoti hain. GitHub token zaroori.
-3. App tez: offline cache se turant khulta hai, naya data background mein aata hai (PWA).
+SantalSabad update v10 (29 Nov 2026): v9 + ye naya
+- Admin bar: "🚀 एक क्लिक में लाइव" (koi popup nahi, upar chhota sandesh aata hai)
+- Padhkar sunana turant shuru: device ki apni (offline) aawaz pehle chuni jaati hai
+- Neeche reader bar mein "👆 टैप-पढ़ें": chalu karke kisi bhi line/shabd par click kijiye, turant padhega
+Lagana: index.html aur sw.js dono repo root mein replace karke push kijiye.
+Zaroori: publish ke liye naya GitHub token (classic, No expiration, repo) settings mein daalna hai.
