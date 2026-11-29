@@ -1,6 +1,13 @@
-SantalSabad update v5 (28 Nov 2026): EmailJS IDs already daal di gayi hain.
-1. Ye index.html repo ke root mein replace kijiye, push.bat chalaiye.
-   (Deploy na dikhe to Cloudflare > Deployments > Create deployment > main.)
-2. Site par taala icon > "Pehli baar setup" > dulartolashinfo@gmail.com > OTP bhejein > email ka OTP > naya password (8+ akshar).
-Tip: Setup se pehle Admin settings mein GitHub token save ho to password sabhi devices par chalega.
-EmailJS template mein To Email = {{to_email}} aur body mein {{otp}} hona chahiye.
+SantalSabad update v6 (29 Nov 2026)
+Naya: har save par auto-live, heading Hindi + Santali (जैसे दुलड़ (Dulăr̤)), Admin button sirf lock icon,
+buttons par professional hover, delete ke liye professional confirm box, Admin bar mein "Find & Replace" + "Replace All",
+naya Disclaimer & Cultural Advisory. EmailJS IDs pehle se daali hain.
+
+1. index.html repo ke root mein replace kijiye, push.bat chalaiye (ya Cloudflare > Deployments > Create deployment > main).
+
+2. Auto-live ke liye EK BAAR deploy hook banaiye:
+   Cloudflare dashboard > Workers & Pages > santalsabad > Settings > Builds > Deploy hooks > Add deploy hook
+   Naam: admin-save, Branch: main > Save > jo URL mile use copy kijiye.
+   Site par Admin login > ⚙ सेटिंग्स > "Cloudflare Deploy Hook" mein paste > सेव करें.
+   (GitHub token bhi wahin saved hona chahiye.)
+   Ab har save/edit/delete/replace ke ~2 sec baad GitHub par commit hoga aur Cloudflare apne aap build karega (1-2 min mein live).

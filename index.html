@@ -101,7 +101,7 @@ ol.senses>li:before{content:counter(s);position:absolute;left:0;top:13px;width:3
 .list a.item{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #eceef2;text-decoration:none}
 .list a.item b{font-size:20px;color:var(--navy2)}.list a.item span{color:var(--muted);text-align:right}
 .empty{color:var(--muted)}
-.dvh{display:flex;align-items:baseline;gap:14px;margin:8px 0 6px}
+.dvh{display:flex;align-items:baseline;gap:14px;margin:8px 0 6px;flex-wrap:wrap}.dvh .dvr{color:#1f5fae;font-weight:700;font-size:.62em}
 .dvh span{font-family:'Noto Sans Devanagari',sans-serif;font-size:30px;color:var(--red)}
 .dvh small{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
 em.dv{font-style:normal;font-weight:400;color:var(--muted);font-size:.8em;margin-left:6px}
@@ -410,7 +410,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}
 /* word tools */
 .wtools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
 .wbtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;font:600 14px "Open Sans","Noto Sans Devanagari",sans-serif;cursor:pointer;transition:.15s}
-.wbtn:hover{background:var(--navy);color:#fff}
+.wbtn{-webkit-tap-highlight-color:transparent}.wbtn:hover{background:#f2f7ff;border-color:#9cc0ea;color:#1f5fae;box-shadow:0 3px 10px rgba(31,95,174,.14);transform:translateY(-1px)}.wbtn:active{transform:none;background:#e6f0fc;box-shadow:none}.wbtn:focus-visible{outline:2px solid #1f5fae;outline-offset:2px}
 /* modal */
 .mdl{position:fixed;inset:0;z-index:500;background:rgba(8,20,40,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .18s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -623,7 +623,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}
 .lmain .fbin{padding:20px}
 .lmain .fbin .fwel{display:none}
 
-.wbtn.wadm{border-color:#059669!important;color:#047857!important}.wbtn.wadm:hover{background:#059669!important;color:#fff!important}
+.wbtn.wadm{border-color:#059669!important;color:#047857!important}.wbtn.wadm:hover{background:#ecfdf5!important;color:#047857!important;border-color:#34d399!important}.wbtn.wlock{padding:8px 12px;display:inline-flex;align-items:center}.wbtn.wlock svg{width:17px;height:17px}
 .aebox{max-width:900px}
 .aebd{flex:1;overflow-y:auto;padding:20px;background:#f8fafc;display:flex;flex-direction:column;gap:14px}
 @media(min-width:640px){.aebd{padding:24px 28px}}
@@ -1141,7 +1141,7 @@ function exLink(t,self){return esc(t).replace(/[A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’]+/g,
 function entryHTML(k){const e=entries[k];if(!e)return`<div class="card"><p class="empty">यह शब्द अभी शब्दकोश में नहीं है।</p></div>`;
   let h=`<div class="card"><div class="crumb"><a href="#/">Home</a> › ${esc(cap(e.w))}</div>
   <h1 class="hw"${EDIT?` contenteditable="true" data-word="${esc(k)}"`:''}>${esc(EDIT?e.w:cap(e.w))}</h1>
-  <div class="dvh"><span${EDIT?` contenteditable="true" data-dv="${esc(k)}"`:''}>${esc(e.dv)}</span></div>${picHTML(k)}
+  <div class="dvh"><span${EDIT?` contenteditable="true" data-dv="${esc(k)}"`:''}>${esc(e.dv)}</span>${!EDIT&&e.w?`<span class="dvr">(${esc(cap(e.w))})</span>`:''}</div>${picHTML(k)}
   ${e.ipa?`<div class="meta">उच्चारण: /${esc(e.ipa)}/</div>`:''}
   <div class="tabs"><span>अर्थ और प्रयोग</span></div>
   <div class="tw"><table class="et et7"><thead><tr><th>Words</th><th>Stl. Mean.</th><th>Stl. Ucch.</th><th>Eng. Mean.</th><th>Eng. Ucch.</th><th>Hin. Mean.</th><th>Sent. Ex.</th>${EDIT?'<th></th>':''}</tr></thead><tbody>`;
@@ -1158,7 +1158,7 @@ function entryHTML(k){const e=entries[k];if(!e)return`<div class="card"><p class
   h+='</tbody></table></div>';
   if(EDIT)h+=`<div class="adm-row"><button class="abtn abl" data-aedit="${esc(k)}">✎ एडिट पैनल खोलें</button><button class="abtn" data-addsense="${esc(k)}">+ नया अर्थ जोड़ें</button><button class="abtn" data-newword="1">+ नया शब्द जोड़ें</button><button class="abtn red" data-delword="${esc(k)}">पूरा शब्द हटाएँ</button></div>`;
   if(e.rel)h+=`<div class="rel"><b>संबंधित शब्द:</b> ${e.rel.split(/[;,]/).map(x=>x.trim()).filter(Boolean).map(x=>`<a href="#/word/${encodeURIComponent(key(x))}">${esc(x)}</a>`).join('')}</div>`;
-  h+=`<div class="wtools"><button type="button" class="wbtn" data-sayall="${esc(k)}">🔊 पूरा सुनें</button><button type="button" class="wbtn" data-say="${esc(k)}">🔈 सिर्फ़ शब्द</button><button type="button" class="wbtn wbm${BM().includes(k)?' on':''}" data-bm="${esc(k)}">${BM().includes(k)?'★ सेव है':'☆ सेव करें'}</button><button type="button" class="wbtn" data-share="${esc(k)}">📤 शेयर</button><button type="button" class="wbtn" data-copy="${esc(k)}">📋 कॉपी</button>${isAdmin()?`<button type="button" class="wbtn wadm" data-rec="${esc(k)}">🎙 ${AUD()[k]?'आवाज़ बदलें':'आवाज़ रिकॉर्ड'}</button>`:''}<button type="button" class="wbtn" data-fbw="${esc(k)}">✎ इस शब्द पर सुझाव</button><button type="button" class="wbtn wadm" data-aedit="${esc(k)}">🛡 Admin</button></div>`;
+  h+=`<div class="wtools"><button type="button" class="wbtn" data-sayall="${esc(k)}">🔊 पूरा सुनें</button><button type="button" class="wbtn" data-say="${esc(k)}">🔈 सिर्फ़ शब्द</button><button type="button" class="wbtn wbm${BM().includes(k)?' on':''}" data-bm="${esc(k)}">${BM().includes(k)?'★ सेव है':'☆ सेव करें'}</button><button type="button" class="wbtn" data-share="${esc(k)}">📤 शेयर</button><button type="button" class="wbtn" data-copy="${esc(k)}">📋 कॉपी</button>${isAdmin()?`<button type="button" class="wbtn wadm" data-rec="${esc(k)}">🎙 ${AUD()[k]?'आवाज़ बदलें':'आवाज़ रिकॉर्ड'}</button>`:''}<button type="button" class="wbtn" data-fbw="${esc(k)}">✎ इस शब्द पर सुझाव</button><button type="button" class="wbtn wadm wlock" data-aedit="${esc(k)}" title="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></button></div>`;
   h+=`<div class="cite">SantalSabad: Santali Hindi English Dictionary, “${esc(cap(e.w))}”, by BOSC.</div></div>`;return h}
 
 function listHTML(title,keys){return `<div class="card"><div class="crumb"><a href="#/">Home</a> › ${esc(title)}</div><h2 class="dm" style="margin-top:0;font-size:32px">${esc(title)}</h2>${keys.length?'<div class="xact noprint"><button class="xbtn sec" data-print="1">🖨 प्रिंट / PDF</button></div>':''}
@@ -1255,11 +1255,12 @@ async function publishSlides(tok,repo){if(!localStorage.getItem('ss_slides_draft
 /* ===== Legal pages ===== */
 const UPD='7 November 2026';
 const LEGAL={
-disclaimer:['अस्वीकरण (Disclaimer)',`<p>SantalSabad एक मुफ़्त, शैक्षिक शब्दकोश है जिसे BOSC (Baski Online Service Center) चलाता है। हम शब्दों और अर्थों को सही रखने की पूरी कोशिश करते हैं, लेकिन <b>किसी भी जानकारी की पूर्णता या शुद्धता की गारंटी नहीं देते</b>.</p>
-<h3>हिन्दी अर्थ</h3><p>कई हिन्दी अर्थ मशीन-सहायता से तैयार किए गए हैं और अभी मूल संताली भाषियों द्वारा जाँच के दौर में हैं। कृपया महत्वपूर्ण काम (क़ानूनी, सरकारी, चिकित्सा, परीक्षा) के लिए किसी विशेषज्ञ से पुष्टि करें।</p>
-<h3>देवनागरी रूप</h3><p>देवनागरी रूप रोमन संताली से अपने आप (स्वतः लिप्यंतरण) बनाया गया है, इसमें गलती हो सकती है।</p>
-<h3>बाहरी लिंक और तस्वीरें</h3><p>स्लाइडर की तस्वीरें Wikimedia Commons से ली गई असली फ़ोटो हैं (CC BY, CC BY-SA, CC0 या पब्लिक डोमेन)। हर फ़ोटो पर फ़ोटोग्राफ़र और लाइसेंस लिखा है और उसका लिंक दिया गया है। बाहरी वेबसाइटों की सामग्री के लिए हम ज़िम्मेदार नहीं हैं।</p>
-<p>इस साइट के उपयोग से होने वाले किसी भी नुकसान के लिए BOSC ज़िम्मेदार नहीं होगा।</p>`],
+disclaimer:['अस्वीकरण, स्रोत सूचना एवं क्षेत्रीय बोली विविधता',`<div class="dsc-hd"><p class="dsc-k">Disclaimer &amp; Cultural Advisory</p><p class="dsc-v">November 2026 (v3.7.4 Pro Ultra)</p></div>
+<div class="dsc-note"><p>इस प्लेटफ़ॉर्म पर उपलब्ध सभी शब्द, लोककथाएँ, गीत, परीक्षा प्रश्न, पंचांग एवं सांस्कृतिक जानकारी विभिन्न पारंपरिक, मौखिक, शैक्षिक और सार्वजनिक स्रोतों से संकलित की गई हैं। हम किसी भी सामग्री की १००% पूर्णता या आधिकारिक पुष्टि का दावा नहीं करते हैं। क्षेत्र व बोली के अनुसार संताली शब्द व उच्चारण भिन्न हो सकते हैं।</p><p class="dsc-en">(All content is compiled from diverse sources; 100% accuracy is not guaranteed and vocabulary may vary by region.)</p></div>
+<h3>1. विभिन्न स्रोतों से संकलन <span class="dsc-s">(No 100% Verification Guarantee)</span></h3><p>यह शैक्षिक और सांस्कृतिक मंच विभिन्न पुस्तकों, लोक-परंपराओं, सामुदायिक योगदानों और सार्वजनिक संदर्भ स्रोतों से तैयार किया गया है। यद्यपि सटीकता का पूरा प्रयास किया गया है, फिर भी हम किसी भी जानकारी, तिथि, परीक्षा उत्तर या शब्दार्थ की १००% पुष्टि की गारंटी नहीं देते। आधिकारिक या विधिक कार्यों हेतु मूल/सरकारी स्रोतों से सत्यापन अवश्य करें।</p>
+<h3>2. क्षेत्रीय भाषा एवं बोली विविधता <span class="dsc-s">(Regional Dialect &amp; Word Variations)</span></h3><p>संताली भाषा झारखंड (संताल परगना व कोल्हान), पश्चिम बंगाल, ओडिशा, बिहार और असम सहित विभिन्न क्षेत्रों में बोली जाती है। क्षेत्र, स्थान और पारंपरिक उच्चारण के आधार पर एक ही वस्तु या भाव के लिए संताली भाषा के शब्द, मुहावरे और देवनागरी/रोमन वर्तनी अलग-अलग हो सकते हैं।</p>
+<h3>3. Educational &amp; Non-Commercial Preservation Intent</h3><p>SantalSabad is designed solely for public educational, linguistic research, and cultural preservation purposes. All features are provided 100% free of charge for community learning.</p>
+<h3>4. Cultural Sanctity &amp; Community Feedback</h3><p>The platform deeply respects tribal customs, sacred traditions (Jaher Than, Baha, Sohrai), and ancestral heritage. Users are warmly encouraged to share local regional dialectal terms or corrections via the Feedback form.</p>`],
 terms:['उपयोग की शर्तें (Terms of Use)',`<p>SantalSabad का उपयोग करके आप इन शर्तों से सहमत होते हैं।</p><ul>
 <li>यह साइट व्यक्तिगत, शैक्षिक और गैर-व्यावसायिक उपयोग के लिए मुफ़्त है।</li><li>साइट के डेटा का उपयोग करते समय स्रोतों का श्रेय देना ज़रूरी है (देखिए कॉपीराइट और लाइसेंस)।</li>
 <li>साइट को नुकसान पहुँचाना, बॉट से भारी मात्रा में डेटा उतारना या गलत जानकारी फैलाना मना है।</li><li>Admin सुविधा सिर्फ़ BOSC द्वारा अधिकृत व्यक्तियों के लिए है।</li>
@@ -1414,6 +1415,7 @@ function openLogin(view){let m=$('#lmodal');if(!m){m=document.createElement('div
      <div class="lpane" data-lp="gh">${tok?`<div class="tksaved">✅ Token सेव है <code>••••${esc(tok.slice(-4))}</code><button type="button" class="tkdel" onclick="tokDel()">हटाएँ</button></div>`:'<p class="lhint">Token एक बार सेव करें, यह इस डिवाइस पर बना रहेगा।</p>'}
       <label class="llab">${tok?'नया token (बदलना हो तभी)':'GitHub token'}</label>${fld('atok','key','github_pat_...','password','')}
       <label class="llab">Repo</label>${fld('arepo','git','owner/repo','text',localStorage.getItem('ss_gh_repo')||'sunitasoran98/santalsabad')}
+      <label class="llab">Cloudflare Deploy Hook (हर सेव पर अपने आप लाइव)</label>${fld('ahook','git','https://api.cloudflare.com/.../deploy_hooks/...','password','')}${localStorage.getItem('ss_deploy_hook')?'<p class="lhint">✅ Deploy hook सेव है (बदलना हो तभी नया डालें)</p>':''}
       <button class="lbtn pri" onclick="adminSave()">सेव करें</button></div>
      <div class="lpane" data-lp="pw" hidden><label class="llab">पुराना पासवर्ड</label>${fld('opw','lock','••••••','password')}<label class="llab">नया पासवर्ड</label>${fld('npw','key','कम से कम 8 अक्षर','password')}<label class="llab">नया पासवर्ड दोबारा</label>${fld('npw2','key','Confirm','password')}<button class="lbtn pri" onclick="changePw()">पासवर्ड बदलें</button>
       <p class="lhint">पासवर्ड बदलते ही बाकी सभी डिवाइस से लॉगआउट हो जाएगा।</p>
@@ -1464,7 +1466,7 @@ async function delPw(){if(!confirm('Admin पासवर्ड हटाएँ?
   await aCall('deletePassword',{token:localStorage.getItem('ss_atok'),password:p},()=>{aClearSession();adminBar();route();openLogin('login');lmsg('पासवर्ड हटा दिया गया। सभी डिवाइस लॉगआउट हो गए।',1)})}
 function forgotPw(){LSTATE.purpose='reset';openLogin('otp1')}
 if(!isAdmin()){EDIT=false;localStorage.setItem('ss_edit','0')}
-function saveDraft(){try{localStorage.setItem('ss_draft',toCSV())}catch(err){try{localStorage.removeItem('ss_draft')}catch(_){}console.warn('draft too big',err)}adminBar()}
+function saveDraft(){try{localStorage.setItem('ss_draft',toCSV())}catch(err){try{localStorage.removeItem('ss_draft')}catch(_){}console.warn('draft too big',err)}adminBar();if(isAdmin()){clearTimeout(window._alT);window._alT=setTimeout(()=>liveSave((m,ok)=>ssToast(m,ok)),1800)}}
 function applyTexts(){setTimeout(()=>{const c=$('#count');if(c)c.textContent=order.length.toLocaleString('en-IN')});document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(TEXTS[k]!=null)el.innerHTML=TEXTS[k];el.contentEditable=EDIT?'true':'false';el.classList.toggle('edt',EDIT)})}
 function toCSV(){const H=[...new Set(COLS.concat(HEAD))].filter(h=>!/chiki/i.test(h));const q=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
   return H.join(',')+'\n'+ROWS.filter(r=>(r['Shabd']||'').trim()).map(r=>H.map(h=>q(r[h]||'')).join(',')).join('\n')+'\n'}
@@ -1472,20 +1474,20 @@ function dl(name,txt,type){const a=document.createElement('a');a.href=URL.create
 function adminBar(){let b=$('#abar');if(!isAdmin()){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='abar';document.body.appendChild(b)}
   const dirty=localStorage.getItem('ss_draft')||localStorage.getItem('ss_texts_draft')||localStorage.getItem('ss_slides_draft');
-  b.innerHTML=`<span class="abtxt"><b>एडमिन लाइव मोड सक्रिय</b> नया जोड़ें (Add), सुधारें (Edit) या हटाएँ (Delete)</span><button data-a="edit" class="${EDIT?'on':''}">${EDIT?'✎ एडिट मोड: चालू':'✎ एडिट मोड: बंद'}</button><button data-a="new">+ नया शब्द</button><button data-a="fill">🈯 हिन्दी भरें</button><button data-a="tools">🧰 टूल</button><button data-a="inbox">📥 सुझाव</button><button data-a="tk">📢 टिकर</button>
+  b.innerHTML=`<span class="abtxt"><b>एडमिन लाइव मोड सक्रिय</b> नया जोड़ें (Add), सुधारें (Edit) या हटाएँ (Delete)</span><button data-a="edit" class="${EDIT?'on':''}">${EDIT?'✎ एडिट मोड: चालू':'✎ एडिट मोड: बंद'}</button><button data-a="new">+ नया शब्द</button><button data-a="fill">🈯 हिन्दी भरें</button><button data-a="fr">🔍 Find & Replace</button><button data-a="tools">🧰 टूल</button><button data-a="inbox">📥 सुझाव</button><button data-a="tk">📢 टिकर</button>
    <button data-a="publish" class="pub">⬆ लाइव पर पब्लिश</button><button data-a="csv">⬇ words.csv</button>${dirty?'<span class="dot">बिना सेव बदलाव</span><button data-a="discard">बदलाव हटाएँ</button>':''}<button data-a="settings">⚙ सेटिंग्स</button>`}
 document.addEventListener('click',async e=>{const t=e.target;
   const a=t.closest('#abar [data-a]')?.dataset.a;
   if(a==='edit'){EDIT=!EDIT;localStorage.setItem('ss_edit',EDIT?'1':'0');adminBar();route();return}
-  if(a==='new'){openEntry(null);return}
+  if(a==='new'){openEntry(null);return}if(a==='fr'){openFR();return}
   if(a==='fill'){location.hash='#/fill';return}if(a==='tools'){location.hash='#/admintools';return}if(a==='inbox'){location.hash='#/inbox';return}if(a==='tk'){tkEdit();return}
   if(a==='csv'){dl('words.csv',toCSV(),'csv');dl('texts.json',JSON.stringify(TEXTS,null,1),'json');return}
   if(a==='discard'){if(confirm('सारे बिना सेव बदलाव हटा दें?')){localStorage.removeItem('ss_draft');localStorage.removeItem('ss_texts_draft');localStorage.removeItem('ss_slides_draft');location.reload()}return}
   if(a==='publish'){publish();return}
   if(a==='settings'){openLogin();return}
-  if(t.dataset.del){if(confirm('यह अर्थ हटाएँ?')){ROWS[+t.dataset.del]={};saveDraft();build();route()}return}
+  if(t.dataset.del){if(await ssConfirm('अर्थ हटाएँ','क्या आप यह अर्थ हटाना चाहते हैं? सेव होते ही यह बदलाव लाइव हो जाएगा।')){ROWS[+t.dataset.del]={};saveDraft();build();route()}return}
   if(t.dataset.addsense){openEntry(t.dataset.addsense,{addSense:1});return}
-  if(t.dataset.delword){if(confirm('पूरा शब्द "'+entries[t.dataset.delword].w+'" हटाएँ?')){entries[t.dataset.delword].rows.forEach(i=>ROWS[i]={});saveDraft();build();location.hash='#/'}return}
+  if(t.dataset.delword){if(await ssConfirm('पूरा शब्द हटाएँ','"'+entries[t.dataset.delword].w+'" के सभी अर्थ हट जाएँगे। सेव होते ही यह बदलाव लाइव हो जाएगा।')){entries[t.dataset.delword].rows.forEach(i=>ROWS[i]={});saveDraft();build();location.hash='#/'}return}
   if(EDIT&&t.closest('[contenteditable="true"]')&&t.closest('a'))e.preventDefault();
 },true);
 document.addEventListener('focusout',e=>{const el=e.target;if(!EDIT||!el.isContentEditable)return;const v=el.innerText.trim();
@@ -1504,7 +1506,7 @@ async function publish(){const tok=localStorage.getItem('ss_gh_token'),repo=loca
   if(!tok){alert('पहले Admin सेटिंग्स (⚙) में GitHub token डालिए।');openLogin();return}
   const b=$('#abar .pub');b.textContent='पब्लिश हो रहा है…';b.disabled=true;
   try{await publishSlides(tok,repo);await ghPut('words.csv',toCSV(),tok,repo);await ghPut('texts.json',JSON.stringify(TEXTS,null,1),tok,repo);
-    localStorage.removeItem('ss_draft');localStorage.removeItem('ss_texts_draft');adminBar();alert('पब्लिश हो गया! 1-2 मिनट में साइट पर दिखेगा।')}
+    await deployHook();localStorage.removeItem('ss_draft');localStorage.removeItem('ss_texts_draft');adminBar();alert('पब्लिश हो गया! 1-2 मिनट में साइट पर दिखेगा।')}
   catch(err){alert('पब्लिश नहीं हुआ: '+err.message);adminBar()}}
 const IC={user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>',
@@ -1516,7 +1518,7 @@ const IC={user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const fld=(id,ic,ph,type='text',val='')=>`<div class="lf"><span class="lfi">${IC[ic]}</span><input id="${id}" type="${type}" placeholder="${ph}" value="${esc(val)}" autocomplete="off">${type==='password'?`<button type="button" class="eyeb" onclick="const i=$('#${id}');i.type=i.type==='password'?'text':'password'">${IC.eye}</button>`:''}</div>`;
 function adminPage(){setTimeout(openLogin);return listHTML('Admin',[]).replace('<p class="empty">कोई शब्द नहीं मिला।</p>','<p>Admin लॉगिन खुल रहा है…</p>')}
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function adminSave(){const t=$('#atok').value.trim(),r=$('#arepo').value.trim()||'sunitasoran98/santalsabad';localStorage.setItem('ss_gh_repo',r);
+async function adminSave(){const hk=($('#ahook')&&$('#ahook').value.trim())||'';if(/^https:\/\/api\.cloudflare\.com\//.test(hk))localStorage.setItem('ss_deploy_hook',hk);const t=$('#atok').value.trim(),r=$('#arepo').value.trim()||'sunitasoran98/santalsabad';localStorage.setItem('ss_gh_repo',r);
  if(!t){lmsg(localStorage.getItem('ss_gh_token')?'Repo सेव हो गया। पुराना token वैसे ही सेव है।':'Token खाली है। GitHub से नया token बनाकर डालिए।',!!localStorage.getItem('ss_gh_token'));return}
  lmsg('Token जाँच रहे हैं…',1);let ok=null;try{const x=await fetch('https://api.github.com/repos/'+r,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});ok=x.ok?(await x.json()).permissions:false;if(x.status===401){lmsg('यह token गलत है या expire हो गया। GitHub पर नया token बनाइए।');return}if(x.status===404){lmsg('यह token इस repo तक नहीं पहुँचता। token बनाते समय repo '+r+' चुनिए।');return}}catch(_){}
  localStorage.setItem('ss_gh_token',t);keepLogin();openLogin();lmsg(ok&&ok.push===false?'सेव हुआ, पर इस token में लिखने (Contents: Read and write) की अनुमति नहीं है।':'✅ Token सेव हो गया। यह इस डिवाइस पर तब तक रहेगा जब तक आप “हटाएँ” न दबाएँ।',!(ok&&ok.push===false))}
@@ -1650,7 +1652,7 @@ document.querySelectorAll('.searchbox input').forEach(q=>q.defaultPh=q.getAttrib
 
 /* one-box modal for footer / about pages */
 const MP=[['disclaimer','अस्वीकरण'],['privacy','गोपनीयता नीति'],['terms','उपयोग की शर्तें'],['copyright','कॉपीराइट और लाइसेंस'],['credits','स्रोत और श्रेय'],['accessibility','सुगम्यता'],['about','SantalSabad के बारे में'],['guide','शब्द कैसे पढ़ें'],['contact','सम्पर्क']];
-const MSUB={about:'About SantalSabad',guide:'How to Read an Entry',contact:'Contact',disclaimer:'Disclaimer & Advisory',terms:'Terms of Use',privacy:'Privacy Policy',copyright:'Copyright & Licence',credits:'Sources & Credits',accessibility:'Accessibility'};
+const MSUB={about:'About SantalSabad',guide:'How to Read an Entry',contact:'Contact',disclaimer:'Disclaimer & Cultural Advisory',terms:'Terms of Use',privacy:'Privacy Policy',copyright:'Copyright & Licence',credits:'Sources & Credits',accessibility:'Accessibility'};
 const MI={about:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',guide:'<path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/>',contact:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/>',disclaimer:'<path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',terms:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',privacy:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',copyright:'<circle cx="12" cy="12" r="10"/><path d="M14.8 9a4 4 0 100 6"/>',credits:'<path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>',accessibility:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'};
 const ico=(k,sz=16)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MI[k]||MI.about}</svg>`;
 const CHV='<svg class="chv" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
@@ -1797,10 +1799,11 @@ function openEntry(k,o={}){closeModal();const e=k&&entries[k];const rows=(e?e.ro
   if(t.closest('.aeoff')){if(!need())return;const nk=apply();if(!nk)return;localStorage.setItem('ss_pending','1');msg('इस डिवाइस पर सेव हो गया। ऑनलाइन होने पर "सेव करें और लाइव करें" या Publish दबाइए।',1);setTimeout(()=>go(nk),900);return}
   if(t.closest('.aelive')){if(!need())return;const nk=apply();if(!nk)return;const b=t.closest('.aelive');b.disabled=true;msg('सेव हो रहा है…',1);const ok=await liveSave(msg);b.disabled=false;if(ok)setTimeout(()=>go(nk),1200)}});
  setTimeout(()=>{if(o.sug){const x=m.querySelector('#aemsg');x.className='aemsg on ok';x.textContent='सुझाव ('+(o.sug.t||'')+')'+(o.sug.note?': '+o.sug.note:'')+(o.sug.n?' — '+o.sug.n:'')+'। जाँचकर सेव कीजिए।'}if(o.addSense){const L=[...m.querySelectorAll('.aes')].pop();L.classList.add('aenew');L.scrollIntoView({block:'center'});const f=L.querySelector('[data-c="Hindi"]');f&&f.focus()}else{const f=m.querySelector('#ae_w');f&&f.focus()}},80)}
-async function liveSave(msg){const tok=localStorage.getItem('ss_gh_token'),repo=localStorage.getItem('ss_gh_repo')||'sunitasoran98/santalsabad';
+let _lsQ=Promise.resolve();function liveSave(msg){clearTimeout(window._alT);const r=_lsQ.then(()=>_liveSave(msg));_lsQ=r.catch(()=>{});return r}
+async function _liveSave(msg){const tok=localStorage.getItem('ss_gh_token'),repo=localStorage.getItem('ss_gh_repo')||'sunitasoran98/santalsabad';
  if(!navigator.onLine){localStorage.setItem('ss_pending','1');msg('आप ऑफ़लाइन हैं। बदलाव इस डिवाइस पर सेव है, इंटरनेट आते ही अपने आप लाइव होगा।',1);return true}
  if(!tok){localStorage.setItem('ss_pending','1');msg('इस डिवाइस पर सेव हो गया। लाइव करने के लिए Admin सेटिंग्स में GitHub token डालिए।');return false}
- try{await ghPut('words.csv',toCSV(),tok,repo);localStorage.removeItem('ss_draft');localStorage.removeItem('ss_pending');adminBar();if(window._sugName){addThanks(window._sugName);window._sugName=null}msg('लाइव हो गया! 1-2 मिनट में सबको दिखेगा।',1);return true}
+ try{ssToast('लाइव हो रहा है…',1);await ghPut('words.csv',toCSV(),tok,repo);await deployHook();localStorage.removeItem('ss_draft');localStorage.removeItem('ss_pending');adminBar();if(window._sugName){addThanks(window._sugName);window._sugName=null}msg('लाइव हो गया! 1-2 मिनट में सबको दिखेगा।',1);return true}
  catch(err){localStorage.setItem('ss_pending','1');msg('लाइव नहीं हुआ ('+err.message+')। बदलाव इस डिवाइस पर सेव है।');return false}}
 window.addEventListener('online',()=>{if(isAdmin()&&localStorage.getItem('ss_pending')&&localStorage.getItem('ss_gh_token'))liveSave(()=>{}).then(ok=>ok&&console.log('pending changes published'))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aedit]');if(b)openEntry(b.dataset.aedit)});
@@ -3047,5 +3050,50 @@ document.addEventListener('click',e=>{const t=e.target;
 admSync();
 
 </script>
+
+<script>
+function ssToast(m,ok){let t=document.getElementById('sstoast');if(!t){t=document.createElement('div');t.id='sstoast';document.body.appendChild(t)}t.textContent=m;t.className=ok?'ok':'bad';t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity='0',3200)}
+async function deployHook(){const u=localStorage.getItem('ss_deploy_hook');if(!u)return;try{await fetch(u,{method:'POST',mode:'no-cors'})}catch(_){}}
+function ssConfirm(title,msg){return new Promise(res=>{const m=document.createElement('div');m.className='sscf';m.innerHTML=`<div class="sscf-b" role="alertdialog" aria-modal="true"><div class="sscf-i">!</div><h3>${title}</h3><p>${msg}</p><div class="sscf-a"><button type="button" class="sscf-n">रद्द करें</button><button type="button" class="sscf-y">हाँ, हटाएँ</button></div></div>`;document.body.appendChild(m);
+ const end=v=>{m.remove();res(v)};m.querySelector('.sscf-n').onclick=()=>end(false);m.querySelector('.sscf-y').onclick=()=>end(true);m.onclick=e=>{if(e.target===m)end(false)};m.querySelector('.sscf-y').focus()})}
+const FRF=[['*','सभी फ़ील्ड'],['Shabd','शब्द (Roman)'],['Devanagari','देवनागरी'],['Hindi','हिन्दी अर्थ'],['English','English अर्थ'],['Udaharan (Santali)','उदाहरण (संताली)'],['Udaharan ka anuvad','उदाहरण अनुवाद'],['Uchcharan','उच्चारण'],['Shabd-bhed','शब्द-भेद']];
+function frRx(){const f=$('#frf').value;if(!f)return null;const esc2=f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp($('#frw').checked?`(?<![\\p{L}\\p{M}])${esc2}(?![\\p{L}\\p{M}])`:esc2,($('#frc').checked?'':'i')+'gu')}
+function frHits(){const rx=frRx();if(!rx)return[];const fl=$('#frs').value,keys=fl==='*'?FRF.slice(1).map(x=>x[0]):[fl],H=[];
+ ROWS.forEach((r,i)=>{if(!r||!r.Shabd)return;keys.forEach(k=>{const v=r[k];if(v&&(rx.lastIndex=0,rx.test(v)))H.push([i,k])})});return H}
+function frDraw(){const H=frHits(),rx=frRx(),box=$('#frl');$('#frn').textContent=rx?`${H.length} मिलान`:'';if(!rx){box.innerHTML='';return}
+ const lab=k=>(FRF.find(x=>x[0]===k)||[,k])[1];
+ box.innerHTML=H.slice(0,60).map(([i,k])=>{const v=ROWS[i][k];rx.lastIndex=0;return`<div class="fr-r"><div><b>${esc(cap(ROWS[i].Shabd))}</b> <span class="fr-k">${esc(lab(k))}</span><div class="fr-v">${esc(v).replace(new RegExp(rx.source,rx.flags),m=>`<mark>${m}</mark>`)}</div></div><button type="button" class="lbtn" data-fr1="${i}|${esc(k)}">बदलें</button></div>`}).join('')+(H.length>60?`<p class="lhint">पहले 60 दिखाए गए हैं। “सभी बदलें” सभी ${H.length} पर लागू होगा।</p>`:'')||'<p class="lhint">कोई मिलान नहीं।</p>'}
+function frApply(list){const rx=frRx(),to=$('#frt').value;let n=0;list.forEach(([i,k])=>{const o=ROWS[i][k];rx.lastIndex=0;const v=o.replace(new RegExp(rx.source,rx.flags),()=>to);if(v!==o){ROWS[i][k]=v;n++}});
+ if(n){build();saveDraft();route()}ssToast(n?`${n} जगह बदला गया। लाइव हो रहा है…`:'कुछ नहीं बदला',!!n);frDraw()}
+function openFR(){if(!isAdmin())return;document.getElementById('frm')?.remove();const m=document.createElement('div');m.className='sscf frm';m.id='frm';
+ m.innerHTML=`<div class="sscf-b frb" role="dialog" aria-modal="true" aria-label="Find & Replace"><div class="fr-h"><div><p class="lkick">ADMIN · शब्दकोश</p><h3>🔍 Find &amp; Replace</h3></div><button type="button" class="fr-x" aria-label="बंद करें">✕</button></div>
+ <div class="fr-g"><label>खोजें<input id="frf" autocomplete="off" placeholder="जो शब्द/अक्षर खोजना है"></label><label>इससे बदलें<input id="frt" autocomplete="off" placeholder="नया शब्द/अक्षर"></label>
+ <label>कहाँ<select id="frs">${FRF.map(x=>`<option value="${esc(x[0])}">${x[1]}</option>`).join('')}</select></label>
+ <div class="fr-o"><label><input type="checkbox" id="frc"> Match case</label><label><input type="checkbox" id="frw"> पूरा शब्द</label><span id="frn" class="fr-n"></span></div></div>
+ <div class="sscf-a"><button type="button" class="sscf-n" id="frgo">खोजें</button><button type="button" class="sscf-y" id="fra">सभी बदलें (Replace All)</button></div><div id="frl" class="fr-l"></div></div>`;
+ document.body.appendChild(m);const up=()=>frDraw();['frf','frs','frc','frw'].forEach(id=>$('#'+id).addEventListener('input',up));$('#frc').onchange=up;$('#frw').onchange=up;$('#frgo').onclick=up;
+ m.querySelector('.fr-x').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+ $('#fra').onclick=async()=>{const H=frHits();if(!H.length)return ssToast('कोई मिलान नहीं',0);if(await ssConfirm('सभी बदलें',`${H.length} जगह “${esc($('#frf').value)}” को “${esc($('#frt').value)}” से बदला जाएगा।`))frApply(H)};
+ $('#frl').onclick=e=>{const b=e.target.closest('[data-fr1]');if(!b)return;const[i,k]=b.dataset.fr1.split('|');frApply([[+i,k]])};$('#frf').focus()}
+</script>
+<style>
+#sstoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:10001;padding:10px 18px;border-radius:10px;font:600 14px "Open Sans","Noto Sans Devanagari",sans-serif;color:#fff;box-shadow:0 8px 24px rgba(1,31,67,.25);transition:opacity .3s;opacity:0;pointer-events:none}#sstoast.ok{background:#0f5132}#sstoast.bad{background:#b4232a}
+.sscf{position:fixed;inset:0;z-index:10000;background:rgba(1,31,67,.45);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(2px)}
+.sscf-b{background:#fff;color:#1b2533;border-radius:14px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(1,31,67,.3);font-family:"Open Sans","Noto Sans Devanagari",sans-serif}
+.sscf-b h3{margin:6px 0 6px;font-size:19px;color:#011f43}.sscf-b p{margin:0 0 14px;color:#4b5563;line-height:1.55}
+.sscf-i{width:38px;height:38px;border-radius:50%;background:#fde8e8;color:#b4232a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.sscf-a{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.sscf-a button{border-radius:8px;padding:9px 16px;font:600 14px inherit;cursor:pointer;border:1px solid #cfd8e3;background:#fff;color:#011f43}
+.sscf-a .sscf-y{background:#1f5fae;border-color:#1f5fae;color:#fff}.sscf-a .sscf-y:hover{background:#174c8d}.sscf-a .sscf-n:hover{background:#f2f7ff}
+.frb{max-width:640px;max-height:88vh;overflow:auto}.fr-h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e5eaf1;padding-bottom:10px;margin-bottom:12px}.fr-h .lkick{margin:0;font-size:11px;letter-spacing:.08em;color:#1f5fae;font-weight:700}
+.fr-x{border:0;background:#f2f5f9;border-radius:8px;width:32px;height:32px;cursor:pointer}.fr-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.fr-g label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#334155}
+.fr-g input,.fr-g select{border:1px solid #cfd8e3;border-radius:8px;padding:9px 10px;font:15px "Open Sans","Noto Sans Devanagari",sans-serif}.fr-g input:focus,.fr-g select:focus{outline:2px solid #9cc0ea;border-color:#1f5fae}
+.fr-o{display:flex;gap:14px;align-items:center;flex-wrap:wrap;align-self:end}.fr-o label{flex-direction:row;align-items:center;font-weight:500}.fr-n{margin-left:auto;color:#1f5fae;font-weight:700}
+.fr-l{margin-top:12px;display:flex;flex-direction:column;gap:8px}.fr-r{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #e5eaf1;border-radius:10px;padding:9px 12px}.fr-k{font-size:12px;color:#64748b;background:#f2f5f9;border-radius:6px;padding:1px 6px}.fr-v{margin-top:3px;font-size:14px;color:#334155}.fr-v mark{background:#fff1b8;border-radius:3px}
+.fr-r .lbtn{white-space:nowrap}
+.dsc-hd{border-left:4px solid #1f5fae;padding:4px 12px;margin-bottom:12px}.dsc-k{margin:0;font-weight:700;color:#011f43;font-size:17px}.dsc-v{margin:2px 0 0;color:#64748b;font-size:13px}
+.dsc-note{background:#f2f7ff;border:1px solid #d6e4f5;border-radius:10px;padding:12px 14px;margin-bottom:14px}.dsc-note p{margin:0}.dsc-en{margin-top:6px!important;color:#475569;font-size:14px}.dsc-s{font-weight:500;color:#64748b;font-size:.85em}
+@media(max-width:560px){.fr-g{grid-template-columns:1fr}}
+body.dark .sscf-b{background:#0f1b2d;color:#e5ecf5}body.dark .sscf-b h3{color:#e5ecf5}body.dark .sscf-b p{color:#b6c3d4}body.dark .dsc-note{background:#13233a;border-color:#24406a}
+</style>
 </body>
 </html>
