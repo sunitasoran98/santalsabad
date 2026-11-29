@@ -1497,11 +1497,18 @@ document.addEventListener('focusout',e=>{const el=e.target;if(!EDIT||!el.isConte
   else if(el.dataset.t){TEXTS[el.dataset.t]=el.innerHTML;const d=JSON.parse(localStorage.getItem('ss_texts_draft')||'{}');d[el.dataset.t]=el.innerHTML;localStorage.setItem('ss_texts_draft',JSON.stringify(d));adminBar()}});
 document.addEventListener('change',e=>{if(e.target.classList.contains('possel')){ROWS[+e.target.dataset.i]['Shabd-bhed']=e.target.value;saveDraft();build()}});
 document.addEventListener('keydown',e=>{if(EDIT&&e.key==='Enter'&&e.target.isContentEditable&&!e.shiftKey){e.preventDefault();e.target.blur()}});
-async function ghPut(path,content,tok,repo){const api=`https://api.github.com/repos/${repo}/contents/${path}`;const H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
-  const cur=await fetch(api+'?ref=main',{headers:H});const sha=cur.ok?(await cur.json()).sha:undefined;
+async function ghFetch(u,o,tries=3){let last;for(let n=0;n<tries;n++){try{return await fetch(u,o)}catch(e){last=e;await new Promise(r=>setTimeout(r,1200*(n+1)))}}
+ throw new Error('GitHub से कनेक्ट नहीं हो पाया। इंटरनेट/मोबाइल डेटा बदलकर देखें, या ad-blocker/Brave shield बंद करें। ('+(last&&last.message)+')')}
+async function ghPut(path,content,tok,repo){tok=String(tok||'').replace(/[^\x21-\x7e]/g,'');const api=`https://api.github.com/repos/${repo}/contents/${path}`;const H={Authorization:'Bearer '+tok,Accept:'application/vnd.github.object+json'};
+  const cur=await ghFetch(api+'?ref=main&t='+Date.now(),{headers:H,cache:'no-store'});
+  if(cur.status===401)throw new Error('GitHub token गलत है या expire हो गया। ⚙ सेटिंग्स में नया token डालिए।');
+  if(cur.status===403||cur.status===404){const j=await cur.json().catch(()=>({}));if(cur.status===404&&!/Not Found/i.test(j.message||''))throw new Error(j.message);if(cur.status===403)throw new Error('Token को इस repo पर अनुमति नहीं है (Contents: Read and write चाहिए)। '+(j.message||''))}
+  const sha=cur.ok?(await cur.json()).sha:undefined;
   const b64=btoa(unescape(encodeURIComponent(content)));
-  const r=await fetch(api,{method:'PUT',headers:H,body:JSON.stringify({message:'Admin se update '+new Date().toLocaleString('en-IN'),content:b64,sha,branch:'main'})});
-  if(!r.ok)throw new Error((await r.json()).message||r.status)}
+  const r=await ghFetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({message:'Admin se update '+new Date().toLocaleString('en-IN'),content:b64,sha,branch:'main'})},2);
+  if(r.status===401)throw new Error('GitHub token गलत है या expire हो गया।');
+  if(r.status===403||r.status===404)throw new Error('Token को repo पर लिखने की अनुमति नहीं है (Contents: Read and write चुनें)।');
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||r.status)}
 async function publish(){const tok=localStorage.getItem('ss_gh_token'),repo=localStorage.getItem('ss_gh_repo')||'sunitasoran98/santalsabad';
   if(!tok){alert('पहले Admin सेटिंग्स (⚙) में GitHub token डालिए।');openLogin();return}
   const b=$('#abar .pub');b.textContent='पब्लिश हो रहा है…';b.disabled=true;
