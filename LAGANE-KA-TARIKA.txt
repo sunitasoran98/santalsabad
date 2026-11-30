@@ -1,6 +1,11 @@
-SantalSabad update v13 (29 Nov 2026): v12 + har shabd par WhatsApp share, फ़्लैशकार्ड में जोड़ें, aur Admin ke liye 📷 चित्र जोड़ें/बदलें
-- Admin bar: "🚀 एक क्लिक में लाइव" (koi popup nahi, upar chhota sandesh aata hai)
-- Padhkar sunana turant shuru: device ki apni (offline) aawaz pehle chuni jaati hai
-- Neeche reader bar mein "👆 टैप-पढ़ें": chalu karke kisi bhi line/shabd par click kijiye, turant padhega
-Lagana: index.html aur sw.js dono repo root mein replace karke push kijiye.
-Zaroori: publish ke liye naya GitHub token (classic, No expiration, repo) settings mein daalna hai.
+SantalSabad update v14 (30 Nov 2026)
+
+1. Apne santalsabad folder mein  img\sc  folder POORA DELETE karein (purani 372 photos, CC BY-SA wali bhi).
+2. Is zip ki files (index.html, sw.js, slides.json, img\demo\) folder mein daal kar replace karein.
+3. Push karein (git add -A, taaki delete bhi jaaye) aur Cloudflare par deploy karein.
+
+Naya:
+- Upar chalta hua ticker: shabd jodne/sudharne ke liye feedback link aur email.
+- Slider mein ab sirf 10 demo photos (CC0 / public domain).
+- Admin: "+ नई स्लाइड" se ek-ek photo daalein; token ho to wahi photo turant live hoti hai.
+- SantalStock par approved photos apne aap SantalSabad slider mein bhi dikhti hain.

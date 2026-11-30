@@ -1209,7 +1209,8 @@ function stats(){let hi=new Set(),en=new Set(),dv=0;order.forEach(k=>{const e=en
 
 /* ===== Slider ===== */
 let SLIDES=[],SLI=0,SLT=null;
-async function loadSlides(){const d=localStorage.getItem('ss_slides_draft');if(d){SLIDES=JSON.parse(d);return}try{SLIDES=await (await fetch('slides.json',{cache:'no-cache'})).json()}catch(e){SLIDES=[]}}
+async function loadSlides(){const d=localStorage.getItem('ss_slides_draft');if(d){SLIDES=JSON.parse(d)}else{try{SLIDES=await (await fetch('slides.json',{cache:'no-cache'})).json()}catch(e){SLIDES=[]}}
+SLIDES=SLIDES.filter(x=>!x.ext);try{const r=await fetch('https://santalstock.pages.dev/api/public/photos',{cache:'no-cache'});if(r.ok){const j=await r.json();const have=new Set(SLIDES.map(x=>x.img));(j.photos||[]).forEach(p=>{if(p.img&&p.src!=='seed'&&!have.has(p.img))SLIDES.push({img:p.img,title:p.title||'SantalStock',text:p.by?('📷 '+p.by):'',credit:'SantalStock',link:'https://santalstock.pages.dev/#/asset/'+encodeURIComponent(p.id),ext:1})})}}catch(e){}}
 function slN(){return SLIDES.length}
 const TKW=["johar","dak'","daka","orak'","hor","gidră","baba","ayo","gate","bahu","jawae","hopon","koṛa","kuṛi","ńutum","ato","disom","roṛ","jom","ńu","ńel","calak'","daran","seren","enec'","bes","ba","mit'","bar","pe","pon","moṇe","siń","ńĩdă","gapa","cando","ipil","dhărti","dare","bir","sakam","ul","jel","sim","seta","gai","merom","ti","jaṅga","bohok'","lutur","sendra"];
 function tickerHTML(){const L=tkList();if(!L.length)return'';
@@ -1236,14 +1237,14 @@ function slGo(i){const el=$('#sl'),N=slN();if(!el||!N)return;SLI=(i+N)%N;const S
  const c=el.querySelector('.cnt');if(c)c.textContent=`${SLI+1} / ${N}`;slPlay()}
 function slPlay(){clearTimeout(SLT);const el=$('#sl');if(!el||EDIT||slN()<2)return;const b=el.querySelector('.bar');if(b){b.classList.remove('run');void b.offsetWidth;b.classList.add('run')}
  SLT=setTimeout(()=>{if(!el.matches(':hover'))slGo(SLI+1);else slPlay()},6000)}
-function slSave(){localStorage.setItem('ss_slides_draft',JSON.stringify(SLIDES));adminBar()}
+function slSave(){localStorage.setItem('ss_slides_draft',JSON.stringify(SLIDES.filter(x=>!x.ext)));adminBar()}
 function imgToWebp(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=1200,H=540,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);res(c.toDataURL('image/webp',.78))};im.onerror=rej;im.src=r.result};r.readAsDataURL(file)})}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.sn){slGo(SLI+ +t.dataset.sn)}else if(t.dataset.sd!=null){slGo(+t.dataset.sd)}
- else if(t.dataset.sx&&confirm('यह स्लाइड हटा दें?')){SLIDES.splice(SLI,1);slSave();route()}});
+ else if(t.dataset.sx&&SLIDES[SLI]&&SLIDES[SLI].ext){alert('यह फ़ोटो SantalStock से आती है, उसे वहीं से हटाइए।')}else if(t.dataset.sx&&confirm('यह स्लाइड हटा दें?')){SLIDES.splice(SLI,1);slSave();route()}});
 document.addEventListener('change',async e=>{const t=e.target;if(t.id==='slj'){slGo((+t.value||1)-1);return}if(t.id!=='slup'&&t.id!=='slrep')return;const f=t.files[0];if(!f)return;
- try{const img=await imgToWebp(f);if(t.id==='slup'){SLIDES.push({img,title:'नया शीर्षक',text:'यहाँ जानकारी लिखिए'});SLI=SLIDES.length-1}else SLIDES[SLI].img=img;slSave();route()}catch(err){alert('फ़ोटो लोड नहीं हुई')}});
+ try{const img=await imgToWebp(f);if(t.id==='slup'){const own=SLIDES.filter(x=>!x.ext).length;SLIDES.splice(own,0,{img,title:'नया शीर्षक',text:'यहाँ जानकारी लिखिए'});SLI=own}else SLIDES[SLI].img=img;slSave();route();t.value='';if(GHT()){try{ssToast('फ़ोटो लाइव हो रही है…',1);await publishSlides(GHT(),GHR());await deployHook();ssToast('✓ फ़ोटो लाइव हो गई (1–2 मिनट में दिखेगी)',1)}catch(err){ssToast('फ़ोटो इस डिवाइस पर सेव है, लाइव नहीं हुई: '+(err.message||err),0)}}}catch(err){alert('फ़ोटो लोड नहीं हुई')}});
 document.addEventListener('focusout',e=>{const el=e.target;if(el.dataset&&el.dataset.sl!=null&&EDIT){SLIDES[+el.dataset.sl][el.dataset.slf]=el.innerText.trim();slSave()}});
 let slx=0;document.addEventListener('touchstart',e=>{if(e.target.closest('#sl'))slx=e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',e=>{if(e.target.closest('#sl')&&slx){const d=e.changedTouches[0].clientX-slx;if(Math.abs(d)>50)slGo(SLI+(d<0?1:-1));slx=0}},{passive:true});
@@ -1251,8 +1252,8 @@ async function ghPutB64(path,b64,tok,repo){const api=`https://api.github.com/rep
  const cur=await fetch(api+'?ref=main',{headers:H});const sha=cur.ok?(await cur.json()).sha:undefined;
  const r=await fetch(api,{method:'PUT',headers:H,body:JSON.stringify({message:'Slide photo '+path,content:b64,sha,branch:'main'})});if(!r.ok)throw new Error((await r.json()).message||r.status)}
 async function publishSlides(tok,repo){if(!localStorage.getItem('ss_slides_draft'))return;
- for(const x of SLIDES){if(x.img.startsWith('data:')){const path='img/slides/u'+Date.now()+Math.floor(Math.random()*1000)+'.webp';await ghPutB64(path,x.img.split(',')[1],tok,repo);x.img=path}}
- await ghPut('slides.json',JSON.stringify(SLIDES,null,1),tok,repo);localStorage.removeItem('ss_slides_draft')}
+ for(const x of SLIDES){if(x.ext)continue;if(x.img.startsWith('data:')){const path='img/slides/u'+Date.now()+Math.floor(Math.random()*1000)+'.webp';await ghPutB64(path,x.img.split(',')[1],tok,repo);x.img=path}}
+ await ghPut('slides.json',JSON.stringify(SLIDES.filter(x=>!x.ext),null,1),tok,repo);localStorage.removeItem('ss_slides_draft')}
 
 /* ===== Legal pages ===== */
 const UPD='7 November 2026';
@@ -1274,7 +1275,7 @@ privacy:['गोपनीयता नीति (Privacy Policy)',`<p>SantalSaba
 copyright:['कॉपीराइट और लाइसेंस',`<p>साइट का डिज़ाइन, कोड और BOSC द्वारा लिखी सामग्री © BOSC (Baski Online Service Center)। सर्वाधिकार सुरक्षित।</p>
 <h3>शब्द-डेटा</h3><ul><li><b>A Santal Dictionary</b> (5 खंड), Rev. P. O. Bodding (Oslo, 1929–1936): पब्लिक डोमेन; स्कैन: National Library of Norway (nb.no)।</li><li><b>A Santali-English Dictionary</b>, Rev. A. Campbell (1899): पब्लिक डोमेन।</li><li><b>Wikidata</b> (संताली लेबल और लेक्सीम, CC0): लगभग 900 आधुनिक और रोज़मर्रा के शब्द, जैसे सब्ज़ी, बीमारी, खेल, तकनीक। Ol Chiki से रोमन लिप्यंतरण अपने-आप हुआ है।</li><li><b>Wiktionary</b> (kaikki.org के माध्यम से): <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>। इस हिस्से का उपयोग उसी लाइसेंस के तहत श्रेय के साथ किया जा सकता है।</li><li>हिन्दी अर्थ और देवनागरी रूप: SantalSabad / BOSC।</li></ul>
 <p>डेटा या सामग्री का व्यावसायिक उपयोग करना हो तो पहले BOSC से अनुमति लें।</p>`],
-credits:['स्रोत और श्रेय',`<ul><li>स्लाइडर की 372 तस्वीरें: Wikimedia Commons (संताल संस्कृति, बाहा परब, संताल संस्कृति संग्रहालय बिष्णुबाटी आदि श्रेणियाँ), CC BY / CC BY-SA / CC0 / पब्लिक डोमेन। हर फ़ोटो पर फ़ोटोग्राफ़र, लाइसेंस और मूल पेज का लिंक दिया गया है।</li><li>Rev. P. O. Bodding, <i>A Santal Dictionary</i>, 5 खंड (Oslo, 1929–1936), पब्लिक डोमेन; डिजिटल प्रति: National Library of Norway।</li><li>Rev. A. Campbell, <i>A Santali-English Dictionary</i> (1899), पब्लिक डोमेन।</li><li>Wiktionary योगदानकर्ता, kaikki.org द्वारा निकाला गया डेटा (CC BY-SA 4.0)।</li><li>फ़ॉन्ट: DM Serif Display, Open Sans, Noto Sans Devanagari (Google Fonts, SIL Open Font License)।</li><li>होस्टिंग: Cloudflare Pages।</li></ul><p>सभी संताली शब्द असली स्रोतों से लिए गए हैं। सुझाव और सुधार का स्वागत है।</p>`],
+credits:['स्रोत और श्रेय',`<ul><li>स्लाइडर की 10 डेमो तस्वीरें: Wikimedia Commons, केवल CC0 / पब्लिक डोमेन। बाकी सभी तस्वीरें SantalSabad और SantalStock की अपनी मूल तस्वीरें हैं।</li><li>Rev. P. O. Bodding, <i>A Santal Dictionary</i>, 5 खंड (Oslo, 1929–1936), पब्लिक डोमेन; डिजिटल प्रति: National Library of Norway।</li><li>Rev. A. Campbell, <i>A Santali-English Dictionary</i> (1899), पब्लिक डोमेन।</li><li>Wiktionary योगदानकर्ता, kaikki.org द्वारा निकाला गया डेटा (CC BY-SA 4.0)।</li><li>फ़ॉन्ट: DM Serif Display, Open Sans, Noto Sans Devanagari (Google Fonts, SIL Open Font License)।</li><li>होस्टिंग: Cloudflare Pages।</li></ul><p>सभी संताली शब्द असली स्रोतों से लिए गए हैं। सुझाव और सुधार का स्वागत है।</p>`],
 accessibility:['सुगम्यता (Accessibility)',`<p>हम चाहते हैं कि SantalSabad हर किसी के लिए आसान हो।</p><ul><li>मोबाइल, टैबलेट और डेस्कटॉप पर चलता है, और एक बार खुलने के बाद ऑफ़लाइन भी।</li><li>कीबोर्ड से सर्च: लिखिए, ↑ ↓ से चुनिए, Enter दबाइए।</li><li>ब्राउज़र ज़ूम (Ctrl +) से अक्षर बड़े किए जा सकते हैं।</li><li>Home / End बटन से पेज के ऊपर या नीचे तुरंत जाइए।</li></ul><p>कोई दिक्कत हो तो हमें ज़रूर बताइए।</p>`],
 contact:['सम्पर्क (Contact)',`<p><b>BOSC (Baski Online Service Center)</b></p><p data-t="contact_info">गलत अर्थ, नया शब्द या कोई सुझाव भेजने के लिए BOSC से सम्पर्क करें।</p><p>ईमेल: <a href="mailto:dulartolashinfo@gmail.com">dulartolashinfo@gmail.com</a></p><p><a href="#/feedback">सुझाव फ़ॉर्म खोलिए →</a></p><p>शब्द भेजते समय रोमन संताली शब्द, हिन्दी अर्थ, अंग्रेज़ी अर्थ और हो सके तो एक उदाहरण वाक्य ज़रूर लिखिए।</p>`]};
 function legalHTML(v){const [t,b]=LEGAL[v];return `<div class="card lp"><div class="crumb"><a href="#/">Home</a> › ${t}</div><h2 class="dm" style="margin-top:0;font-size:32px">${t}</h2>${b}<p class="upd">Antim badlav: ${UPD}</p></div>`}
@@ -3192,5 +3193,18 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-fc]');if(f
   inp.onchange=async()=>{const file=inp.files[0];if(!file)return;PU.files=[{file,k}];ssToast('चित्र अपलोड हो रहा है…',1);await puRun();if(PICS&&PICS[k])route()};inp.click()}});
 </script>
 <style>.wbtn.wwa{text-decoration:none;display:inline-flex;align-items:center}.wbtn.wwa:hover{background:#ecfdf3;border-color:#86efac;color:#15803d}</style>
+
+<style>
+.topticker{background:#011f43;color:#fff;overflow:hidden;white-space:nowrap;font-size:14px;line-height:34px;position:relative;z-index:50}
+.topticker .tt{display:inline-block;padding-left:100%;animation:ttm 30s linear infinite}
+.topticker:hover .tt{animation-play-state:paused}
+.topticker a{color:#fde68a;font-weight:700;text-decoration:underline;margin:0 6px}
+@keyframes ttm{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+</style>
+<script>
+(function(){const b=document.createElement('div');b.className='topticker';b.setAttribute('role','note');
+b.innerHTML='<span class="tt">📢 कोई शब्द जोड़ना, सुधारना या सही करना हो तो तुरंत हमें बताइए: <a href="#/feedback">✍ फ़ीडबैक दें</a> या <a href="mailto:dulartolashinfo@gmail.com?subject=SantalSabad%20feedback">✉ dulartolashinfo@gmail.com</a> पर ईमेल करें। आपका हर सुझाव SantalSabad को बेहतर बनाता है। 🙏</span>';
+const go=()=>document.body.insertBefore(b,document.body.firstChild);document.body?go():document.addEventListener('DOMContentLoaded',go)})();
+</script>
 </body>
 </html>
