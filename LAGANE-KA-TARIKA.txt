@@ -1,11 +1,5 @@
-SantalSabad update v14 (30 Nov 2026)
+SantalSabad v15
 
-1. Apne santalsabad folder mein  img\sc  folder POORA DELETE karein (purani 372 photos, CC BY-SA wali bhi).
-2. Is zip ki files (index.html, sw.js, slides.json, img\demo\) folder mein daal kar replace karein.
-3. Push karein (git add -A, taaki delete bhi jaaye) aur Cloudflare par deploy karein.
-
-Naya:
-- Upar chalta hua ticker: shabd jodne/sudharne ke liye feedback link aur email.
-- Slider mein ab sirf 10 demo photos (CC0 / public domain).
-- Admin: "+ नई स्लाइड" se ek-ek photo daalein; token ho to wahi photo turant live hoti hai.
-- SantalStock par approved photos apne aap SantalSabad slider mein bhi dikhti hain.
+Sirf 2 file replace kijiye: index.html aur sw.js
+slides.json ko mat chhuiye (aapki live photos usi mein hain).
+Phir push kijiye aur Cloudflare mein Create deployment (branch main).

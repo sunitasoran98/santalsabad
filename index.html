@@ -1210,7 +1210,7 @@ function stats(){let hi=new Set(),en=new Set(),dv=0;order.forEach(k=>{const e=en
 /* ===== Slider ===== */
 let SLIDES=[],SLI=0,SLT=null;
 async function loadSlides(){const d=localStorage.getItem('ss_slides_draft');if(d){SLIDES=JSON.parse(d)}else{try{SLIDES=await (await fetch('slides.json',{cache:'no-cache'})).json()}catch(e){SLIDES=[]}}
-SLIDES=SLIDES.filter(x=>!x.ext);try{const r=await fetch('https://santalstock.pages.dev/api/public/photos',{cache:'no-cache'});if(r.ok){const j=await r.json();const have=new Set(SLIDES.map(x=>x.img));(j.photos||[]).forEach(p=>{if(p.img&&p.src!=='seed'&&!have.has(p.img))SLIDES.push({img:p.img,title:p.title||'SantalStock',text:p.by?('📷 '+p.by):'',credit:'SantalStock',link:'https://santalstock.pages.dev/#/asset/'+encodeURIComponent(p.id),ext:1})})}}catch(e){}}
+SLIDES=SLIDES.filter(x=>!x.ext)}
 function slN(){return SLIDES.length}
 const TKW=["johar","dak'","daka","orak'","hor","gidră","baba","ayo","gate","bahu","jawae","hopon","koṛa","kuṛi","ńutum","ato","disom","roṛ","jom","ńu","ńel","calak'","daran","seren","enec'","bes","ba","mit'","bar","pe","pon","moṇe","siń","ńĩdă","gapa","cando","ipil","dhărti","dare","bir","sakam","ul","jel","sim","seta","gai","merom","ti","jaṅga","bohok'","lutur","sendra"];
 function tickerHTML(){const L=tkList();if(!L.length)return'';
