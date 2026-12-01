@@ -1948,7 +1948,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-install]
  alert(ios?'iPhone/iPad पर: Safari में नीचे Share (⬆) बटन दबाइए, फिर "Add to Home Screen" चुनिए।':'Chrome में ऊपर ⋮ मेन्यू खोलिए, फिर "ऐप इंस्टॉल करें" या "Add to Home screen" चुनिए।')});
 
 /* ===== Admin: टिकर के शब्द ===== */
-function tkList(){const src=(TEXTS.tk_words||'').trim()?TEXTS.tk_words.split(','):TKW;return [...new Set(src.map(s=>key(s.trim())).filter(k=>k&&hasHi(k)))]}
+function tkList(){const src=((TEXTS.tk_words||'').trim()?TEXTS.tk_words.split(','):[]).concat(TKW);return [...new Set(src.map(s=>key(s.trim())).filter(k=>k&&hasHi(k)))]}
 function xModal(kick,title,body,foot){closeModal();const m=document.createElement('div');m.className='mdl lpm aem';m.id='mdl';
  m.innerHTML=`<div class="lpbox aebox" role="dialog" aria-modal="true"><div class="lhd"><div class="lhl"><div class="lem">✎</div><div><p class="lkick">${kick}</p><h2>${title}</h2></div></div><div class="lhb"><button class="lib mx" aria-label="बंद करें">✕</button></div></div><div class="aebd">${body}<div class="aemsg" id="aemsg"></div></div><div class="lft">${foot}</div></div>`;
  document.body.appendChild(m);document.body.style.overflow='hidden';m.addEventListener('click',ev=>{if(ev.target===m||ev.target.closest('.mx'))closeModal()});return m}
