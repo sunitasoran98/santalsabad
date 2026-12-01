@@ -147,6 +147,13 @@ table.et7{border-collapse:collapse;min-width:900px;background:#fff}
 .az a:hover{background:#f2b8c6!important;color:#011f43!important;transform:translateY(-2px)}
 .az span.off{opacity:.35;cursor:default}
 /* admin */
+#kbp{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:100;width:min(980px,97vw);max-height:46vh;overflow:auto;background:#fff;border:1px solid #c9dcf2;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.22);padding:8px 10px;font-size:15px}
+#kbp .kbh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}#kbp .kbh b{color:#1f5fae;margin-right:4px}
+#kbp button{border:1px solid #c9dcf2;background:#fff;color:#11365f;border-radius:9px;cursor:pointer;font:inherit}
+#kbp button:hover,#kbp button.on{background:#e3f0ff;border-color:#7fb0e8}
+#kbp .kbt{padding:4px 10px;font-size:13px}#kbp .kbx{margin-left:auto;padding:3px 9px}
+#kbp .kbr{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}#kbp .kbk{min-width:34px;padding:6px 7px;font-size:18px;line-height:1.1}
+#kbp .kbw{font-size:13px}#kbp .kbsp{flex:1;min-width:120px;font-size:13px}#kbp .kbn{margin:6px 0 0;font-size:12px;color:#4a6585}
 #abar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#011f43;color:#fff;padding:9px 12px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;max-width:96vw}
 #abar b{padding:0 6px;color:#f2b8c6}
 #abar button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;font:inherit}
@@ -2556,6 +2563,46 @@ function augTopics(){const firstEn=e=>Object.values(e.pos).flat().map(s=>(s.en||
  TOPICS.forEach(t=>{const L=TOPIC_EN[t[0]];if(!L)return;const have=new Set(t[4].map(key));L.forEach(g=>{(ix.get(g)||[]).slice(0,2).forEach(k=>{if(!have.has(k)){have.add(k);t[4].push(entries[k].w)}})})})}
 {const _bd=build;build=function(){_bd();augTopics();GPOOL=null}}
 {const _b2=build;build=function(){_b2();TPIX=null;TPAC={}}}
+/* ===== Admin: टाइपिंग कीबोर्ड (Roman संताली, संताली देवनागरी, हिन्दी, English) ===== */
+const KB={on:false,tab:'roman',sh:false,last:null};
+const KBM=['\u0331','\u0323','\u0303','\u0304','\u0301','\u0300','\u0302','\u0306','\u0307','\u0308','\u0327','\u0328','\u0324','\u0325','\u031D','\u031E','\u030D','\u030C','\u030A','\u0313','\u0326','\u032F','\u0329','\u030B','\u031A','\u0361'];
+const KBMH=['Macron below','Dot below','Tilde','Macron','Acute','Grave','Circumflex','Breve','Dot above','Diaeresis','Cedilla','Ogonek','Diaeresis below','Ring below','Up tack below','Down tack below','Vertical line above','Caron','Ring above','Comma above','Comma below','Inverted breve below','Vertical line below','Double acute','Left angle above','Double inverted breve'];
+const KBS={
+ roman:[['a̱','e̱','o̱','i̱','u̱','ā','ē','ō','ī','ū','ã','ẽ','ĩ','õ','ũ'],['ă','ĕ','ĭ','ŏ','ŭ','ạ','ẹ','ị','ọ','ụ','á','é','í','ó','ú'],['ḍ','ṭ','ṇ','ṛ','ḷ','ṃ','ṣ','ḥ','ẓ','ṅ','ñ','ń','ć','ŋ'],['ɔ','ɛ','ə','ɖ','ɟ','ɡ','ɲ','ɳ','ɽ','ʈ','ʒ','ʔ','ʼ','’',"'"],[':','ː','ˈ','ˌ','ʰ','ʱ','ⁿ','ʷ','ʲ','‿'],['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l'],['z','x','c','v','b','n','m',',','.','-']],
+ sdev:[['अ','आ','इ','ई','उ','ऊ','ए','ऐ','ओ','औ','ऑ','ऍ','अं','अः','अँ'],['ा','ि','ी','ु','ू','े','ै','ो','ौ','ॅ','ॉ','ं','ँ','ः','़','्','॒'],['क','ख','ग','घ','ङ','च','छ','ज','झ','ञ','ट','ठ','ड','ढ','ण'],['त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','स','ह','ड़','ढ़'],['कʼ','गʼ','चʼ','जʼ','तʼ','दʼ','पʼ','बʼ','ʼ','’','।','॥'],['क्र','प्र','त्र','द्र','ग्र','ब्र','भ्र','ध्र','ट्र','ड्र','द्व','द्य','द्ध','न्ह','म्ह','ल्ह','र्'],['०','१','२','३','४','५','६','७','८','९']],
+ hdev:[['अ','आ','इ','ई','उ','ऊ','ऋ','ए','ऐ','ओ','औ','ऑ','अं','अः','ॐ'],['ा','ि','ी','ु','ू','ृ','े','ै','ो','ौ','ॉ','ं','ँ','ः','़','्'],['क','ख','ग','घ','ङ','च','छ','ज','झ','ञ','ट','ठ','ड','ढ','ण'],['त','थ','द','ध','न','प','फ','ब','भ','म','य','र','ल','व','श','ष','स','ह','ळ'],['क्ष','त्र','ज्ञ','श्र','ड़','ढ़','क़','ख़','ग़','ज़','फ़','य़','ऱ','।','॥'],['क्र','कृ','प्र','पृ','द्र','दृ','ग्र','गृह','ब्र','भ्र','ध्र','ह्र','हृ','ट्र','ड्र','द्व','द्घ','द्य','द्ध','्र','र्'],['०','१','२','३','४','५','६','७','८','९']],
+ en:[['1','2','3','4','5','6','7','8','9','0','-','='],['q','w','e','r','t','y','u','i','o','p','[',']'],['a','s','d','f','g','h','j','k','l',';',"'"],['z','x','c','v','b','n','m',',','.','/','?','!'],['“','”','‘','’','—','–','…','•','©','®','™','°','±','₹','@','#','&','(',')']]};
+const KBSH={'1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}',';':':',"'":'"',',':'<','.':'>','/':'?'};
+const KBC={'/jh':['Johar','जोहार'],'/sg':['Sagun','सगुन'],'/sn':['Santal','संताल'],'/hr':['Hora','होड़']};
+const KBALT={KeyN:['ñ','Ñ'],KeyG:['ṅ','Ṅ'],KeyD:['ṇ','Ṇ'],KeyR:['ṛ','Ṛ'],KeyT:['ṭ','Ṭ'],KeyA:['ā','Ā'],KeyE:['ē','Ē'],KeyI:['ī','Ī'],KeyO:['ō','Ō'],KeyU:['ū','Ū'],KeyL:['ḷ','Ḷ'],KeyM:['ṃ','Ṃ'],KeyS:['ṣ','Ṣ'],KeyH:['ḥ','Ḥ'],KeyZ:['ẓ','Ẓ'],BracketLeft:['a̱','A̱'],BracketRight:['e̱','E̱'],Semicolon:['o̱','O̱'],Quote:['ʼ','ʼ'],Comma:['ã','Ã'],Period:['ẽ','Ẽ'],Slash:['õ','Õ'],Backslash:['ũ','Ũ'],Digit1:['ḍ','Ḍ']};
+const kbEd=el=>el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|email|url|)$/.test(el.type||''))||el.isContentEditable);
+document.addEventListener('focusin',e=>{if(kbEd(e.target))KB.last=e.target});
+function kbIns(t){const el=(kbEd(document.activeElement)?document.activeElement:KB.last);if(!el)return;if(document.activeElement!==el)el.focus();
+ if(el.isContentEditable){document.execCommand('insertText',false,t)}else{const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;el.setRangeText(t,a,b,'end');el.dispatchEvent(new Event('input',{bubbles:true}))}}
+function kbDel(){const el=(kbEd(document.activeElement)?document.activeElement:KB.last);if(!el)return;if(document.activeElement!==el)el.focus();
+ if(el.isContentEditable){document.execCommand('delete')}else{let a=el.selectionStart,b=el.selectionEnd;if(a===b&&a>0){a--;while(a>0&&/[\u0300-\u036f]/.test(el.value[a]))a--}el.setRangeText('',a,b,'end');el.dispatchEvent(new Event('input',{bubbles:true}))}}
+const kbUp=c=>KB.sh?(KBSH[c]||c.toUpperCase()):c;
+function kbDraw(){let p=$('#kbp');if(!KB.on||!isAdmin()){if(p)p.remove();return}
+ if(!p){p=document.createElement('div');p.id='kbp';p.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});document.body.appendChild(p)}
+ const T=[['roman','Roman संताली'],['sdev','संताली देवनागरी'],['hdev','हिन्दी'],['en','English'],['mk','चिह्न (Diacritics)']];
+ const dv=KB.tab==='sdev'||KB.tab==='hdev',caseT=KB.tab==='roman'||KB.tab==='en';
+ const rows=KB.tab==='mk'?[KBM.map((c,i)=>[c,'◌'+c,KBMH[i]])]:KBS[KB.tab].map(r=>r.map(c=>{const v=caseT?kbUp(c):c;return [v,v,'']}));
+ p.innerHTML=`<div class="kbh"><b>⌨ कीबोर्ड</b>${T.map(t=>`<button class="kbt${KB.tab===t[0]?' on':''}" data-kbt="${t[0]}">${t[1]}</button>`).join('')}<button class="kbx" data-kbx="1" title="बंद करें">✕</button></div>
+ <div class="kbb">${rows.map(r=>`<div class="kbr">${r.map(([v,l,h])=>`<button class="kbk" data-kbk="${esc(v)}"${h?` title="${esc(h)}"`:''}>${esc(l)}</button>`).join('')}</div>`).join('')}
+ <div class="kbr">${caseT?`<button class="kbk kbw${KB.sh?' on':''}" data-kbf="sh">⇧ Shift</button>`:''}<button class="kbk kbsp" data-kbk=" ">Space</button><button class="kbk kbw" data-kbf="bs">⌫</button>${Object.keys(KBC).map(k=>`<button class="kbk kbw" data-kbk="${esc(KBC[k][dv?1:0])}" title="${k}">${k} ${esc(KBC[k][dv?1:0])}</button>`).join('')}</div>
+ <p class="kbn">Alt+N = ñ · Alt+Shift+N = Ñ · Alt+[ ] ; = a̱ e̱ o̱ · Alt+A E I O U = ā ē ī ō ū · Alt+R T D G = ṛ ṭ ṇ ṅ · Alt+1 = ḍ · Alt+, . / \\ = ã ẽ õ ũ · /jh /sg /sn /hr + Space</p></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#kbp button, #abar [data-a="kb"]');if(!b)return;
+ if(b.dataset.a==='kb'){e.preventDefault();e.stopPropagation();KB.on=!KB.on;kbDraw();return}
+ if(b.dataset.kbt){KB.tab=b.dataset.kbt;kbDraw()}else if(b.dataset.kbx){KB.on=false;kbDraw()}else if(b.dataset.kbf==='sh'){KB.sh=!KB.sh;kbDraw()}else if(b.dataset.kbf==='bs'){kbDel()}else if(b.dataset.kbk!=null){kbIns(b.dataset.kbk);if(KB.sh&&b.dataset.kbk.length<=2){KB.sh=false;kbDraw()}}},true);
+document.addEventListener('keydown',e=>{if(!isAdmin()||!kbEd(e.target))return;
+ if(e.altKey&&!e.ctrlKey&&!e.metaKey&&KBALT[e.code]){e.preventDefault();kbIns(KBALT[e.code][e.shiftKey?1:0]);return}
+ if(e.key===' '&&!e.altKey&&!e.ctrlKey){const el=e.target;let before='';
+  if(el.isContentEditable){const s=getSelection();if(s.rangeCount&&s.focusNode&&s.focusNode.nodeType===3)before=s.focusNode.textContent.slice(0,s.focusOffset)}else before=el.value.slice(0,el.selectionStart);
+  const m=before.match(/\/(jh|sg|sn|hr)$/);if(!m)return;e.preventDefault();const dv=KB.tab==='sdev'||KB.tab==='hdev';
+  if(el.isContentEditable){for(let i=0;i<3;i++)document.execCommand('delete')}else{const a=el.selectionStart;el.setRangeText('',a-3,a,'end')}
+  kbIns(KBC['/'+m[1]][dv?1:0]+' ')}},true);
+{const _ab=adminBar;adminBar=function(){_ab();const b=$('#abar');if(b&&!b.querySelector('[data-a="kb"]')){const x=document.createElement('button');x.dataset.a='kb';x.textContent='⌨ कीबोर्ड';x.className=KB.on?'on':'';b.insertBefore(x,b.querySelector('[data-a="settings"]'))}kbDraw()}}
+
 
 /* व्याकरण: सर्वनाम के साथ बाकी व्याकरण शब्द (शब्द-भेद से) */
 const GRAM_POS=[['सर्वनाम','सर्वनाम (Pronouns)'],['संबंधबोधक','संबंधबोधक (Postpositions)'],['समुच्चयबोधक','समुच्चयबोधक (जोड़ने वाले शब्द)'],['निपात','निपात (Particles)'],['निर्धारक','निर्धारक (Determiners)'],['विस्मयादिबोधक','विस्मयादिबोधक (Interjections)']];
