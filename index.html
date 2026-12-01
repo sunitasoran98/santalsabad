@@ -3197,8 +3197,18 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-fc]');if(f
 <style>.wbtn.wwa{text-decoration:none;display:inline-flex;align-items:center}.wbtn.wwa:hover{background:#ecfdf3;border-color:#86efac;color:#15803d}</style>
 
 <style>
-.topticker{overflow:hidden;white-space:nowrap;font-size:14px;line-height:36px;margin:8px 0 4px;border-radius:999px;background:#eef4ff;border:1px solid #cfdcf3;color:#011f43;position:relative}
+.topticker{display:flex;align-items:stretch;white-space:nowrap;font-size:14px;line-height:36px;margin:8px 0 4px;border-radius:12px;background:#eef4ff;border:1px solid #cfdcf3;color:#011f43;overflow:hidden;min-width:0}
+.topticker .tklab{flex:none;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 12px;background:#fff;border-right:1px solid #cfdcf3;color:#1f5fae;font-weight:700;font-size:13.5px;letter-spacing:.2px}
+.topticker .tklab svg{width:20px;height:20px;flex:none}
+.topticker .tklab i{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#d6262f;border-radius:999px;padding:0 7px;line-height:17px}
+.topticker .tkvp{flex:1;min-width:0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
 .topticker .tt{display:inline-block;will-change:transform}
+@media(max-width:560px){.topticker .tklab span{display:none}.topticker .tklab{padding:0 10px}}
+/* पेज की चौड़ाई स्क्रीन से बाहर न जाए (नीचे वाला स्क्रॉल हटे), कंटेंट छोटा होकर फिट हो */
+@media(min-width:901px){.inner{grid-template-columns:minmax(0,1fr) 300px}}
+.inner>section,.inner>.side{min-width:0}
+.et td,.et th{overflow-wrap:anywhere}
+html,body{overflow-x:clip}
 .topticker a{color:#1f5fae;font-weight:700;text-decoration:none;margin:0 4px;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #cfdcf3}
 .topticker a:hover{background:#e0f2fe;border-color:#7dd3fc}
 .topticker b{color:#d6262f}
@@ -3206,10 +3216,10 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-fc]');if(f
 <script>
 (function(){const b=document.createElement('div');b.className='topticker noprint';b.setAttribute('role','note');
 const mail='mailto:dulartolashinfo@gmail.com?subject='+encodeURIComponent('SantalSabad: नया शब्द / सुधार / हटाने का अनुरोध')+'&body='+encodeURIComponent('शब्द:\nअनुरोध (नया / सुधार / हटाएँ):\nसही जानकारी:\nआपका नाम (वैकल्पिक):\n');
-b.innerHTML='<span class="tt">🌿 <b>SantalSabad आपका अपना शब्दकोश है।</b> 🆕 कोई नया संताली शब्द जुड़वाना है? ✏️ किसी शब्द या अर्थ में गलती दिखी? 🗑️ कोई शब्द हटवाना है? हमें बताइए: <a href="#/feedback">✍ सुझाव / फ़ीडबैक भेजें</a> या <a href="'+mail+'">✉ ईमेल करें</a> ॥ आपका एक सुझाव आने वाली पीढ़ियों के लिए संताली भाषा सहेजता है। 🙏</span>';
+b.innerHTML='<span class="tklab" title="सूचना / Notice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="14" rx="3.2" fill="#1f5fae"/><path d="M7.5 17.5v3.3l4-3.3" fill="#1f5fae"/><path d="M7 8.2h10M7 12h6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="19.6" cy="4.6" r="3" fill="#d6262f" stroke="#fff" stroke-width="1.2"/></svg><span>सूचना</span><i>NEW</i></span><span class="tkvp"><span class="tt">🌿 <b>SantalSabad आपका अपना शब्दकोश है।</b> 🆕 कोई नया संताली शब्द जुड़वाना है? ✏️ किसी शब्द या अर्थ में गलती दिखी? 🗑️ कोई शब्द हटवाना है? हमें बताइए: <a href="#/feedback">✍ सुझाव / फ़ीडबैक भेजें</a> या <a href="'+mail+'">✉ ईमेल करें</a> ॥ आपका एक सुझाव आने वाली पीढ़ियों के लिए संताली भाषा सहेजता है। 🙏</span></span>';
 function place(){const t=document.querySelector('#hero .top');if(!t){document.body.insertBefore(b,document.body.firstChild);return}t.insertAdjacentElement('afterend',b)}
-const tt=b.querySelector('.tt');let x=0,hold=false,last=0;b.addEventListener('mouseenter',()=>hold=true);b.addEventListener('mouseleave',()=>hold=false);b.addEventListener('focusin',()=>hold=true);b.addEventListener('focusout',()=>hold=false);
-function step(t){const dt=last?Math.min(t-last,50):16;last=t;if(!hold&&b.isConnected){const W=b.clientWidth,T=tt.offsetWidth;if(x===0&&!b._s){x=W;b._s=1}x-=dt*0.06;if(x<-T)x=W;tt.style.transform='translateX('+x+'px)'}requestAnimationFrame(step)}
+const tt=b.querySelector('.tt'),vp=b.querySelector('.tkvp');let x=0,hold=false,last=0;b.addEventListener('mouseenter',()=>hold=true);b.addEventListener('mouseleave',()=>hold=false);b.addEventListener('focusin',()=>hold=true);b.addEventListener('focusout',()=>hold=false);
+function step(t){const dt=last?Math.min(t-last,50):16;last=t;if(!hold&&b.isConnected){const W=vp.clientWidth,T=tt.offsetWidth;if(x===0&&!b._s){x=W;b._s=1}x-=dt*0.06;if(x<-T)x=W;tt.style.transform='translateX('+x+'px)'}requestAnimationFrame(step)}
 const go=()=>{place();requestAnimationFrame(step)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 </script>
 </body>
