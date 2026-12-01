@@ -1729,9 +1729,9 @@ function openFeedback(w){closeModal();const m=document.createElement('div');m.cl
  <div class="fbd">${fbHTML()}</div></div>`;
  document.body.appendChild(m);document.body.style.overflow='hidden';
  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.mx,.fcancel,.fdone'))closeModal()});
- fbBind(w);const g=i=>document.getElementById(i);
+ fbBind(w);if(window._fbType){const tb=m.querySelector(`[data-ft="${window._fbType}"]`);window._fbType=null;if(tb)setTimeout(()=>tb.click())}const g=i=>document.getElementById(i);
  window._fbDone=()=>{if(document.body.contains(m)){m.querySelector('.fbd').innerHTML=`<div class="fdoneb"><div class="fdi">${CHK.replace(/14/g,'36')}</div><h3>सारहाव! आमाक् काथा ञामेना!</h3><p class="fdh">धन्यवाद! आपका सुझाव मिल गया।</p><p class="fds">आपके सुझाव से SantalSabad के शब्द और अर्थ और बेहतर होंगे।</p><button class="fdone">बंद करें और आगे देखें</button></div>`}}}
-function fbHTML(){const CT=['शब्द सुधार','नया शब्द','गलती','सुझाव','अन्य'];
+function fbHTML(){const CT=['शब्द सुधार','नया शब्द','शब्द हटाएँ','गलती','सुझाव','अन्य'];
  return `<form class="fb fb2" novalidate onsubmit="return false">
 <p class="fintro">नया संताली शब्द, किसी अर्थ का सुधार, साइट में कोई गलती या आपका सुझाव, हमें बताइए। हर संदेश BOSC टीम ख़ुद पढ़ती है।</p>
 <div class="fgrid"><div class="ff"><label for="fb_n">नाम <small>(वैकल्पिक)</small></label><input id="fb_n" autocomplete="name" placeholder="आपका नाम"></div>
@@ -3204,6 +3204,19 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-fc]');if(f
 .topticker .tkvp{flex:1;min-width:0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
 .topticker .tt{display:inline-block;will-change:transform}
 @media(max-width:560px){.topticker .tklab span{display:none}.topticker .tklab{padding:0 10px}}
+.topticker .tklab{border:0;border-right:1px solid #cfdcf3;cursor:pointer;font-family:inherit}
+.topticker .tklab:hover,.topticker .tkb:hover{background:#e0f2fe}
+.topticker .tkb{flex:none;width:36px;border:0;border-left:1px solid #cfdcf3;background:#fff;color:#1f5fae;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.topticker .tkb svg{width:16px;height:16px}
+.tkpop{position:fixed;z-index:400;width:340px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #d6deeb;border-radius:16px;box-shadow:0 24px 48px -16px rgba(1,31,67,.35);padding:14px;font-size:14px;color:#011f43;animation:pop .16s ease}
+.tkpop h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+.tkpop p{margin:0 0 10px;color:#4a5468;font-size:13px;line-height:1.5}
+.tkpop .tko{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #e3e9f3;background:#fff;border-radius:12px;padding:9px 12px;margin-top:8px;cursor:pointer;font:600 14px "Noto Sans Devanagari","Open Sans",sans-serif;color:#011f43;text-decoration:none}
+.tkpop .tko:hover{background:#e0f2fe;border-color:#7dd3fc}
+.tkpop .tko em{font-style:normal;font-size:18px;width:26px;text-align:center}
+.tkpop .tko small{display:block;font-weight:400;color:#5c6170;font-size:12px}
+.tkpop .tkm{margin-top:10px;padding-top:10px;border-top:1px dashed #d6deeb;font-size:12.5px;color:#4a5468}
+.tkpop .tkm a{color:#1f5fae;font-weight:700}
 /* पेज की चौड़ाई स्क्रीन से बाहर न जाए (नीचे वाला स्क्रॉल हटे), कंटेंट छोटा होकर फिट हो */
 @media(min-width:901px){.inner{grid-template-columns:minmax(0,1fr) 300px}}
 .inner>section,.inner>.side{min-width:0}
@@ -3216,10 +3229,27 @@ html,body{overflow-x:clip}
 <script>
 (function(){const b=document.createElement('div');b.className='topticker noprint';b.setAttribute('role','note');
 const mail='mailto:dulartolashinfo@gmail.com?subject='+encodeURIComponent('SantalSabad: नया शब्द / सुधार / हटाने का अनुरोध')+'&body='+encodeURIComponent('शब्द:\nअनुरोध (नया / सुधार / हटाएँ):\nसही जानकारी:\nआपका नाम (वैकल्पिक):\n');
-b.innerHTML='<span class="tklab" title="सूचना / Notice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="14" rx="3.2" fill="#1f5fae"/><path d="M7.5 17.5v3.3l4-3.3" fill="#1f5fae"/><path d="M7 8.2h10M7 12h6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="19.6" cy="4.6" r="3" fill="#d6262f" stroke="#fff" stroke-width="1.2"/></svg><span>सूचना</span><i>NEW</i></span><span class="tkvp"><span class="tt">🌿 <b>SantalSabad आपका अपना शब्दकोश है।</b> 🆕 कोई नया संताली शब्द जुड़वाना है? ✏️ किसी शब्द या अर्थ में गलती दिखी? 🗑️ कोई शब्द हटवाना है? हमें बताइए: <a href="#/feedback">✍ सुझाव / फ़ीडबैक भेजें</a> या <a href="'+mail+'">✉ ईमेल करें</a> ॥ आपका एक सुझाव आने वाली पीढ़ियों के लिए संताली भाषा सहेजता है। 🙏</span></span>';
+b.innerHTML='<button type="button" class="tklab" title="सूचना: अनुरोध कैसे भेजें" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="14" rx="3.2" fill="#1f5fae"/><path d="M7.5 17.5v3.3l4-3.3" fill="#1f5fae"/><path d="M7 8.2h10M7 12h6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="19.6" cy="4.6" r="3" fill="#d6262f" stroke="#fff" stroke-width="1.2"/></svg><span>सूचना</span><i>NEW</i></button><span class="tkvp"><span class="tt">🌿 <b>SantalSabad आपका अपना शब्दकोश है।</b> 🆕 कोई नया संताली शब्द जुड़वाना है? ✏️ किसी शब्द या अर्थ में गलती दिखी? 🗑️ कोई शब्द हटवाना है? हमें बताइए: <a href="#/feedback">✍ सुझाव / फ़ीडबैक भेजें</a> या <a href="'+mail+'">✉ ईमेल करें</a> ॥ आपका एक सुझाव आने वाली पीढ़ियों के लिए संताली भाषा सहेजता है। 🙏</span></span><button type="button" class="tkb tkpp" title="रोकें" aria-label="ticker रोकें"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="tkb tkx" title="7 दिन के लिए छिपाएँ" aria-label="सूचना छिपाएँ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>';
+const TKV='tk1',hid=+localStorage.getItem('ss_tk_hide_'+TKV)||0;if(Date.now()-hid<7*864e5)return;
+let stop=false;const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>',PAUSE=b.querySelector('.tkpp').innerHTML;
+b.querySelector('.tkpp').addEventListener('click',e=>{stop=!stop;const t=e.currentTarget;t.innerHTML=stop?PLAY:PAUSE;t.title=stop?'चलाएँ':'रोकें';t.setAttribute('aria-label',stop?'ticker चलाएँ':'ticker रोकें')});
+b.querySelector('.tkx').addEventListener('click',()=>{localStorage.setItem('ss_tk_hide_'+TKV,String(Date.now()));closePop();b.remove();(window.ssToast||function(){})('सूचना 7 दिन के लिए छिपा दी गई')});
+let pop=null;const lab=b.querySelector('.tklab');
+function closePop(){if(pop){pop.remove();pop=null;lab.setAttribute('aria-expanded','false')}}
+function fb(t){closePop();window._fbType=t;if(typeof openFeedback==='function')openFeedback();else location.hash='#/feedback'}
+lab.addEventListener('click',e=>{e.stopPropagation();if(pop){closePop();return}pop=document.createElement('div');pop.className='tkpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','सूचना');
+ pop.innerHTML='<h4>📢 शब्दकोश में योगदान दीजिए</h4><p>SantalSabad को समुदाय मिलकर बेहतर बनाता है। अपना अनुरोध चुनिए, फ़ॉर्म अपने-आप उसी श्रेणी के साथ खुलेगा।</p>'+
+ '<button class="tko" data-t="नया शब्द"><em>🆕</em><span>नया शब्द जोड़ें<small>शब्द, अर्थ और हो सके तो एक वाक्य</small></span></button>'+
+ '<button class="tko" data-t="शब्द सुधार"><em>✏️</em><span>सुधार का अनुरोध<small>गलत अर्थ, स्पेलिंग या उच्चारण</small></span></button>'+
+ '<button class="tko" data-t="शब्द हटाएँ"><em>🗑️</em><span>शब्द हटाने का अनुरोध<small>दोहराया गया या गलत शब्द, कारण के साथ</small></span></button>'+
+ '<div class="tkm">ईमेल से भेजना हो तो: <a href="'+mail+'">dulartolashinfo@gmail.com</a><br>हर अनुरोध BOSC टीम जाँचने के बाद ही बदलाव करती है।</div>';
+ document.body.appendChild(pop);const r=lab.getBoundingClientRect();pop.style.top=(r.bottom+8)+'px';pop.style.left=Math.max(12,Math.min(r.left,innerWidth-pop.offsetWidth-12))+'px';lab.setAttribute('aria-expanded','true');
+ pop.addEventListener('click',ev=>{const o=ev.target.closest('.tko');if(o)fb(o.dataset.t);ev.stopPropagation()})});
+document.addEventListener('click',closePop);document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});addEventListener('scroll',closePop,{passive:true});addEventListener('hashchange',closePop);
+b.addEventListener('click',e=>{const a=e.target.closest('a[href="#/feedback"]');if(a){e.preventDefault();fb(null)}});
 function place(){const t=document.querySelector('#hero .top');if(!t){document.body.insertBefore(b,document.body.firstChild);return}t.insertAdjacentElement('afterend',b)}
 const tt=b.querySelector('.tt'),vp=b.querySelector('.tkvp');let x=0,hold=false,last=0;b.addEventListener('mouseenter',()=>hold=true);b.addEventListener('mouseleave',()=>hold=false);b.addEventListener('focusin',()=>hold=true);b.addEventListener('focusout',()=>hold=false);
-function step(t){const dt=last?Math.min(t-last,50):16;last=t;if(!hold&&b.isConnected){const W=vp.clientWidth,T=tt.offsetWidth;if(x===0&&!b._s){x=W;b._s=1}x-=dt*0.06;if(x<-T)x=W;tt.style.transform='translateX('+x+'px)'}requestAnimationFrame(step)}
+function step(t){const dt=last?Math.min(t-last,50):16;last=t;if(!hold&&!stop&&b.isConnected){const W=vp.clientWidth,T=tt.offsetWidth;if(x===0&&!b._s){x=W;b._s=1}x-=dt*0.06;if(x<-T)x=W;tt.style.transform='translateX('+x+'px)'}requestAnimationFrame(step)}
 const go=()=>{place();requestAnimationFrame(step)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 </script>
 </body>
