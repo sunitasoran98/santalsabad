@@ -1,4 +1,4 @@
-SantalSabad update v24 (isme v16-v23 bhi shamil hain)
+SantalSabad update v25 (isme v16-v24 bhi shamil hain)
 
 Is zip mein 2 file hain: index.html aur sw.js
 (slides.json nahi hai, taaki aapki live photos na badlein.)
