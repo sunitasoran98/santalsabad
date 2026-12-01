@@ -1,4 +1,4 @@
-SantalSabad update v18
+SantalSabad update v19 (isme v16, v17, v18 bhi shamil hain)
 
 Is zip mein 2 file hain: index.html aur sw.js
 (slides.json nahi hai, taaki aapki live photos na badlein.)
