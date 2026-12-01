@@ -1,5 +1,9 @@
-SantalSabad v15
+SantalSabad update v16
 
-Sirf 2 file replace kijiye: index.html aur sw.js
-slides.json ko mat chhuiye (aapki live photos usi mein hain).
-Phir push kijiye aur Cloudflare mein Create deployment (branch main).
+Is zip mein 2 file hain: index.html aur sw.js
+(slides.json nahi hai, taaki aapki live photos na badlein.)
+
+1. GitHub repo sunitasoran98/santalsabad kholiye.
+2. Add file > Upload files > dono file daaliye > Commit changes.
+3. Cloudflare Pages > santalsabad > Create deployment (branch main).
+4. 2 minute baad site kholkar Ctrl+Shift+R dabaiye.
