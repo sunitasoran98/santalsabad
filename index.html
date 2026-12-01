@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--navy:#011f43;--navy2:#0d2f5c;--line:#d9dbe1;--grey:#dcdde3;--ink:#111;--muted:#5c6170;--red:#d6262f;--accent:#2f3f8f;--blue:#3d4fa0;--cream:#fafafa}
 *{box-sizing:border-box}
@@ -1062,7 +1062,8 @@ html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:
 
 <script>
 let entries={}, order=[];
-function deva(w){
+const DVM=new Map();function deva(w){const _k=w||'';if(DVM.has(_k))return DVM.get(_k);const _r=deva0(_k);if(DVM.size<60000)DVM.set(_k,_r);return _r}
+function deva0(w){
   const s=(w||'').toLowerCase().normalize('NFC').replace(/[’`]/g,"'");
   const C=[['kh','ख'],['gh','घ'],['ch','छ'],['jh','झ'],['ṭh','ठ'],['ḍh','ढ'],['th','थ'],['dh','ध'],['ph','फ'],['bh','भ'],['ṛh','ढ़'],
     ['k','क'],['g','ग'],['ṅ','ङ'],['c','च'],['j','ज'],['ń','ञ'],['ñ','ञ'],['ṭ','ट'],['ḍ','ड'],['ṇ','ण'],['t','त'],['d','द'],['n','न'],
@@ -1089,7 +1090,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap=s=>(s||'').replace(/^([^\p{L}]*)(\p{L})/u,(m,a,b)=>a+b.toLocaleUpperCase());
 const key=s=>(s||'').toLowerCase().replace(/[’`]/g,"'").trim();
-const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").trim();
+const NRM=new Map();const norm=s=>{s=s||'';let r=NRM.get(s);if(r!==undefined)return r;r=s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").trim();if(NRM.size<120000)NRM.set(s,r);return r};
 
 
 
@@ -1104,9 +1105,10 @@ function parseCSV(t){const rows=[];let r=[],f='',q=false;
 let HEAD=[],ROWS=[],TEXTS={};
 const COLS=['Shabd','Uchcharan','Shabd-bhed','Arth no.','Hindi','English','Udaharan (Santali)','Udaharan ka anuvad','Sambandhit shabd','Devanagari'];
 const hasMeaning=r=>['Shabd-bhed','Hindi','English','Udaharan (Santali)','Udaharan ka anuvad'].some(c=>(r[c]||'').trim());
+const EPR={get dv(){return this._dv||(this._dv=deva(this.w))},set dv(v){this._dv=v}};
 function build(){entries={};order=[];AIX=null;HIX=null;ROWS=ROWS.filter(r=>(r['Shabd']||'').trim()&&hasMeaning(r));
   ROWS.forEach((r,i)=>{const g=n=>(r[n]||'').trim();const w=g('Shabd');if(!w)return;const k=key(w);
-    if(!entries[k]){entries[k]={w,dv:g('Devanagari')||deva(w),ipa:g('Uchcharan'),rel:g('Sambandhit shabd'),pos:{},rows:[]};order.push(k)}
+    if(!entries[k]){entries[k]=Object.assign(Object.create(EPR),{w,_dv:g('Devanagari'),ipa:g('Uchcharan'),rel:g('Sambandhit shabd'),pos:{},rows:[]});order.push(k)}
     const e=entries[k];e.rows.push(i);if(!e.ipa)e.ipa=g('Uchcharan');if(!e.rel)e.rel=g('Sambandhit shabd');if(g('Devanagari'))e.dv=g('Devanagari');
     const p=g('Shabd-bhed');(e.pos[p]=e.pos[p]||[]).push({i,n:+g('Arth no.')||1,hi:g('Hindi'),en:g('English'),ex:g('Udaharan (Santali)'),tr:g('Udaharan ka anuvad')})});
   window.added=[];for(let i=ROWS.length-1;i>=0&&window.added.length<16;i--){const k=key(ROWS[i]['Shabd']||'');if(entries[k]&&!window.added.includes(k))window.added.push(k)}
@@ -1206,8 +1208,9 @@ function about(){return `<div class="card"><h2 class="dm" style="margin-top:0;fo
 
 
 /* ===== Stats donut ===== */
-function stats(){let hi=new Set(),en=new Set(),dv=0;order.forEach(k=>{const e=entries[k];if(e.dv)dv++;for(const p in e.pos)e.pos[p].forEach(x=>{(x.hi||'').split(/[;,]/).forEach(t=>{t=t.trim();if(t)hi.add(t)});(x.en||'').split(/[;,]/).forEach(t=>{t=norm(t);if(t)en.add(t)})})});
- const d=[['संताली (रोमन)',order.length,'#e0457b'],['संताली (देवनागरी)',dv,'#f59e0b'],['हिन्दी',hi.size,'#10b981'],['अंग्रेज़ी',en.size,'#3b82f6']];
+let STC=null,STO=null,STL=-1;function stats(){if(STC&&STO===order&&STL===order.length)return stats0();(window.requestIdleCallback||(f=>setTimeout(f,60)))(()=>stats0(),{timeout:400})}
+function stats0(){if(!(STC&&STO===order&&STL===order.length)){let hi=new Set(),en=new Set(),dv=0;order.forEach(k=>{const e=entries[k];if(e._dv||e.w)dv++;for(const p in e.pos)e.pos[p].forEach(x=>{(x.hi||'').split(/[;,]/).forEach(t=>{t=t.trim();if(t)hi.add(t)});(x.en||'').split(/[;,]/).forEach(t=>{t=norm(t);if(t)en.add(t)})})});STC=[order.length,dv,hi.size,en.size];STO=order;STL=order.length}
+ const d=[['संताली (रोमन)',STC[0],'#e0457b'],['संताली (देवनागरी)',STC[1],'#f59e0b'],['हिन्दी',STC[2],'#10b981'],['अंग्रेज़ी',STC[3],'#3b82f6']];
  const tot=d.reduce((a,x)=>a+x[1],0),C=2*Math.PI*60;let off=0;
  const arcs=d.map(([n,v,c])=>{const L=v/tot*C;const a=`<circle r="60" cx="80" cy="80" fill="none" stroke="${c}" stroke-width="30" stroke-dasharray="${L-2} ${C-L+2}" stroke-dashoffset="${-off}"/>`;off+=L;return a}).join('');
  const el=$('#stat');if(!el)return;
@@ -1909,7 +1912,7 @@ function tpAuto(t){const id=t[0];if(TPAC[id])return TPAC[id];const o=[];
   (TPA[id]||[]).forEach(w=>(ix.get(w)||[]).forEach(([k,P])=>{if(ok(P))o.push(k)}));(TPH[id]||[]).forEach(w=>(ix.get('#'+w)||[]).forEach(([k,P])=>{if(ok(P))o.push(k)}))}
  return TPAC[id]=[...new Set(o)]}
 const tpX=t=>new Set((TEXTS['tpx_'+t[0]]||'').split(',').map(x=>key(x.trim())).filter(Boolean));
-const topicKeys=t=>{const x=tpX(t);return [...new Set(tpSrc(t).map(x=>key(x.trim())).concat(tpAuto(t)))].filter(k=>k&&!x.has(k)&&hasMean(k))};
+const TKC=new Map();const topicKeys=t=>{const sig=(TEXTS['tp_'+t[0]]||'')+'|'+(TEXTS['tpx_'+t[0]]||'')+'|'+order.length;const c=TKC.get(t[0]);if(c&&c.o===order&&c.sig===sig)return c.v.slice();const x=tpX(t);const v=[...new Set(tpSrc(t).map(x=>key(x.trim())).concat(tpAuto(t)))].filter(k=>k&&!x.has(k)&&hasMean(k));TKC.set(t[0],{o:order,sig,v});return v.slice()};
 const tpName=t=>t[2]+' ('+t[3]+')';
 const tpMean=e=>hi1(e)||((first(e).en||'').split(/[;,(]/)[0]||'').trim();
 const commonKeys=()=>[...new Set(TOPICS.flatMap(t=>tpSrc(t).map(x=>key(x.trim()))).concat(tkList()))].filter(hasHi);
