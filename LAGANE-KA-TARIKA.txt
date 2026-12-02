@@ -1,8 +1,8 @@
-SantalSabad update v27 (2026-12-02)
-- बच्चों का कोना: 122 चित्र वाले शब्द (पहले 32)
-- एक तय भारतीय महिला आवाज़ पूरी साइट पर (गति 0.85, सुर 1.05)
+SantalSabad update v28 (2026-12-02)
+- बच्चों का कोना: 254 चित्र वाले शब्द (पहले 122), heading mein asli ginti
+- शब्द गिनती pie: beech mein asli संताली शब्द ginti, bachchon ke shabd aur charon bhashaon ka kul alag line mein
 Lagane ka tarika:
-1. GitHub sunitasoran98/santalsabad > Add file > Upload files > index.html aur sw.js daalein > Commit
+1. GitHub sunitasoran98/santalsabad > Add file > Upload files > index.html aur sw.js > Commit
 2. Cloudflare Pages 'santalsabad' > Create deployment (branch main)
-3. 2 minute baad site par Ctrl+Shift+R
+3. 2 minute baad Ctrl+Shift+R
 slides.json ko mat chhedein.
