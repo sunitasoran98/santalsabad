@@ -1053,7 +1053,7 @@ html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:
         <div class="mark"><span class="ring" data-t="t46">स</span><div><b data-t="t44">BOSC</b><small data-t="t45">BASKI ONLINE SERVICE CENTER</small></div></div>
       </div>
     </div>
-    <div class="fdon"><button type="button" class="dnbtn" onclick="openDonate()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2l-1.4-1.3C5.4 15.3 2 12.2 2 8.4 2 5.3 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.3 22 8.4c0 3.8-3.4 6.9-8.6 11.5z" fill="#e11d48"/></svg><span data-t="t47">SantalSabad को सहयोग दें</span></button></div>
+    <div class="fdon"><button type="button" class="dnbtn" onclick="openDonate()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2l-1.4-1.3C5.4 15.3 2 12.2 2 8.4 2 5.3 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.3 22 8.4c0 3.8-3.4 6.9-8.6 11.5z" fill="#e11d48"/></svg><span data-t="t47">SantalSabad को सहयोग दें</span></button> <button type="button" class="dnbtn subbtn" onclick="openSub()">🔔 <span>ईमेल से अपडेट पाएँ</span></button></div>
     <div class="legal"><a href="#/disclaimer" data-modal="legal:disclaimer" data-t="t48">अस्वीकरण</a><a href="#/terms" data-modal="legal:terms" data-t="t49">उपयोग की शर्तें</a><a href="#/privacy" data-modal="legal:privacy" data-t="t50">गोपनीयता नीति</a><a href="#/copyright" data-modal="legal:copyright" data-t="t51">कॉपीराइट और लाइसेंस</a><a href="#/credits" data-modal="legal:credits" data-t="t52">स्रोत और श्रेय</a><a href="#/accessibility" data-modal="legal:accessibility" data-t="t53">सुगम्यता</a><a href="#/contact" data-modal="legal:contact" data-t="t54">सम्पर्क</a></div>
     <div class="copy"><span data-t="t55">कॉपीराइट ©</span> <span id="yr">2026</span> <span data-t="t56">BOSC (Baski Online Service Center) · SantalSabad. सर्वाधिकार सुरक्षित।</span><br><span data-t="t57">शब्द-डेटा के कुछ हिस्से CC BY-SA 4.0 और पब्लिक डोमेन स्रोतों से लिए गए हैं।</span></div><script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
   </div>
@@ -3389,6 +3389,51 @@ function place(){const t=document.querySelector('#hero .top');if(!t){document.bo
 const tt=b.querySelector('.tt'),vp=b.querySelector('.tkvp');let x=0,hold=false,last=0;b.addEventListener('mouseenter',()=>hold=true);b.addEventListener('mouseleave',()=>hold=false);b.addEventListener('focusin',()=>hold=true);b.addEventListener('focusout',()=>hold=false);
 function step(t){const dt=last?Math.min(t-last,50):16;last=t;if(!hold&&!stop&&b.isConnected){const W=vp.clientWidth,T=tt.offsetWidth;if(x===0&&!b._s){x=W;b._s=1}x-=dt*0.06;if(x<-T)x=W;tt.style.transform='translateX('+x+'px)'}requestAnimationFrame(step)}
 const go=()=>{place();requestAnimationFrame(step)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+</script>
+<style>
+.subbtn{border-color:#c9dcf2!important;background:#eef6ff!important;color:#1f5fae!important;margin-left:8px}.subbtn:hover{background:#dcebff!important}
+#subm{position:fixed;inset:0;z-index:200;background:rgba(1,31,67,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#subm .bx{background:#fff;color:#13203a;border-radius:18px;max-width:420px;width:100%;padding:20px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+#subm h4{margin:0 0 6px;color:#011f43;font-size:19px}#subm p{margin:0 0 12px;font-size:14px;color:#5c6170}
+#subm input,#subm textarea{width:100%;box-sizing:border-box;border:1px solid #c9dcf2;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;margin:0 0 10px;background:#fff;color:#13203a}
+#subm textarea{min-height:110px;resize:vertical}
+#subm .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#subm button{border:1px solid #7fb0e8;background:#eef6ff;color:#1f5fae;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+#subm button:hover{background:#dcebff}#subm button.sec{border-color:#d9e0ec;background:#fff;color:#5c6170}#subm button.sec:hover{background:#e3f0ff}
+#subm .msg{font-size:14px;margin:4px 0 10px;min-height:18px}#subm .msg.ok{color:#047857}#subm .msg.bad{color:#b4232a}
+#subm label{display:block;font-size:12.5px;font-weight:700;color:#11365f;margin:2px 0 4px}
+</style>
+<script>
+/* ===== 🔔 ईमेल सब्सक्राइब (Google Apps Script, URL = TEXTS.sub_url) ===== */
+const SUB_URL=()=>(typeof TEXTS!=='undefined'&&TEXTS.sub_url)||'';
+async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});return r.json()}
+function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
+function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
+function openSub(){const m=subBox(`<h4>🔔 ईमेल से अपडेट पाएँ</h4><p>SantalSabad में नए शब्द या नई सुविधा आने पर आपको ईमेल मिलेगा। कभी भी अनसब्सक्राइब कर सकते हैं।</p>
+ <input type="email" id="subem" placeholder="आपका ईमेल" autocomplete="email"><div class="msg" id="submsg"></div>
+ <div class="row"><button type="button" class="sec" data-sx>बंद करें</button><button type="button" id="subgo">सब्सक्राइब करें</button></div>`);
+ const em=m.querySelector('#subem'),msg=m.querySelector('#submsg'),go=m.querySelector('#subgo');em.focus();
+ const run=async()=>{const v=em.value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){msg.className='msg bad';msg.textContent='सही ईमेल लिखिए।';return}
+  if(!SUB_URL()){msg.className='msg bad';msg.textContent='यह सुविधा जल्द शुरू होगी।';return}
+  go.disabled=true;go.textContent='⏳ …';try{const j=await subCall({a:'sub',email:v});if(j.ok){msg.className='msg ok';msg.textContent=j.again?'आप पहले से सब्सक्राइब हैं। धन्यवाद!':'✅ सब्सक्राइब हो गया! पुष्टि का ईमेल देखिए।';localStorage.setItem('ss_subbed','1')}else{msg.className='msg bad';msg.textContent='सही ईमेल लिखिए।'}}
+  catch(_){msg.className='msg bad';msg.textContent='अभी नहीं हो पाया, थोड़ी देर बाद कोशिश करें।'}go.disabled=false;go.textContent='सब्सक्राइब करें'};
+ go.onclick=run;em.onkeydown=e=>{if(e.key==='Enter')run()}}
+function openSubAdmin(){const m=subBox(`<h4>📣 सब्सक्राइबर्स को ईमेल</h4>
+ <label>Apps Script Web app URL</label><input id="suburl" placeholder="https://script.google.com/macros/s/…/exec" value="${(SUB_URL()||'').replace(/"/g,'&quot;')}">
+ <label>गुप्त शब्द (ADMIN_KEY)</label><input id="subkey" type="password" value="${(localStorage.getItem('ss_sub_key')||'').replace(/"/g,'&quot;')}">
+ <label>विषय</label><input id="subsj" placeholder="SantalSabad में नया अपडेट">
+ <label>संदेश</label><textarea id="subtx" placeholder="क्या नया आया है…"></textarea><div class="msg" id="submsg"></div>
+ <div class="row"><button type="button" class="sec" data-sx>बंद करें</button><button type="button" class="sec" id="subcnt">गिनती देखें</button><button type="button" id="subsend">सबको भेजें</button></div>`);
+ const q=s=>m.querySelector(s),msg=q('#submsg'),say=(t,ok)=>{msg.className='msg '+(ok?'ok':'bad');msg.textContent=t};
+ const prep=()=>{const u=q('#suburl').value.trim(),k=q('#subkey').value;if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){say('सही Web app URL डालिए (…/exec पर खत्म)।');return null}
+  if(u!==TEXTS.sub_url){TEXTS.sub_url=u;const d=JSON.parse(localStorage.getItem('ss_texts_draft')||'{}');d.sub_url=u;localStorage.setItem('ss_texts_draft',JSON.stringify(d));if(typeof adminBar==='function')adminBar()}
+  if(!k){say('गुप्त शब्द डालिए।');return null}localStorage.setItem('ss_sub_key',k);return k};
+ q('#subcnt').onclick=async()=>{const k=prep();if(!k)return;say('⏳ …',1);try{const j=await subCall({a:'count',key:k});j.ok?say(`${j.count} सब्सक्राइबर। आज और ${j.quota} ईमेल भेज सकते हैं।`,1):say(j.err==='key'?'गुप्त शब्द गलत है।':'नहीं हो पाया।')}catch(_){say('URL से जवाब नहीं आया।')}};
+ q('#subsend').onclick=async()=>{const k=prep();if(!k)return;const sj=q('#subsj').value.trim(),tx=q('#subtx').value.trim();if(!sj||!tx){say('विषय और संदेश दोनों लिखिए।');return}
+  if(!confirm('सभी सब्सक्राइबर्स को यह ईमेल भेजें?'))return;say('⏳ भेज रहे हैं…',1);
+  try{const j=await subCall({a:'notify',key:k,subject:sj,message:tx});j.ok?say(`✅ ${j.sent} को भेजा।`+(j.left?` ${j.left} बाकी (आज की सीमा)। कल फिर "सबको भेजें" दबाइए, सिर्फ बाकी लोगों को जाएगा।`:''),1):say(j.err==='key'?'गुप्त शब्द गलत है।':'नहीं हो पाया।')}catch(_){say('URL से जवाब नहीं आया।')}}}
+{const _ab2=adminBar;adminBar=function(){_ab2();const b=document.getElementById('abar');if(b&&!b.querySelector('[data-a="subadm"]')){const x=document.createElement('button');x.dataset.a='subadm';x.type='button';x.textContent='📣 सब्सक्राइबर';x.addEventListener('click',e=>{e.stopPropagation();openSubAdmin()});b.insertBefore(x,b.querySelector('[data-a="settings"]'))}}}
+try{if(document.getElementById('abar'))adminBar()}catch(_){}
 </script>
 </body>
 </html>
