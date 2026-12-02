@@ -1,24 +1,6 @@
-SantalSabad update v30 (2026-12-02): 🔔 ईमेल सब्सक्राइब
-(isme v29 bhi shamil: stat card overlap fix, bachchon ke 263 shabd)
-
-A) Site upload
+SantalSabad update v31 (2026-12-02)
+- "SantalSabad के बारे में" ke bagal mein 🔔 "ईमेल से अपडेट पाएँ" button (footer wala bhi bana rahega)
+Lagane ka tarika:
 1. GitHub sunitasoran98/santalsabad > Add file > Upload files > index.html + sw.js > Commit
-   (subscribe-Code.gs GitHub par mat daalein)
-2. Cloudflare Pages 'santalsabad' > Create deployment (branch main) > 2 minute baad Ctrl+Shift+R
-
-B) Ek baar Google Apps Script setup (dulartolashinfo@gmail.com se login karke)
-1. script.google.com > New project
-2. Code.gs ka sab hata kar subscribe-Code.gs ka poora code paste karein
-3. Upar ADMIN_KEY = '...' mein apna koi gupt shabd likhein, Save
-4. Deploy > New deployment > type: Web app > Execute as: Me > Who has access: Anyone > Deploy
-5. Google permission maangega: Allow (Advanced > Go to project, agar warning aaye)
-6. Web app URL copy karein (…/exec par khatam)
-
-C) Site par jodna
-1. Admin login > 📣 सब्सक्राइबर
-2. URL aur wahi gupt shabd daalein > गिनती देखें (0 aana chahiye)
-3. Admin bar mein "लाइव करें" dabayein, taaki URL sab visitors ke liye chalu ho
-
-Update bhejna: 📣 सब्सक्राइबर > विषय + संदेश > सबको भेजें.
-Gmail se roz lagbhag 100 ईमेल ja sakte hain. Zyada subscriber hon to agle din dobara "सबको भेजें" dabayein, sirf baaki logon ko jayega.
-Subscribers ki list aapke Google Drive mein "SantalSabad Subscribers" sheet mein rahegi. Har ईमेल mein अनसब्सक्राइब link hota hai.
+2. Cloudflare Pages 'santalsabad' > Create deployment (branch main)
+3. 2 minute baad Ctrl+Shift+R
