@@ -1,9 +1,8 @@
-SantalSabad update v26 (isme v16-v25 bhi shamil hain)
-
-Is zip mein 2 file hain: index.html aur sw.js
-(slides.json nahi hai, taaki aapki live photos na badlein.)
-
-1. GitHub repo sunitasoran98/santalsabad kholiye.
-2. Add file > Upload files > dono file daaliye > Commit changes.
-3. Cloudflare Pages > santalsabad > Create deployment (branch main).
-4. 2 minute baad site kholkar Ctrl+Shift+R dabaiye.
+SantalSabad update v27 (2026-12-02)
+- बच्चों का कोना: 122 चित्र वाले शब्द (पहले 32)
+- एक तय भारतीय महिला आवाज़ पूरी साइट पर (गति 0.85, सुर 1.05)
+Lagane ka tarika:
+1. GitHub sunitasoran98/santalsabad > Add file > Upload files > index.html aur sw.js daalein > Commit
+2. Cloudflare Pages 'santalsabad' > Create deployment (branch main)
+3. 2 minute baad site par Ctrl+Shift+R
+slides.json ko mat chhedein.

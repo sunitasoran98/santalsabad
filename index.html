@@ -1622,13 +1622,24 @@ window.addEventListener('hashchange',()=>setTimeout(()=>document.querySelectorAl
 const FEM=/female|woman|swara|kalpana|heera|neerja|aditi|lekha|zira|samantha|aria|jenny|sonia|libby|natasha|veena|raveena|priya|ananya|google हिन्दी|google uk english female|karen|moira|tessa|fiona|salli|joanna|kendra/i;
 const MALE=/male|ravi|hemant|madhur|prabhat|david|mark|george|guy|ryan|rishi|daniel|alex|fred/i;
 function voices(){const V=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^(hi|en|bn|or|ne|mr)/i.test(v.lang));
- const sc=v=>(/^hi/i.test(v.lang)?40:/en-IN/i.test(v.lang)?30:/^en/i.test(v.lang)?15:5)+(FEM.test(v.name)?25:MALE.test(v.name)&&!/female/i.test(v.name)?-20:0)+(v.localService?2:0);
- return V.sort((a,b)=>sc(b)-sc(a)).slice(0,10)}
-function curVoice(){const L=voices(),n=localStorage.getItem('ss_voice');return L.find(v=>v.name===n)||L[0]||null}
+ const mo=V.filter(v=>!isMaleV(v));const W=mo.length?mo:V;const sc=v=>(/^hi/i.test(v.lang)?40:/en-IN/i.test(v.lang)?30:/^en/i.test(v.lang)?15:5)+(FEM.test(v.name)?25:MALE.test(v.name)&&!/female/i.test(v.name)?-20:0)+(v.localService?2:0);
+ return W.sort((a,b)=>sc(b)-sc(a)).slice(0,10)}
+function curVoice(){const L=voices(),n=localStorage.getItem('ss_voice');return L.find(v=>v.name===n)||tVoice('hi')||L[0]||null}
+/* v27: एक तय भारतीय महिला 'टीचर' आवाज़, पूरी साइट पर लॉक */
+function isMaleV(v){return MALE.test(v.name)&&!/female/i.test(v.name)}
+const TVP={hi:[/swara/i,/google हिन्दी|google hindi/i,/lekha/i,/kalpana/i,/aditi/i],en:[/neerja/i,/heera/i,/google.*english.*india/i,/veena/i,/raveena|priya|ananya|aditi/i]};
+function tVoice(g){if(!window.speechSynthesis)return null;const V=speechSynthesis.getVoices();if(!V.length)return null;
+ const own=localStorage.getItem('ss_voice'),ov=own&&V.find(v=>v.name===own);if(ov&&(g==='hi'?/^hi/i:/^en/i).test(ov.lang))return ov;
+ const sk='ss_tvoice_'+g,sv=localStorage.getItem(sk),hit=sv&&V.find(v=>v.name===sv);if(hit)return hit;
+ const ok=g==='hi'?(v=>/^hi/i.test(v.lang)):(v=>/^en[-_]in/i.test(v.lang));let pick=null;
+ for(const p of TVP[g]){pick=V.find(v=>ok(v)&&p.test(v.name)&&!isMaleV(v));if(pick)break}
+ if(!pick)pick=V.find(v=>ok(v)&&FEM.test(v.name)&&!isMaleV(v))||V.find(v=>ok(v)&&!isMaleV(v))||null;
+ if(pick)localStorage.setItem(sk,pick.name);return pick}
+function tvNote(){const h=tVoice('hi');return h&&(TVP.hi.some(p=>p.test(h.name))||FEM.test(h.name))?'':'इस डिवाइस में भारतीय महिला आवाज़ नहीं मिली, हिन्दी डिफ़ॉल्ट आवाज़ चल रही है। सबसे अच्छी आवाज़ Android पर Chrome या Edge में मिलती है।'}
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
 function say(text,btn){if(!window.speechSynthesis){alert('इस ब्राउज़र में पढ़कर सुनाने की सुविधा नहीं है।');return}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=curVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='hi-IN';
- u.rate=+(localStorage.getItem('ss_rate')||0.9);u.pitch=+(localStorage.getItem('ss_pitch')||1.05);
+ u.rate=+(localStorage.getItem('ss_rate')||0.85);u.pitch=+(localStorage.getItem('ss_pitch')||1.05);
  if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)}
 function sayWord(k,btn){if(playAud(k))return;const e=entries[k];if(!e)return;const s=first(e);const v=curVoice();const hi=!v||/^hi/i.test(v.lang);
  say(hi?`${e.dv}। हिन्दी अर्थ: ${s.hi||s.en||''}`:`${e.w}. Meaning: ${s.en||''}`,btn)}
@@ -1649,13 +1660,13 @@ function sayAll(k,btn){const e=entries[k];if(!e)return;if(!window.speechSynthesi
   if(s.ex){H(`उदाहरण: ${deva(s.ex)}।`);const tr=(s.tr||'').split(' / ');const te=tr.find(x=>/[a-z]/i.test(x)),th=tr.find(x=>/[\u0900-\u097F]/.test(x));if(th)H(th);if(te){EN(te)}}
  });
  speechSynthesis.cancel();if(btn)btn.classList.add('on');
- const rate=+(localStorage.getItem('ss_rate')||0.9),pitch=+(localStorage.getItem('ss_pitch')||1.05);
+ const rate=+(localStorage.getItem('ss_rate')||0.85),pitch=+(localStorage.getItem('ss_pitch')||1.05);
  let i=0;const next=()=>{if(i>=Q.length){btn&&btn.classList.remove('on');return}const [l,t]=Q[i++];const u=new SpeechSynthesisUtterance(t);const v=l==='en'?enV:hiV;if(v){u.voice=v;u.lang=v.lang}else u.lang=l==='en'?'en-IN':'hi-IN';u.rate=rate;u.pitch=pitch;u.onend=next;u.onerror=()=>{btn&&btn.classList.remove('on')};speechSynthesis.speak(u)};
  const a=AUD()[k];if(a){const x=new Audio(a);x.onended=next;x.onerror=next;x.play().catch(next)}else next()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sayall]');if(b)sayAll(b.dataset.sayall,b)});
 function voicePop(anchor,opt){opt=opt||{};document.querySelectorAll('.vpop').forEach(p=>p.remove());const L=voices(),cur=curVoice();const p=document.createElement('div');p.className='vpop';const kai=opt.kids&&localStorage.getItem('ss_kidai')!=='0';
- p.innerHTML=`<h6>आवाज़ चुनें (टॉप ${L.length||10})</h6><div class="vl">${opt.kids?`<button type="button" class="v${kai?' on':''}" data-vn="__kidai"><span>🧒</span><b>AI रिकॉर्ड आवाज़ (लड़की)</b><small>सबसे साफ़</small></button>`:''}${L.length?L.map((v,i)=>`<button type="button" class="v${!kai&&cur&&v.name===cur.name?' on':''}" data-vn="${esc(v.name)}"><span>${FEM.test(v.name)?'👩':'🎙'}</span><b>${esc(v.name.replace(/Microsoft |Google |Online \(Natural\)| - .*/g,'').slice(0,28))}</b><small>${esc(v.lang)}</small></button>`).join(''):'<div class="none">इस डिवाइस में कोई आवाज़ नहीं मिली। Chrome या Edge में खोलकर देखिए।</div>'}</div>
- <label>गति<input type="range" min="0.6" max="1.4" step="0.05" value="${localStorage.getItem('ss_rate')||0.9}" data-k="ss_rate"></label><label>सुर<input type="range" min="0.6" max="1.6" step="0.05" value="${localStorage.getItem('ss_pitch')||1.05}" data-k="ss_pitch"></label>`;
+ p.innerHTML=`<h6>आवाज़ चुनें (टॉप ${L.length||10})</h6>${L.length&&tvNote()?`<div class="none">${tvNote()}</div>`:''}<div class="vl">${opt.kids?`<button type="button" class="v${kai?' on':''}" data-vn="__kidai"><span>🧒</span><b>AI रिकॉर्ड आवाज़ (लड़की)</b><small>सबसे साफ़</small></button>`:''}${L.length?L.map((v,i)=>`<button type="button" class="v${!kai&&cur&&v.name===cur.name?' on':''}" data-vn="${esc(v.name)}"><span>${FEM.test(v.name)?'👩':'🎙'}</span><b>${esc(v.name.replace(/Microsoft |Google |Online \(Natural\)| - .*/g,'').slice(0,28))}</b><small>${esc(v.lang)}</small></button>`).join(''):'<div class="none">इस डिवाइस में कोई आवाज़ नहीं मिली। Chrome या Edge में खोलकर देखिए।</div>'}</div>
+ <label>गति<input type="range" min="0.6" max="1.4" step="0.05" value="${localStorage.getItem('ss_rate')||0.85}" data-k="ss_rate"></label><label>सुर<input type="range" min="0.6" max="1.6" step="0.05" value="${localStorage.getItem('ss_pitch')||1.05}" data-k="ss_pitch"></label>`;
  document.body.appendChild(p);const r=anchor.getBoundingClientRect();p.style.top=Math.min(r.bottom+8,innerHeight-p.offsetHeight-10)+'px';p.style.left=Math.max(10,Math.min(r.right-p.offsetWidth,innerWidth-p.offsetWidth-10))+'px';
  p.addEventListener('click',e=>{const b=e.target.closest('[data-vn]');if(b&&b.dataset.vn==='__kidai'){localStorage.setItem('ss_kidai','1');p.querySelectorAll('.v').forEach(x=>x.classList.toggle('on',x===b));kidSay('seta');e.stopPropagation();return}if(b&&opt.kids)localStorage.setItem('ss_kidai','0');if(b){localStorage.setItem('ss_voice',b.dataset.vn);p.querySelectorAll('.v').forEach(x=>x.classList.toggle('on',x===b));say(/^hi/i.test((curVoice()||{}).lang||'hi')?'जोहार! संताली शब्दकोश में आपका स्वागत है।':'Johar! Welcome to SantalSabad.')}e.stopPropagation()});
  p.addEventListener('input',e=>{if(e.target.dataset.k)localStorage.setItem(e.target.dataset.k,e.target.value)})}
@@ -2457,18 +2468,17 @@ function darkSet(on){document.documentElement.classList.toggle('dark',on);localS
  darkSet(localStorage.getItem('ss_dark')==='1')})();
 
 /* 4. बच्चों का कोना */
-const KIDS=[["seta","🐕"],["sim","🐔"],["gai","🐄"],["merom","🐐"],["sukri","🐖"],["pusi","🐈"],["hako","🐟"],["kul","🐅"],["hăti","🐘"],["bhiḍi","🐑"],["bitkil","🐃"],["cando","🌞"],["ipil","⭐"],["dare","🌳"],["baha","🌸"],["ul","🥭"],["dak'","💧"],["daka","🍚"],["seṅgel","🔥"],["buru","⛰️"],["gaḍa","🏞️"],["orak'","🏠"],["ti","✋"],["mu","👃"],["lutur","👂"],["jaṅga","🦵"],["sakam","🍃"],["dhiri","🪨"],["jondra","🌽"],["era","👩"],["herel","👨"],["gidră","👶"]];
+const KIDS=[["seta","🐕"],["sim","🐔"],["gai","🐄"],["merom","🐐"],["sukri","🐖"],["pusi","🐈"],["hako","🐟"],["kul","🐅"],["hăti","🐘"],["bhiḍi","🐑"],["bitkil","🐃"],["cando","🌞"],["ipil","⭐"],["dare","🌳"],["baha","🌸"],["ul","🥭"],["dak'","💧"],["daka","🍚"],["seṅgel","🔥"],["buru","⛰️"],["gaḍa","🏞️"],["orak'","🏠"],["ti","✋"],["mu","👃"],["lutur","👂"],["jaṅga","🦵"],["sakam","🍃"],["dhiri","🪨"],["jondra","🌽"],["era","👩"],["herel","👨"],["gidră","👶"],["hạṇu","🐒"],["bana","🐻"],["kulạy","🐇"],["cuṭu","🐁"],["sodom","🐎"],["ũṭ","🐪"],["biń","🐍"],["roṭe","🐸"],["horo","🐢"],["marak'","🦚"],["kạhi","🐦‍⬛"],["miru","🦜"],["cĕ̃ṇĕ","🐦"],["pipṛioṅ","🦋"],["ńele","🐝"],["muc'","🐜"],["sikṇic'","🦟"],["ro","🪰"],["toyo","🦊"],["tuṛ","🐿️"],["kaṭkom","🦀"],["kidim kaṭkom","🦂"],["lenḍet'","🪱"],["dundu","🦉"],["harna","🦌"],["kayra","🍌"],["nuḍiyă","🥥"],["limbu","🍋"],["oṅgur","🍇"],["ălu","🥔"],["peyãj","🧅"],["bẽgaṛ","🍆"],["marie","🌶️"],["kuṛcạ","🍅"],["too","🥛"],["bele","🥚"],["dăl","🫘"],["buluṅ","🧂"],["sunum","🫗"],["ãk","🎋"],["bohok'","🧑"],["met'","👁️"],["moca","👄"],["ḍaṭa","🦷"],["ub","💇"],["kăṭup'","☝️"],["cãdo","🌙"],["rimil","☁️"],["hoy","🌬️"],["ot","🌍"],["bir","🌲"],["ghãs","🌱"],["hoṛo","🌾"],["duvăr","🚪"],["potop'","📖"],["baber","🪢"],["ṭaṅga","🪓"],["cayni","🪜"],["năkic'","🪮"],["ărsi","🪞"],["panahi","👞"],["chuc","🪡"],["tukri","🧺"],["sạṛi","🥻"],["ḍhol","🥁"],["sar","🏹"],["chapri","🛖"],["ayo","👩‍🍼"],["apa","👨‍🦱"],["aji","👵"],["ojo","👴"],["misra","👭"],["koṛa","👦"],["kuṛi","👧"],["dada","🧑‍🦱"],["arak'","🔴"],["lil","🔵"],["hĕ̃dĕ","⚫"],["ponḍ","⚪"],["hariar","🟢"],["mit'","1️⃣"],["bar","2️⃣"],["pe","3️⃣"],["pon","4️⃣"],["moṇe","5️⃣"],["turuy","6️⃣"],["eyay","7️⃣"],["irăl","8️⃣"],["are","9️⃣"],["gel","🔟"]];
 const kidList=()=>KIDS.map(([w,i])=>[key(w),i]).filter(([k])=>hasHi(k));
 let KG=null;
 XR.kids=()=>`<div class="card kids">${crumb('बच्चों का कोना')}<h2 class="dm xh">🧒 बच्चों का कोना</h2>
  <div class="xact"><button class="xbtn" data-kg="pic">🎯 चित्र पहचानो</button><button class="xbtn" data-kg="oc">अ अक्षर मिलाओ</button><a class="xbtn sec" href="#/devanagari">देवनागरी चार्ट</a><button class="xbtn sec" data-kvoice="1">⚙ आवाज़ चुनें (टॉप 10)</button></div><div id="kgw"></div>
  <h3 class="dm" style="margin:22px 0 10px">चित्र वाले शब्द</h3><div class="kgrid">${kidList().map(([k,i])=>`<button class="kt" data-kw="${esc(k)}"><span>${i}</span><b>${esc(cap(entries[k].w))}</b><small>${esc(hi1(entries[k]))}</small></button>`).join('')}</div></div>`;
 let KAUD=null;fetch('kidaud/index.json').then(r=>r.json()).then(j=>KAUD=j).catch(()=>KAUD={});
-function girlVoice(){const V=(window.speechSynthesis?speechSynthesis.getVoices():[]);const P=[/swara/i,/neerja/i,/google हिन्दी|google hindi/i,/kalpana/i,/lekha/i,/heera/i,/aditi/i,/veena/i,/raveena|priya|ananya/i];
- for(const p of P){const v=V.find(x=>p.test(x.name)&&/^(hi|en-IN)/i.test(x.lang));if(v)return v}return V.find(x=>/^hi/i.test(x.lang)&&FEM.test(x.name))||V.find(x=>/^hi/i.test(x.lang)&&!MALE.test(x.name))||curVoice()}
+function girlVoice(){return tVoice('hi')||curVoice()}
 let KA_EL=null;
 function kidSay(k){if(localStorage.getItem('ss_kidai')!=='0'&&KAUD&&KAUD[k]){try{if(KA_EL)KA_EL.pause();KA_EL=new Audio('kidaud/'+KAUD[k]);KA_EL.play().catch(()=>{});return}catch(_){}}
- if(playAud(k))return;const e=entries[k];if(e&&window.speechSynthesis){const u=new SpeechSynthesisUtterance((e.dv||'').replace(/'/g,'')),v=localStorage.getItem('ss_voice')?curVoice():girlVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='hi-IN';u.rate=+(localStorage.getItem('ss_rate')||.85);u.pitch=+(localStorage.getItem('ss_pitch')||1.15);speechSynthesis.cancel();speechSynthesis.speak(u)}}
+ if(playAud(k))return;const e=entries[k];if(e&&window.speechSynthesis){const u=new SpeechSynthesisUtterance((e.dv||'').replace(/'/g,'')),v=localStorage.getItem('ss_voice')?curVoice():girlVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='hi-IN';u.rate=+(localStorage.getItem('ss_rate')||.85);u.pitch=+(localStorage.getItem('ss_pitch')||1.05);speechSynthesis.cancel();speechSynthesis.speak(u)}}
 function kgNew(type){const r=Math.random;if(type==='pic'){const L=kidList(),a=L[Math.floor(r()*L.length)],o=[a,...L.filter(x=>x!==a).sort(()=>r()-.5).slice(0,3)].sort(()=>r()-.5);KG={type,a,o,ans:null,score:KG&&KG.type===type?KG.score:0,n:KG&&KG.type===type?KG.n:0};kidSay(a[0])}
  else{const T=TRL(),a=T[Math.floor(r()*T.length)],o=[a,...T.filter(x=>x!==a&&x[1]!==a[1]).sort(()=>r()-.5).slice(0,3)].sort(()=>r()-.5);KG={type,a,o,ans:null,score:KG&&KG.type===type?KG.score:0,n:KG&&KG.type===type?KG.n:0}}kgDraw()}
 function kgDraw(){const w=$('#kgw');if(!w||!KG)return;const {type,a,o,ans}=KG;
@@ -3086,7 +3096,7 @@ function rdUI(){let b=document.getElementById('rdbar');if(!b){b=document.createE
  b.innerHTML=RD.on?`<button data-rd2="p" title="${RD.paused?'चलाएँ':'रोकें'}">${RD.paused?'▶':'⏸'}</button><span>${Math.min(RD.i,RD.q.length)}/${RD.q.length}</span><button data-rd2="s" title="बंद करें">⏹</button><button data-rd2="v" title="आवाज़ सेटिंग">⚙</button>`
  :`<button data-rd2="go" title="यह पन्ना पढ़कर सुनें" aria-label="यह पन्ना पढ़कर सुनें">🔊</button><button data-rd2="tap" class="${localStorage.getItem('ss_tap')==='1'?'on':''}" title="${localStorage.getItem('ss_tap')==='1'?'टैप-पढ़ें: चालू (बंद करने के लिए दबाएँ)':'टैप-पढ़ें: किसी भी लाइन पर क्लिक करें, तुरंत सुनें'}" aria-label="टैप-पढ़ें" aria-pressed="${localStorage.getItem('ss_tap')==='1'}">👆</button><button data-rd2="v" title="आवाज़ सेटिंग (टॉप 10)">⚙</button>`}
 function rdNext(){if(!RD.on||RD.paused)return;if(RD.i>=RD.q.length){rdStop();return}const [l,t]=RD.q[RD.i++],V=rdVoices(),v=l==='en'?V.en:V.hi,u=new SpeechSynthesisUtterance(t);
- if(v){u.voice=v;u.lang=v.lang}else u.lang=l==='en'?'en-IN':'hi-IN';u.rate=+(localStorage.getItem('ss_rate')||0.9);u.pitch=+(localStorage.getItem('ss_pitch')||1.05);
+ if(v){u.voice=v;u.lang=v.lang}else u.lang=l==='en'?'en-IN':'hi-IN';u.rate=+(localStorage.getItem('ss_rate')||0.85);u.pitch=+(localStorage.getItem('ss_pitch')||1.05);
  u.onend=()=>{if(RD.on&&!RD.paused)rdNext()};u.onerror=e=>{if(RD.on&&!RD.paused&&e.error!=='interrupted'&&e.error!=='canceled')rdNext()};speechSynthesis.speak(u);rdUI()}
 function rdStart(){if(!window.speechSynthesis){alert('इस ब्राउज़र में पढ़कर सुनाने की सुविधा नहीं है। Chrome या Edge में खोलिए।');return}speechSynthesis.cancel();RD.q=rdText();RD.i=0;RD.on=RD.q.length>0;RD.paused=false;rdUI();rdNext()}
 function rdStop(){RD.on=false;RD.paused=false;if(window.speechSynthesis)speechSynthesis.cancel();rdUI()}
@@ -3298,9 +3308,11 @@ async function puRun(){if(PU.busy)return;if(!GHT()){ssToast('पहले ⚙ �
 <script>
 /* ===== तुरंत पढ़ना: आवाज़ें पहले से तैयार, लोकल आवाज़ प्राथमिक, Chrome pause-bug ठीक ===== */
 (function(){const S=window.speechSynthesis;if(!S)return;const warm=()=>S.getVoices();warm();S.addEventListener&&S.addEventListener('voiceschanged',warm);
- const orig=S.speak.bind(S);S.speak=function(u){try{if(localStorage.getItem('ss_fast')!=='0'){const V=S.getVoices(),lp=((u.voice&&u.voice.lang)||u.lang||'hi').slice(0,2).toLowerCase();
-   if(!u.voice||!u.voice.localService){const loc=V.find(v=>v.localService&&v.lang.toLowerCase().startsWith(lp));if(loc){u.voice=loc;u.lang=loc.lang}}}}catch(_){}
-  if(S.paused)S.resume();orig(u)};})();
+ const orig=S.speak.bind(S);S.speak=function(u){try{/* v27: हर utterance पर वही टीचर आवाज़, वही गति और सुर */
+   const lg=((u.voice&&u.voice.lang)||u.lang||'hi').toLowerCase(),g=/^en/.test(lg)?'en':'hi',v=typeof tVoice==='function'?tVoice(g):null;
+   if(v){u.voice=v;u.lang=v.lang}else{u.voice=null;u.lang=g==='en'?'en-IN':'hi-IN'}
+   u.rate=+(localStorage.getItem('ss_rate')||0.85);u.pitch=+(localStorage.getItem('ss_pitch')||1.05);u.volume=1}catch(_){}
+  if(S.paused)S.resume();orig(u)};S.addEventListener&&S.addEventListener('voiceschanged',()=>{try{tVoice('hi');tVoice('en')}catch(_){}});})();
 /* ===== 👆 टैप-पढ़ें: किसी भी लाइन पर क्लिक करते ही पढ़े ===== */
 document.addEventListener('click',e=>{if(localStorage.getItem('ss_tap')!=='1'||!window.speechSynthesis)return;const t=e.target;
  if(t.closest('a,button,input,select,textarea,label,[contenteditable="true"],#rdbar,#abar,.sscf,.mdl,[data-say],[data-sayall]'))return;
@@ -3310,7 +3322,7 @@ document.addEventListener('click',e=>{if(localStorage.getItem('ss_tap')!=='1'||!
  if(!isDev){const ws=txt.split(/\s+/),sant=ws.filter(w=>entries[key(w.replace(/[.,;:!?()]/g,''))]).length;if(sant&&sant>=ws.length/2&&typeof deva==='function'){txt=deva(txt)}else lang='en-IN'}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang;const V=speechSynthesis.getVoices();const c=typeof curVoice==='function'?curVoice():null;
  const v=(c&&c.lang.slice(0,2)===lang.slice(0,2))?c:V.find(x=>x.lang.replace('_','-').startsWith(lang.slice(0,2)));if(v){u.voice=v;u.lang=v.lang}
- u.rate=+(localStorage.getItem('ss_rate')||0.9);el.classList.add('tapread');u.onend=u.onerror=()=>el.classList.remove('tapread');speechSynthesis.speak(u)},true);
+ u.rate=+(localStorage.getItem('ss_rate')||0.85);el.classList.add('tapread');u.onend=u.onerror=()=>el.classList.remove('tapread');speechSynthesis.speak(u)},true);
 </script>
 <style>.tapread{background:#fff6cc!important;box-shadow:0 0 0 3px #fde68a;border-radius:6px;transition:background .2s}#rdbar button.on{background:#fde68a;color:#1f5fae}</style>
 
