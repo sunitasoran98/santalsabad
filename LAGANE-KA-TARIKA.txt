@@ -1,5 +1,5 @@
-SantalSabad update v31 (2026-12-02)
-- "SantalSabad के बारे में" ke bagal mein 🔔 "ईमेल से अपडेट पाएँ" button (footer wala bhi bana rahega)
+SantalSabad update v32 (2026-12-02)
+- Footer (neeche) wala 🔔 "ईमेल से अपडेट पाएँ" button hataya; upar About ke bagal wala bana hai
 Lagane ka tarika:
 1. GitHub sunitasoran98/santalsabad > Add file > Upload files > index.html + sw.js > Commit
 2. Cloudflare Pages 'santalsabad' > Create deployment (branch main)
