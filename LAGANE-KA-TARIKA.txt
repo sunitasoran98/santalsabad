@@ -1,6 +1,17 @@
-SantalSabad update v32 (2026-12-02)
-- Footer (neeche) wala 🔔 "ईमेल से अपडेट पाएँ" button hataya; upar About ke bagal wala bana hai
-Lagane ka tarika:
-1. GitHub sunitasoran98/santalsabad > Add file > Upload files > index.html + sw.js > Commit
+SantalSabad update v33 (2026-12-03)
+- Privacy policy mein email subscribe ki baat likhi (email sirf 🔔 se, Google Sheet mein, unsubscribe link, hatwane ke liye dulartolashinfo@gmail.com)
+- Subscribe box mein "har hafte 5 shabd" + privacy policy link
+- subscribe-Code.gs: har ravivaar 9 baje (IST) 5 shabd apne-aap (GitHub par KABHI upload nahi)
+
+Site lagane ka tarika:
+1. GitHub sunitasoran98/santalsabad > Add file > Upload files > SIRF index.html + sw.js > Commit
 2. Cloudflare Pages 'santalsabad' > Create deployment (branch main)
 3. 2 minute baad Ctrl+Shift+R
+
+Hafte ka email chalu karna (dulartolashinfo@gmail.com se):
+1. script.google.com > apna SantalSabad project kholo (ya naya banao)
+2. Purana code hata kar subscribe-Code.gs ka poora code paste karo (ADMIN_KEY apna wala hi rakho) > Save
+3. Deploy > Manage deployments > ✏ Edit > Version: New version > Deploy (URL wahi rahega)
+4. Upar function list mein "testWeekly" chuno > ▶ Run > Allow  (sirf aapko test email aayega)
+5. Phir "setupWeekly" chuno > ▶ Run. Bas, har ravivaar 9 baje apne-aap jayega.
+   Band karna ho to "stopWeekly" Run karo.

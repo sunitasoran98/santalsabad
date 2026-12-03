@@ -1,7 +1,8 @@
 /* SantalSabad — ईमेल सब्सक्राइब (Google Apps Script)
    1) नीचे ADMIN_KEY में अपना कोई गुप्त शब्द लिखें (किसी को न बताएँ)।
    2) Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > Deploy.
-   3) Web app URL कॉपी करके साइट के admin "📣 सब्सक्राइबर" में डालें। */
+   3) Web app URL कॉपी करके साइट के admin "📣 सब्सक्राइबर" में डालें।
+   4) हफ़्ते के शब्द के लिए नीचे setupWeekly एक बार Run करें। */
 const ADMIN_KEY = 'यहाँ-अपना-गुप्त-शब्द';
 const SITE = 'https://santalsabad.pages.dev';
 const NAME = 'SantalSabad';
@@ -40,16 +41,7 @@ function doPost(e){
       const subj = String(d.subject || '').slice(0,150), msg = String(d.message || '').slice(0,5000);
       if (!subj || !msg) return out_({ok:false, err:'empty'});
       const nid = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, subj + '|' + msg)).slice(0,12);
-      let sent = 0, left = 0, q = MailApp.getRemainingDailyQuota();
-      for (let j = 1; j < rows.length; j++) {
-        const r = rows[j]; if (r[2] !== 'active' || r[3] === nid) continue;
-        if (q <= 0) { left++; continue; }
-        const em = String(r[0]);
-        try { MailApp.sendEmail({to: em, name: NAME, subject: subj,
-          htmlBody: msg.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>') + '<br><br><a href="' + SITE + '">' + SITE + '</a><br><small><a href="' + ScriptApp.getService().getUrl() + '?a=unsub&e=' + encodeURIComponent(em) + '&k=' + tok_(em) + '">अनसब्सक्राइब</a></small>'});
-          sh.getRange(j+1,4).setValue(nid); sent++; q--; } catch (x) { left++; }
-      }
-      return out_({ok:true, sent: sent, left: left});
+      return out_(sendAll_(subj, msg.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>') + '<br>', nid));
     }
     return out_({ok:false, err:'action'});
   } finally { lock.releaseLock(); }
@@ -63,4 +55,70 @@ function doGet(e){
     return HtmlService.createHtmlOutput('<p style="font:16px sans-serif">आप अनसब्सक्राइब हो गए हैं। अब ईमेल नहीं आएँगे।</p>');
   }
   return HtmlService.createHtmlOutput('<p style="font:16px sans-serif">SantalSabad</p>');
+}
+
+/* ---------- हर हफ़्ते 5 शब्द (अपने-आप) ----------
+   एक बार: ऊपर फ़ंक्शन सूची में "setupWeekly" चुनकर ▶ Run दबाएँ और अनुमति दें।
+   हर रविवार सुबह 9–10 बजे (IST) सभी सब्सक्राइबर को 5 शब्द जाएँगे।
+   बंद करने के लिए "stopWeekly" Run करें। पहले खुद देखना हो तो "testWeekly" Run करें (सिर्फ़ आपको जाएगा)। */
+function setupWeekly(){
+  stopWeekly();
+  ScriptApp.newTrigger('weeklyDigest').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(9).inTimezone('Asia/Kolkata').create();
+  return 'हर रविवार 9 बजे (IST) चालू';
+}
+function stopWeekly(){
+  ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'weeklyDigest') ScriptApp.deleteTrigger(t); });
+}
+function weekKey_(){ return Utilities.formatDate(new Date(), 'Asia/Kolkata', "YYYY-'W'ww"); }
+function esc_(x){ return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function pickWords_(){
+  const txt = UrlFetchApp.fetch(SITE + '/words.csv', {muteHttpExceptions:true}).getContentText('UTF-8');
+  const R = Utilities.parseCsv(txt), seen = {}, W = [];
+  for (let i = 1; i < R.length; i++) {
+    const r = R[i], w = (r[0]||'').trim();
+    if (!w || w[0] === '-' || seen[w] || !(r[4]||'').trim() || !(r[5]||'').trim()) continue;
+    seen[w] = 1; W.push({w: w, u: r[1], hi: r[4], en: r[5], dv: r[9]});
+  }
+  let s = 0; const k = weekKey_(); for (let i = 0; i < k.length; i++) s = (s * 31 + k.charCodeAt(i)) >>> 0;
+  const out = [];
+  for (let n = 0; n < 5 && W.length; n++) { s = (s * 1103515245 + 12345) >>> 0; out.push(W.splice(s % W.length, 1)[0]); }
+  return out;
+}
+function digestHtml_(L){
+  return '<p>जोहार! इस हफ़्ते के 5 संताली शब्द:</p><table cellpadding="6" style="border-collapse:collapse;font:15px sans-serif">' +
+    L.map(x => '<tr style="border-bottom:1px solid #ddd"><td><b><a href="' + SITE + '/#/word/' + encodeURIComponent(x.w) + '">' + esc_(x.w) + '</a></b>' +
+      (x.dv ? '<br><small>' + esc_(x.dv) + '</small>' : '') + '</td><td>' + esc_(x.hi) + '<br><small>' + esc_(x.en) + '</small></td></tr>').join('') +
+    '</table><p>सुनने और उदाहरण देखने के लिए शब्द पर क्लिक करें।</p>';
+}
+function weeklyDigest(){
+  const L = pickWords_(); if (!L.length) return;
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { return sendAll_(NAME + ': इस हफ़्ते के 5 शब्द', digestHtml_(L), 'W' + weekKey_()); } finally { lock.releaseLock(); }
+}
+function testWeekly(){
+  const me = Session.getEffectiveUser().getEmail();
+  MailApp.sendEmail({to: me, name: NAME, subject: '[टेस्ट] ' + NAME + ': इस हफ़्ते के 5 शब्द', htmlBody: digestHtml_(pickWords_())});
+  return 'टेस्ट ईमेल ' + me + ' पर भेजा';
+}
+/* सबको भेजना; जिन्हें यही ईमेल (nid) मिल चुका है उन्हें दोबारा नहीं। कोटा खत्म हो तो बाकी अगले दिन/अगली बार। */
+function sendAll_(subj, html, nid){
+  const sh = sheet_(), rows = sh.getDataRange().getValues(), url = ScriptApp.getService().getUrl();
+  let sent = 0, left = 0, q = MailApp.getRemainingDailyQuota();
+  for (let j = 1; j < rows.length; j++) {
+    const r = rows[j]; if (r[2] !== 'active' || r[3] === nid) continue;
+    if (q <= 0) { left++; continue; }
+    const em = String(r[0]);
+    try { MailApp.sendEmail({to: em, name: NAME, subject: subj,
+      htmlBody: html + '<br><a href="' + SITE + '">' + SITE + '</a><br><small><a href="' + url + '?a=unsub&e=' + encodeURIComponent(em) + '&k=' + tok_(em) + '">अनसब्सक्राइब</a></small>'});
+      sh.getRange(j+1,4).setValue(nid); sent++; q--; } catch (x) { left++; }
+  }
+  if (left > 0 && nid.charAt(0) === 'W') {
+    ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'weeklyRetry_') ScriptApp.deleteTrigger(t); });
+    ScriptApp.newTrigger('weeklyRetry_').timeBased().after(24*60*60*1000).create();
+  }
+  return {ok:true, sent: sent, left: left};
+}
+function weeklyRetry_(){
+  ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'weeklyRetry_') ScriptApp.deleteTrigger(t); });
+  weeklyDigest();
 }

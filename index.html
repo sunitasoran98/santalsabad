@@ -1280,7 +1280,8 @@ terms:['उपयोग की शर्तें (Terms of Use)',`<p>SantalSaba
 <li>यह साइट व्यक्तिगत, शैक्षिक और गैर-व्यावसायिक उपयोग के लिए मुफ़्त है।</li><li>साइट के डेटा का उपयोग करते समय स्रोतों का श्रेय देना ज़रूरी है (देखिए कॉपीराइट और लाइसेंस)।</li>
 <li>साइट को नुकसान पहुँचाना, बॉट से भारी मात्रा में डेटा उतारना या गलत जानकारी फैलाना मना है।</li><li>Admin सुविधा सिर्फ़ BOSC द्वारा अधिकृत व्यक्तियों के लिए है।</li>
 <li>BOSC बिना पूर्व सूचना के साइट, डेटा और इन शर्तों में बदलाव कर सकता है।</li></ul>`],
-privacy:['गोपनीयता नीति (Privacy Policy)',`<p>SantalSabad पर कोई अकाउंट, लॉगिन या रजिस्ट्रेशन ज़रूरी नहीं है। हम आपका नाम, फ़ोन या ईमेल <b>इकट्ठा नहीं करते</b>.</p>
+privacy:['गोपनीयता नीति (Privacy Policy)',`<p>SantalSabad पर कोई अकाउंट, लॉगिन या रजिस्ट्रेशन ज़रूरी नहीं है। हम आपका नाम या फ़ोन <b>इकट्ठा नहीं करते</b>। ईमेल तभी लेते हैं जब आप खुद 🔔 बटन से सब्सक्राइब करें।</p>
+<h3>ईमेल सब्सक्रिप्शन</h3><ul><li>सब्सक्राइब करने पर आपका ईमेल पता और तारीख SantalSabad (BOSC) की अपनी Google Sheet में रखे जाते हैं। ये साइट के कोड या GitHub में नहीं जाते।</li><li>इसका उपयोग सिर्फ़ SantalSabad के अपडेट और हफ़्ते के शब्द भेजने के लिए होता है। ईमेल Google (Gmail) के ज़रिए भेजे जाते हैं।</li><li>हम आपका ईमेल किसी को बेचते या देते नहीं।</li><li>हर ईमेल में अनसब्सक्राइब लिंक होता है। अपना ईमेल पूरी तरह हटवाने के लिए <a href="mailto:dulartolashinfo@gmail.com">dulartolashinfo@gmail.com</a> पर लिखें।</li></ul>
 <h3>आपके डिवाइस पर क्या सेव होता है</h3><ul><li>हाल में देखे शब्द, और ऑफ़लाइन उपयोग के लिए साइट की फ़ाइलें (browser cache / localStorage)।</li><li>Admin के लिए: पासवर्ड का hash, ड्राफ़्ट और GitHub token, सिर्फ़ उसी ब्राउज़र में।</li></ul><p>यह जानकारी कभी हमारे सर्वर पर नहीं भेजी जाती। ब्राउज़र का डेटा साफ़ करके इसे हटा सकते हैं।</p>
 <h3>तीसरे पक्ष की सेवाएँ</h3><ul><li><b>Cloudflare Pages</b> साइट होस्ट करता है और सुरक्षा के लिए सामान्य सर्वर लॉग (जैसे IP address) रख सकता है।</li><li><b>Google Fonts</b> से फ़ॉन्ट लोड होते हैं, जिससे Google को आपका IP address दिख सकता है।</li></ul>
 <p>हम कोई विज्ञापन या ट्रैकिंग कुकी इस्तेमाल नहीं करते।</p>`],
@@ -3411,7 +3412,7 @@ const SUB_URL=()=>(typeof TEXTS!=='undefined'&&TEXTS.sub_url)||'';
 async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});return r.json()}
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
-function openSub(){const m=subBox(`<h4>🔔 ईमेल से अपडेट पाएँ</h4><p>SantalSabad में नए शब्द या नई सुविधा आने पर आपको ईमेल मिलेगा। कभी भी अनसब्सक्राइब कर सकते हैं।</p>
+function openSub(){const m=subBox(`<h4>🔔 ईमेल से अपडेट पाएँ</h4><p>SantalSabad में नए शब्द या नई सुविधा आने पर, और हर हफ़्ते 5 शब्द ईमेल से मिलेंगे। कभी भी अनसब्सक्राइब कर सकते हैं। <a href="#/privacy" data-modal="legal:privacy" data-sx>गोपनीयता नीति</a></p>
  <input type="email" id="subem" placeholder="आपका ईमेल" autocomplete="email"><div class="msg" id="submsg"></div>
  <div class="row"><button type="button" class="sec" data-sx>बंद करें</button><button type="button" id="subgo">सब्सक्राइब करें</button></div>`);
  const em=m.querySelector('#subem'),msg=m.querySelector('#submsg'),go=m.querySelector('#subgo');em.focus();
