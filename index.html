@@ -854,6 +854,13 @@ body.embed>*:not(#view):not(main),body.embed header,body.embed footer,body.embed
 .lnote{margin-top:10px;padding:8px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12px}
 .lsafe{margin:10px 0 0;font-size:11.5px;color:#64748b;text-align:center}
 html.dark .lnote{background:#3b2f0b;border-color:#78350f;color:#fde68a}
+
+/* v89: speed and smooth scrolling */
+#ssupd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10001;background:#011f43;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:600 14px/1.2 'Open Sans',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
+html{-webkit-tap-highlight-color:transparent}
+@media (max-width:900px){.hebtn button,.hebtn .h,.hebtn .e{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}.c3{backdrop-filter:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
 </style>
 <style>
 .ddw{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.ddb{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}.ddb.rg{background:#fff7ed;color:#9a3412;border-color:#fed7aa}.ddb.lk{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;text-decoration:none}
@@ -1114,17 +1121,20 @@ function build(){entries={};order=[];AIX=null;HIX=null;ROWS=ROWS.filter(r=>(r['S
     const e=entries[k];e.rows.push(i);if(!e.ipa)e.ipa=g('Uchcharan');if(!e.rel)e.rel=g('Sambandhit shabd');if(g('Devanagari'))e.dv=g('Devanagari');
     const p=g('Shabd-bhed');(e.pos[p]=e.pos[p]||[]).push({i,n:+g('Arth no.')||1,hi:g('Hindi'),en:g('English'),ex:g('Udaharan (Santali)'),tr:g('Udaharan ka anuvad')})});
   window.added=[];for(let i=ROWS.length-1;i>=0&&window.added.length<16;i--){const k=key(ROWS[i]['Shabd']||'');if(entries[k]&&!window.added.includes(k))window.added.push(k)}
-  order.sort((a,b)=>a.localeCompare(b));
+  order.sort(new Intl.Collator().compare);
   $('#count').textContent=order.length.toLocaleString('en-IN')}
 async function load(){
   const draft=localStorage.getItem('ss_draft');
+  const _wp=draft?null:fetch('words.csv',{cache:'no-cache'}).then(r=>r.text());
+  const _tp=fetch('texts.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}));
+  const _sp=loadSlides();
   if(draft&&draft[0]==='['){ROWS=JSON.parse(draft)}else if(draft){const rows=parseCSV(draft.replace(/^\uFEFF/,''));HEAD=rows.shift().map(h=>h.trim());ROWS=rows.map(r=>{const o={};HEAD.forEach((h,j)=>o[h]=r[j]||'');return o})}else{
-    const txt=await (await fetch('words.csv',{cache:'no-cache'})).text();
+    const txt=await _wp;
     const rows=parseCSV(txt.replace(/^\uFEFF/,''));HEAD=rows.shift().map(h=>h.trim());
     ROWS=rows.map(r=>{const o={};HEAD.forEach((h,j)=>o[h]=r[j]||'');return o})}
-  try{TEXTS=await (await fetch('texts.json',{cache:'no-cache'})).json()}catch(e){TEXTS={}}
+  TEXTS=(await _tp)||{};
   Object.assign(TEXTS,JSON.parse(localStorage.getItem('ss_texts_draft')||'{}'));
-  await loadSlides();
+  await _sp;
   build();applyTexts();adminBar();route();
 }
 
@@ -2559,7 +2569,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-fsed]'))return
  m.querySelector('#fssv').onclick=async()=>{const N=m.querySelector('#fsta').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]);N.forEach(a=>{while(a.length<5)a.push('')});textsDraft('fest',JSON.stringify(N));await textsLive((t,ok)=>{const x=m.querySelector('#aemsg');x.className='aemsg on'+(ok?' ok':'');x.textContent=t});setTimeout(route,800)}});
 
 
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='ss-upd'&&!document.getElementById('ssupd')){const b=document.createElement('button');b.id='ssupd';b.textContent='🔄 नया अपडेट आया है — टैप करके खोलें';b.onclick=()=>location.reload();document.body.appendChild(b)}})}
 load();
 
 /* ===== v47: हर सेक्शन में 30+ (सिर्फ़ शब्दकोश के डेटा से) ===== */
