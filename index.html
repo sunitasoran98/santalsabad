@@ -1039,6 +1039,23 @@ html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:
 #bdbar .bx{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#fff;font-size:18px;width:32px;height:32px;border-radius:50%;cursor:pointer}
 @media(max-width:600px){#bdbar .bw{font-size:13px;padding:8px 40px 8px 12px}}
 @media print{#instbar,#bdbar,.imd{display:none!important}}
+/* v98: Santal आ़रसी promo */
+#saad{padding:18px 16px 4px;font-family:"Open Sans","Noto Sans Devanagari",sans-serif}
+#saad .sw{max-width:1080px;margin:auto;position:relative;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 46px 16px 16px;border-radius:18px;background:linear-gradient(120deg,#fff7ed,#fef3f2 40%,#eef6ff);border:1px solid #f1dccd;box-shadow:0 6px 20px rgba(196,81,43,.08)}
+#saad .stag{position:absolute;top:-10px;left:18px;background:#fff;border:1px solid #f1dccd;border-radius:999px;padding:1px 10px;font-size:11px;font-weight:700;color:#c4512b;letter-spacing:.4px}
+#saad img{width:58px;height:58px;border-radius:14px;flex:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#saad .stx{flex:1 1 260px;min-width:0}
+#saad .stx b{display:block;font-size:17px;color:#011f43}
+#saad .stx b .rgbv{font-size:17px}
+#saad .stx span{display:block;font-size:13.5px;color:#475569;margin-top:2px;line-height:1.45}
+#saad .sch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#saad .sch i{font-style:normal;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #e3e8f2;color:#334155}
+#saad .sgo{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#c4512b;color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 12px rgba(196,81,43,.25)}
+#saad .sgo:hover{background:#a8431f}
+#saad .sx{position:absolute;right:8px;top:8px;border:0;background:transparent;color:#94a3b8;font-size:16px;width:30px;height:30px;border-radius:50%;cursor:pointer}
+#saad .sx:hover{background:rgba(0,0,0,.05);color:#334155}
+@media(max-width:600px){#saad .sw{padding:16px 40px 14px 14px}#saad .sgo{width:100%;justify-content:center}}
+@media print{#saad{display:none!important}}
 </style>
 </head>
 <body>
@@ -1077,7 +1094,7 @@ html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:
       <h2 data-t="t1">संताली – हिन्दी – अंग्रेज़ी शब्दकोश</h2>
       <p class="lead" data-t="t2">संताली भाषा के <b id="count">हज़ारों</b> शब्द, उनके हिन्दी और अंग्रेज़ी अर्थ, रोमन और देवनागरी दोनों लिपि में, उच्चारण और उदाहरण के साथ।</p>
       <a class="capsule" href="#/about" data-modal="ss:about"><span class="ci">i</span><span data-t="t9">SantalSabad के बारे में</span><span class="ca">›</span></a>
-      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 000.97.0</small></span><span class="ca">›</span></button>
+      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 000.98.0</small></span><span class="ca">›</span></button>
       <button type="button" class="capsule capsub" onclick="openSub()"><span class="ci">🔔</span><span>ईमेल से अपडेट पाएँ</span><span class="ca">›</span></button>
       <div class="stat" id="stat"></div>
     </div>
@@ -1089,6 +1106,7 @@ html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:
     </div>
   </div>
 </header>
+<section id="saad" hidden aria-label="Santal आ़रसी विज्ञापन"><div class="sw"><span class="stag">प्रायोजित · BOSC</span><img src="img/santalarsi.png" alt="Santal आ़रसी लोगो" width="58" height="58" loading="lazy"><div class="stx"><b>Santal आ़रसी — संताली सीखने का पूरा प्लेटफ़ॉर्म</b><span>संताली देवनागरी कीबोर्ड, व्याकरण कोर्स, अनुवादक, पर्व-त्योहार और CBT टेस्ट, सब एक जगह। BOSC Tech &amp; Edu की ओर से, मुफ़्त।</span><div class="sch"><i>⌨️ कीबोर्ड</i><i>📘 व्याकरण</i><i>🔁 अनुवादक</i><i>📝 CBT टेस्ट</i><i>🎉 संस्कृति</i></div></div><a class="sgo" href="https://santalarsi.pages.dev/?utm_source=santalsabad&amp;utm_medium=banner" target="_blank" rel="noopener">खोलें ↗</a><button type="button" class="sx" aria-label="बंद करें">✕</button></div></section>
 
 <div id="view"></div>
 
@@ -2120,6 +2138,9 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-install]
  if(isApp()){alert('SantalSabad पहले से ऐप की तरह इंस्टॉल है।');return}
  if(DEFER){const d=DEFER;DEFER=null;instHide();d.prompt();try{const r=await d.userChoice;if(r&&r.outcome==='dismissed')localStorage.setItem('ss_inst_x',Date.now())}catch(_){}return}
  instHide();instGuide()});
+
+/* v98: Santal आ़रसी promo (✕ = 7 दिन छिपा) */
+(function(){const k='ss_saad',t=+localStorage.getItem(k)||0,b=document.getElementById('saad');if(!b||Date.now()-t<7*864e5)return;b.hidden=false;b.querySelector('.sx').onclick=()=>{localStorage.setItem(k,Date.now());b.remove()}})();
 
 /* v90: संताली भाषा दिवस (22 दिसंबर) */
 (function(){const end=Date.parse('2026-12-23T00:00:00+05:30'),day=Date.parse('2026-12-22T00:00:00+05:30'),now=Date.now();
@@ -3513,7 +3534,8 @@ async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
 const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
-const APPV={v:'v97',date:'2026-12-10',log:[
+const APPV={v:'v98',date:'2026-12-10',log:[
+['v98','2026-12-10','होम पेज पर Santal आ़रसी का प्रमोशन बैनर (✕ से 7 दिन के लिए छिपाएँ)'],
 ['v97','2026-12-10','वर्ज़न अब SSD Ver 000.00.0 फ़ॉर्मेट में, रंगीन (RGB) अक्षरों के साथ'],
 ['v96','2026-12-10','होम पेज पर “नया अपडेट” बटन: वर्ज़न, शब्द गिनती और बदलावों की पूरी जानकारी'],
 ['v95','2026-12-10','8 और Bodding कहानियाँ संताली मूल पाठ + हिन्दी के साथ (कुल 47)'],
