@@ -1077,7 +1077,7 @@ html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:
       <h2 data-t="t1">संताली – हिन्दी – अंग्रेज़ी शब्दकोश</h2>
       <p class="lead" data-t="t2">संताली भाषा के <b id="count">हज़ारों</b> शब्द, उनके हिन्दी और अंग्रेज़ी अर्थ, रोमन और देवनागरी दोनों लिपि में, उच्चारण और उदाहरण के साथ।</p>
       <a class="capsule" href="#/about" data-modal="ss:about"><span class="ci">i</span><span data-t="t9">SantalSabad के बारे में</span><span class="ca">›</span></a>
-      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv">v96</small></span><span class="ca">›</span></button>
+      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 000.97.0</small></span><span class="ca">›</span></button>
       <button type="button" class="capsule capsub" onclick="openSub()"><span class="ci">🔔</span><span>ईमेल से अपडेट पाएँ</span><span class="ca">›</span></button>
       <div class="stat" id="stat"></div>
     </div>
@@ -3484,10 +3484,11 @@ const go=()=>{place();requestAnimationFrame(step)};document.readyState==='loadin
 #subm{position:fixed;inset:0;z-index:200;background:rgba(1,31,67,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 #subm .bx{background:#fff;color:#13203a;border-radius:18px;max-width:420px;width:100%;padding:20px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
 #subm h4{margin:0 0 6px;color:#011f43;font-size:19px}
-.capupd .uv{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#e9f7ef;color:#0b7a43;font:700 11px "Open Sans",sans-serif;vertical-align:2px}
+.rgbv{background:linear-gradient(90deg,#e0262f,#f59e0b 25%,#10b981 50%,#2563eb 75%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.capupd .uv{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:#f4f6fb;border:1px solid #e3e8f2;font:700 11px "Open Sans",sans-serif;vertical-align:2px}
 #subm .bx.upd{max-width:480px;max-height:88vh;overflow:auto}
 .upd .uh{display:flex;align-items:center;gap:10px;margin-bottom:4px}.upd .uh b{font-size:19px;color:#011f43}
-.upd .pv{padding:3px 10px;border-radius:999px;background:#011f43;color:#fff;font:700 12px "Open Sans",sans-serif}
+.upd .pv{padding:3px 10px;border-radius:999px;background:#f4f6fb;border:1px solid #e3e8f2;font:700 12px "Open Sans",sans-serif}
 .upd .ud{font-size:13px;color:#5c6170;margin:0 0 14px}
 .upd .ug{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
 .upd .ug div{border:1px solid #e3e8f2;border-radius:12px;padding:10px 12px;background:#f8fafd}
@@ -3511,7 +3512,9 @@ const SUB_URL=()=>(typeof TEXTS!=='undefined'&&TEXTS.sub_url)||'';
 async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});return r.json()}
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
-const APPV={v:'v96',date:'2026-12-10',log:[
+const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
+const APPV={v:'v97',date:'2026-12-10',log:[
+['v97','2026-12-10','वर्ज़न अब SSD Ver 000.00.0 फ़ॉर्मेट में, रंगीन (RGB) अक्षरों के साथ'],
 ['v96','2026-12-10','होम पेज पर “नया अपडेट” बटन: वर्ज़न, शब्द गिनती और बदलावों की पूरी जानकारी'],
 ['v95','2026-12-10','8 और Bodding कहानियाँ संताली मूल पाठ + हिन्दी के साथ (कुल 47)'],
 ['v94','2026-12-10','8 नई Bodding कहानियाँ संताली + हिन्दी में'],
@@ -3522,12 +3525,12 @@ const APPV={v:'v96',date:'2026-12-10',log:[
 ['v89','2026-12-09','तेज़ लोडिंग: छोटी फ़ाइलें, ऑफ़लाइन कैश, मोबाइल पर स्मूद']]};
 async function openUpd(){if(!STC)stats0();const n=x=>(x||0).toLocaleString('en-IN');let st=[];try{st=await loadStories()}catch(_){}
  const ex=(ROWS||[]).filter(r=>(r['Udaharan (Santali)']||'').trim()).length,sn=(ROWS||[]).length,c=STC||[0,0,0,0];
- const m=subBox(`<div class="uh"><b>✦ नया अपडेट</b><span class="pv">${APPV.v}</span></div><p class="ud">अंतिम अपडेट: ${APPV.date.split('-').reverse().join('-')}</p>
+ const m=subBox(`<div class="uh"><b>✦ नया अपडेट</b><span class="pv"><span class="rgbv">${SSDV(APPV.v)}</span></span></div><p class="ud">अंतिम अपडेट: ${APPV.date.split('-').reverse().join('-')}</p>
  <div class="ug"><div class="wide"><b>${n(c[0])}</b><span>कुल संताली शब्द</span></div>
  <div><b>${n(c[1])}</b><span>देवनागरी में शब्द</span></div><div><b>${n(c[2])}</b><span>हिन्दी अर्थ</span></div>
  <div><b>${n(c[3])}</b><span>अंग्रेज़ी अर्थ</span></div><div><b>${n(sn)}</b><span>कुल अर्थ (प्रविष्टियाँ)</span></div>
  <div><b>${n(ex)}</b><span>उदाहरण वाक्य</span></div><div><b>${n(st.length)}</b><span>कहानियाँ (${n(st.filter(s=>s.sat).length)} संताली पाठ के साथ)</span></div></div>
- <h5>क्या बदला</h5><ul>${APPV.log.map(([v,d,t])=>`<li><i>${v}</i><span>${t}<br><small style="color:#8a93a6">${d.split('-').reverse().join('-')}</small></span></li>`).join('')}</ul>
+ <h5>क्या बदला</h5><ul>${APPV.log.map(([v,d,t])=>`<li><i>${SSDV(v).replace('SSD Ver ','')}</i><span>${t}<br><small style="color:#8a93a6">${d.split('-').reverse().join('-')}</small></span></li>`).join('')}</ul>
  <button type="button" class="ux" data-sx>ठीक है</button>`);m.querySelector('.bx').classList.add('upd')}
 function openSub(){const m=subBox(`<h4>🔔 ईमेल से अपडेट पाएँ</h4><p>SantalSabad में नए शब्द या नई सुविधा आने पर, और हर हफ़्ते 5 शब्द ईमेल से मिलेंगे। कभी भी अनसब्सक्राइब कर सकते हैं। <a href="#/privacy" data-modal="legal:privacy" data-sx>गोपनीयता नीति</a></p>
  <input type="email" id="subem" placeholder="आपका ईमेल" autocomplete="email"><div class="msg" id="submsg"></div>
