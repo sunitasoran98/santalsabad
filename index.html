@@ -1056,6 +1056,11 @@ html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:
 #saad .sx:hover{background:rgba(0,0,0,.05);color:#334155}
 @media(max-width:600px){#saad .sw{padding:16px 40px 14px 14px}#saad .sgo{width:100%;justify-content:center}}
 @media print{#saad{display:none!important}}
+/* v99: फ़ोन पर स्मूद स्क्रॉल: भारी ब्लर और लगातार घूमने वाला ग्राफ़िक बंद */
+@media (hover:none),(max-width:900px){.lov,.mdl,#lmodal .lov,[class*="ov"]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.donut svg{animation:none!important;filter:none!important}}
+html{-webkit-tap-highlight-color:transparent}body{overscroll-behavior-y:none}
+.ttile,.tgrid>*{content-visibility:auto;contain-intrinsic-size:auto 120px}
+footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
 </style>
 </head>
 <body>
@@ -1094,7 +1099,7 @@ html.dark .fhd,html.dark .fb2 .acts .pri,html.dark .fb2 .types button.on{filter:
       <h2 data-t="t1">संताली – हिन्दी – अंग्रेज़ी शब्दकोश</h2>
       <p class="lead" data-t="t2">संताली भाषा के <b id="count">हज़ारों</b> शब्द, उनके हिन्दी और अंग्रेज़ी अर्थ, रोमन और देवनागरी दोनों लिपि में, उच्चारण और उदाहरण के साथ।</p>
       <a class="capsule" href="#/about" data-modal="ss:about"><span class="ci">i</span><span data-t="t9">SantalSabad के बारे में</span><span class="ca">›</span></a>
-      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 000.98.0</small></span><span class="ca">›</span></button>
+      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 000.99.0</small></span><span class="ca">›</span></button>
       <button type="button" class="capsule capsub" onclick="openSub()"><span class="ci">🔔</span><span>ईमेल से अपडेट पाएँ</span><span class="ca">›</span></button>
       <div class="stat" id="stat"></div>
     </div>
@@ -1161,13 +1166,13 @@ const NRM=new Map();const norm=s=>{s=s||'';let r=NRM.get(s);if(r!==undefined)ret
 
 
 
-function parseCSV(t){const rows=[];let r=[],f='',q=false;
-  for(let i=0;i<t.length;i++){const c=t[i];
-    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
-    else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
-    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}
-    else f+=c}
-  if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
+function parseCSV(t){/* v99: तेज़ पार्सर (indexOf/slice) */const rows=[],n=t.length;let i=0;
+  while(i<n){const r=[];for(;;){let f='';
+    if(t.charCodeAt(i)===34){let j=i+1;for(;;){const k=t.indexOf('"',j);if(k<0){f+=t.slice(j);i=n;break}f+=t.slice(j,k);if(t.charCodeAt(k+1)===34){f+='"';j=k+2}else{i=k+1;break}}}
+    let j=i;while(j<n){const c=t.charCodeAt(j);if(c===44||c===10||c===13)break;j++}if(j>i)f+=t.slice(i,j);i=j;r.push(f);
+    const c=t.charCodeAt(i);if(c===44){i++;if(i>=n){r.push('');break}continue}if(c===13){i++;if(t.charCodeAt(i)===10)i++}else if(c===10)i++;break}
+    rows.push(r)}
+  return rows.filter(x=>x.some(v=>v.trim()))}
 
 let HEAD=[],ROWS=[],TEXTS={};
 const COLS=['Shabd','Uchcharan','Shabd-bhed','Arth no.','Hindi','English','Udaharan (Santali)','Udaharan ka anuvad','Sambandhit shabd','Devanagari'];
@@ -1194,17 +1199,18 @@ async function load(){
   Object.assign(TEXTS,JSON.parse(localStorage.getItem('ss_texts_draft')||'{}'));
   await _sp;
   build();applyTexts();adminBar();route();
+  /* v99: खोज-इंडेक्स खाली समय में थोड़ा-थोड़ा बनाओ */
+  {let i=0;const O=order,ric=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),50));const step=d=>{if(O!==order)return;while(i<O.length&&d.timeRemaining()>2){for(let j=0;j<200&&i<O.length;j++,i++)sIdx(entries[O[i]])}if(i<O.length)ric(step)};setTimeout(()=>ric(step),1500)}
 }
 
-function search(q,mode='all'){q=norm(q);if(!q)return[];const out=[];
-  for(const k of order){const e=entries[k];let score=0;
-    if(mode==='all'||mode==='sat'){const nk=norm(e.w),nd=norm(e.dv);if(nk===q||nd===q)score=100;else if(nk.startsWith(q)||nd.startsWith(q))score=80}
-    if(!score&&mode!=='sat'){for(const p in e.pos)for(const s of e.pos[p]){
-      const src=mode==='hi'?[s.hi]:mode==='en'?[s.en]:[s.hi,s.en];
-      const hay=src.join(';').split(/[;,]/).map(norm);
-      if(hay.includes(q)||hay.includes('to '+q))score=Math.max(score,70);
-      else if(hay.some(h=>h.startsWith(q)))score=Math.max(score,50);
-      else if(hay.some(h=>h.includes(q)))score=Math.max(score,30)}}
+/* v99: हर शब्द का खोज-इंडेक्स एक बार बनता है, फिर हर अक्षर पर तेज़ खोज */
+function sIdx(e){if(e._x)return e._x;const H=[],E=[];for(const p in e.pos)for(const s of e.pos[p]){for(const x of String(s.hi||'').split(/[;,]/))H.push(norm(x));for(const x of String(s.en||'').split(/[;,]/))E.push(norm(x))}
+ const x={nk:norm(e.w),nd:norm(e.dv),H,E,A:H.concat(E)};Object.defineProperty(e,'_x',{value:x,writable:true,configurable:true,enumerable:false});return x}
+function search(q,mode='all'){q=norm(q);if(!q)return[];const out=[],tq='to '+q;
+  for(const k of order){const e=entries[k],x=sIdx(e);let score=0;
+    if(mode==='all'||mode==='sat'){if(x.nk===q||x.nd===q)score=100;else if(x.nk.startsWith(q)||x.nd.startsWith(q))score=80}
+    if(!score&&mode!=='sat'){const hay=mode==='hi'?x.H:mode==='en'?x.E:x.A;let m=0;
+      for(const h of hay){if(h===q||h===tq){m=70;break}if(m<50&&h.startsWith(q))m=50;else if(m<30&&h.includes(q))m=30}score=m}
     if(score)out.push([score,k])}
   return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
 
@@ -1643,8 +1649,8 @@ document.querySelectorAll('.searchbox').forEach(box=>{
   const w=document.createElement('span');w.className='inw';q.parentNode.insertBefore(w,q);w.appendChild(q);
   q.addEventListener('input',()=>w.classList.toggle('typing',!!q.value));
   const go=()=>{if(q.value.trim()){location.hash='#/search/'+encodeURIComponent(q.value.trim()+'|'+sel.value);sug.style.display='none';q.blur()}};
-  q.addEventListener('input',()=>{const r=search(q.value,sel.value).slice(0,8);on=-1;
-    sug.innerHTML=r.map(k=>`<div data-k="${esc(k)}"><b>${esc(cap(entries[k].w))} <em class="dv">${esc(entries[k].dv)}</em></b><small>${esc(gloss(entries[k]))}</small></div>`).join('');sug.style.display=r.length?'block':'none'});
+  let _st=0;q.addEventListener('input',()=>{clearTimeout(_st);_st=setTimeout(()=>{const r=search(q.value,sel.value).slice(0,8);on=-1;
+    sug.innerHTML=r.map(k=>`<div data-k="${esc(k)}"><b>${esc(cap(entries[k].w))} <em class="dv">${esc(entries[k].dv)}</em></b><small>${esc(gloss(entries[k]))}</small></div>`).join('');sug.style.display=r.length?'block':'none'},70)});
   sug.addEventListener('click',e=>{const d=e.target.closest('div[data-k]');if(d){location.hash='#/word/'+encodeURIComponent(d.dataset.k);sug.style.display='none';q.value=''}});
   q.addEventListener('keydown',e=>{const it=[...sug.children];
     if((e.key==='ArrowDown'||e.key==='ArrowUp')&&it.length){on=(on+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((x,i)=>x.classList.toggle('on',i===on));e.preventDefault()}
@@ -2600,21 +2606,24 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-kg]');if(g
  const a=e.target.closest('[data-ka]');if(a&&KG&&KG.ans==null){KG.ans=+a.dataset.ka;KG.n++;if(KG.o[KG.ans]===KG.a)KG.score++;kgDraw()}});
 
 /* 5. कहानी और गीत */
+let STIDX=null;const stIdxOf=S=>S.map(s=>({title:s.title,type:s.type,v:!!(s.hi||s.sat),sat:!!s.sat,sn:String(s.hi||s.sat||'').slice(0,60)}));
+async function loadStIdx(){if(STORIES)return stIdxOf(STORIES);if(STIDX)return STIDX;if(localStorage.getItem('ss_stories_draft'))return stIdxOf(await loadStories());
+ try{const r=await fetch('stories-idx.json',{cache:'no-cache'});if(!r.ok)throw 0;STIDX=await r.json();return STIDX}catch(_){return stIdxOf(await loadStories())}}
 let STORIES=null;async function loadStories(){if(STORIES)return STORIES;try{STORIES=await (await fetch('stories.json',{cache:'no-cache'})).json()}catch(_){STORIES=[]}const d=localStorage.getItem('ss_stories_draft');if(d)STORIES=JSON.parse(d);return STORIES}
 function linkWords(t){return esc(t).replace(/[A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’]+/g,w=>{const k=key(w.replace(/’/g,"'"));const k2=entries[k]?k:entries[k.replace(/'$/,'')]?k.replace(/'$/,''):null;return k2&&hasHi(k2)?`<a class="swd" href="#/word/${encodeURIComponent(k2)}" title="${esc(hi1(entries[k2]))}">${w}</a>`:w})}
 XR.stories=arg=>`<div class="card">${crumb(arg?'<a href="#/stories">कहानी और गीत</a>':'कहानी और गीत')}<div id="stw"><p class="xsub">लोड हो रहा है…</p></div></div>`;
-XB.stories=async arg=>{const S=await loadStories(),w=$('#stw');if(!w)return;const adm=isAdmin();
- if(arg!==''&&arg!=null&&S[+arg]){const s0=S[+arg],s=Object.assign({},s0,{en:''});w.innerHTML=`<h2 class="dm xh">${s.type==='geet'?'🎵':'📖'} ${esc(s.title)}</h2>${s.by?`<p class="xsub">${esc(s.by)}</p>`:''}<div class="xact noprint"><button class="xbtn sec" data-print="1">🖨 प्रिंट / PDF</button>${adm?`<button class="xbtn sec" data-sted="${arg}">✎ बदलें</button>`:''}</div>
+XB.stories=async arg=>{const isD=arg!==''&&arg!=null,S=isD?await loadStories():await loadStIdx(),w=$('#stw');if(!w)return;const adm=isAdmin();
+ if(isD&&S[+arg]){const s0=S[+arg],s=Object.assign({},s0,{en:''});w.innerHTML=`<h2 class="dm xh">${s.type==='geet'?'🎵':'📖'} ${esc(s.title)}</h2>${s.by?`<p class="xsub">${esc(s.by)}</p>`:''}<div class="xact noprint"><button class="xbtn sec" data-print="1">🖨 प्रिंट / PDF</button>${adm?`<button class="xbtn sec" data-sted="${arg}">✎ बदलें</button>`:''}</div>
   <div class="stg${[s.sat,s.hi,s.en].filter(Boolean).length===1?' st1':''}">${s.sat?`<div><h4>संताली</h4><div class="stx">${linkWords(s.sat).replace(/\n/g,'<br>')}</div></div>`:''}${s.hi?`<div><h4>हिन्दी</h4><div class="stx">${esc(s.hi).replace(/\n/g,'<br>')}</div></div>`:''}${s.en?`<div><h4>English</h4><div class="stx">${esc(s.en).replace(/\n\n/g,'</p><p>').replace(/^/,'<p>')}</p></div></div>`:''}</div>${s.satsrc==='ocr'?'<p class="xsub">संताली मूल पाठ Bodding की किताब के स्कैन से लिया गया है। कुछ अक्षर गलत हो सकते हैं, जाँच जारी है।</p>':''}${s.sat?'<p class="xsub">नीले शब्दों पर माउस रखें तो अर्थ दिखेगा, क्लिक करें तो पूरा पेज खुलेगा।</p>':''}${s.url?`<p class="xsub">स्रोत: ${esc(s.source||'')} · <a href="${esc(s.url)}" target="_blank" rel="noopener">${/archive\.org/.test(s.url)?'archive.org':'Project Gutenberg'} पर मूल किताब</a>. अंग्रेज़ी पाठ पब्लिक डोमेन है।${s.hi?' हिन्दी अनुवाद SantalSabad ने किया है।':' हिन्दी अनुवाद अभी बाकी है।'}</p>`:''}<div class="xact noprint">${S[+arg-1]?`<a class="xbtn sec" href="#/stories/${+arg-1}">‹ पिछली</a>`:''}${S[+arg+1]?`<a class="xbtn sec" href="#/stories/${+arg+1}">अगली ›</a>`:''}</div>`;return}
- w.innerHTML=`<h2 class="dm xh">📖 कहानी और गीत <small>${S.length}</small></h2><p class="xsub">संताली लोक-कहानियाँ और गीत। P. O. Bodding की “Santal Folk Tales” (पब्लिक डोमेन) से ${S.filter(x=>x.hi||x.sat).length} कहानियाँ, ${S.filter(x=>x.sat).length} संताली मूल पाठ के साथ। बाकी कहानियाँ हिन्दी अनुवाद होने पर जुड़ेंगी।</p>${adm?'<div class="xact"><button class="xbtn" data-sted="new">+ नई कहानी / गीत जोड़ें</button></div>':''}
- ${S.some(x=>x.hi||x.sat)?`<div class="tgrid">${S.map((s,i)=>(s.hi||s.sat)?`<a class="ttile" href="#/stories/${i}"><span>${s.type==='geet'?'🎵':'📖'}</span><b>${esc(s.title)}</b><small>${esc((s.hi||s.sat||'').slice(0,60))}…</small></a>`:'').join('')}</div>`:'<p class="empty">अभी कोई कहानी या गीत नहीं जोड़ा गया है। BOSC जल्द ही जोड़ेगा। आप भी “सुझाव” से अपनी कहानी या गीत भेज सकते हैं।</p>'}`};
-function stEdit(id){if(!isAdmin()){openLogin();return}const S=STORIES||[],s=id==='new'?{type:'kahani'}:S[+id];
+ w.innerHTML=`<h2 class="dm xh">📖 कहानी और गीत <small>${S.length}</small></h2><p class="xsub">संताली लोक-कहानियाँ और गीत। P. O. Bodding की “Santal Folk Tales” (पब्लिक डोमेन) से ${S.filter(x=>x.v??(x.hi||x.sat)).length} कहानियाँ, ${S.filter(x=>x.sat).length} संताली मूल पाठ के साथ। बाकी कहानियाँ हिन्दी अनुवाद होने पर जुड़ेंगी।</p>${adm?'<div class="xact"><button class="xbtn" data-sted="new">+ नई कहानी / गीत जोड़ें</button></div>':''}
+ ${S.some(x=>x.v??(x.hi||x.sat))?`<div class="tgrid">${S.map((s,i)=>(s.v??(s.hi||s.sat))?`<a class="ttile" href="#/stories/${i}"><span>${s.type==='geet'?'🎵':'📖'}</span><b>${esc(s.title)}</b><small>${esc(s.sn??String(s.hi||s.sat||'').slice(0,60))}…</small></a>`:'').join('')}</div>`:'<p class="empty">अभी कोई कहानी या गीत नहीं जोड़ा गया है। BOSC जल्द ही जोड़ेगा। आप भी “सुझाव” से अपनी कहानी या गीत भेज सकते हैं।</p>'}`};
+async function stEdit(id){if(!isAdmin()){openLogin();return}const S=STORIES||await loadStories(),s=id==='new'?{type:'kahani'}:S[+id];
  const m=xModal('ADMIN · कहानी / गीत',id==='new'?'नई कहानी या गीत':'बदलें: '+esc(s.title),`<div class="aeg"><label>शीर्षक *<input id="st_t" value="${esc(s.title||'')}"></label><label>प्रकार<select id="st_y"><option value="kahani"${s.type!=='geet'?' selected':''}>कहानी</option><option value="geet"${s.type==='geet'?' selected':''}>गीत</option></select></label>
  <label class="w2">स्रोत / लेखक / गायक<input id="st_b" value="${esc(s.by||'')}"></label><label class="w2">संताली पाठ (रोमन)<textarea id="st_s" style="min-height:180px">${esc(s.sat||'')}</textarea></label><label class="w2">हिन्दी अनुवाद<textarea id="st_h" style="min-height:180px">${esc(s.hi||'')}</textarea></label><label class="w2">English<textarea id="st_e" style="min-height:180px">${esc(s.en||'')}</textarea></label></div>`,
  `${id!=='new'?'<button class="aebtn red" id="st_del">हटाएँ</button>':'<span></span>'}<div class="aeact"><button class="lok" id="st_sv"><span>सेव करें और लाइव करें</span></button></div>`);
  const msg=(t,ok)=>{const x=m.querySelector('#aemsg');x.className='aemsg on'+(ok?' ok':'');x.textContent=t},g=i=>m.querySelector('#'+i);
  const push=async()=>{localStorage.setItem('ss_stories_draft',JSON.stringify(S));if(!GHT()){msg('इस डिवाइस पर सेव है। लाइव करने के लिए GitHub token डालिए।',1);return}
-  try{await ghPut('stories.json',JSON.stringify(S,null,1),GHT(),GHR());localStorage.removeItem('ss_stories_draft');msg('लाइव हो गया!',1);setTimeout(()=>{closeModal();route()},1000)}catch(err){msg('लाइव नहीं हुआ: '+err.message+' (इस डिवाइस पर सेव है)')}};
+  try{await ghPut('stories.json',JSON.stringify(S,null,1),GHT(),GHR());STIDX=null;try{await ghPut('stories-idx.json',JSON.stringify(stIdxOf(S)),GHT(),GHR())}catch(_){}localStorage.removeItem('ss_stories_draft');msg('लाइव हो गया!',1);setTimeout(()=>{closeModal();route()},1000)}catch(err){msg('लाइव नहीं हुआ: '+err.message+' (इस डिवाइस पर सेव है)')}};
  g('st_sv').onclick=()=>{const o={...(id==='new'?{}:s),title:g('st_t').value.trim(),type:g('st_y').value,by:g('st_b').value.trim(),sat:g('st_s').value.trim(),hi:g('st_h').value.trim(),en:g('st_e').value.trim()};['sat','hi','en'].forEach(k=>{if(!o[k])delete o[k]});if(!o.title||!(o.sat||o.hi||o.en)){msg('शीर्षक और कम से कम एक पाठ (संताली, हिन्दी या English) भरिए।');return}
   if(id==='new')S.push(o);else S[+id]=o;STORIES=S;msg('सेव हो रहा है…',1);push()};
  const d=g('st_del');if(d)d.onclick=()=>{if(!confirm('हटाएँ?'))return;S.splice(+id,1);STORIES=S;push()}}
@@ -3534,7 +3543,8 @@ async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
 const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
-const APPV={v:'v98',date:'2026-12-10',log:[
+const APPV={v:'v99',date:'2026-12-10',log:[
+['v99','2026-12-10','ऐप तेज़ और स्मूद: शब्द-सूची 2 गुना तेज़ लोड, खोज टाइप करते समय अटकती नहीं, कहानियों की सूची हल्की फ़ाइल से तुरंत, फ़ोन पर भारी ब्लर/एनिमेशन बंद'],
 ['v98','2026-12-10','होम पेज पर Santal आ़रसी का प्रमोशन बैनर (✕ से 7 दिन के लिए छिपाएँ)'],
 ['v97','2026-12-10','वर्ज़न अब SSD Ver 000.00.0 फ़ॉर्मेट में, रंगीन (RGB) अक्षरों के साथ'],
 ['v96','2026-12-10','होम पेज पर “नया अपडेट” बटन: वर्ज़न, शब्द गिनती और बदलावों की पूरी जानकारी'],
