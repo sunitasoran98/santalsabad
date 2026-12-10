@@ -1,4 +1,4 @@
-const C='santalsabad-v99';const F=['./','index.html','words.csv','slides.json','manifest.json','grammar.json','en_ipa.json','pics.json','icon.svg','icon-192.png','img/demo/d01.webp'];
+const C='santalsabad-v100';const F=['./','index.html','words.csv','slides.json','manifest.json','grammar.json','en_ipa.json','pics.json','icon.svg','icon-192.png','img/demo/d01.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='santalsabad-offline').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const tell=()=>self.clients.matchAll({type:'window'}).then(L=>L.forEach(c=>c.postMessage('ss-upd')));
