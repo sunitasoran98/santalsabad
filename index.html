@@ -1099,7 +1099,7 @@ footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
       <h2 data-t="t1">संताली – हिन्दी – अंग्रेज़ी शब्दकोश</h2>
       <p class="lead" data-t="t2">संताली भाषा के <b id="count">हज़ारों</b> शब्द, उनके हिन्दी और अंग्रेज़ी अर्थ, रोमन और देवनागरी दोनों लिपि में, उच्चारण और उदाहरण के साथ।</p>
       <a class="capsule" href="#/about" data-modal="ss:about"><span class="ci">i</span><span data-t="t9">SantalSabad के बारे में</span><span class="ca">›</span></a>
-      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.00.0</small></span><span class="ca">›</span></button>
+      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.01.0</small></span><span class="ca">›</span></button>
       <button type="button" class="capsule capsub" onclick="openSub()"><span class="ci">🔔</span><span>ईमेल से अपडेट पाएँ</span><span class="ca">›</span></button>
       <div class="stat" id="stat"></div>
     </div>
@@ -3543,7 +3543,8 @@ async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
 const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
-const APPV={v:'v100',date:'2026-12-10',log:[
+const APPV={v:'v101',date:'2026-12-11',log:[
+['v101','2026-12-11','1386 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
 ['v100','2026-12-10','1647 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
 ['v99','2026-12-10','ऐप तेज़ और स्मूद: शब्द-सूची 2 गुना तेज़ लोड, खोज टाइप करते समय अटकती नहीं, कहानियों की सूची हल्की फ़ाइल से तुरंत, फ़ोन पर भारी ब्लर/एनिमेशन बंद'],
 ['v98','2026-12-10','होम पेज पर Santal आ़रसी का प्रमोशन बैनर (✕ से 7 दिन के लिए छिपाएँ)'],
