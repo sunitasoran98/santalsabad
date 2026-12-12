@@ -3544,7 +3544,7 @@ function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
 const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
 const APPV={v:'v102',date:'2026-12-12',log:[
-['v102','2026-12-12','1404 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
+['v102','2026-12-12','2064 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
 ['v101','2026-12-11','1386 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
 ['v100','2026-12-10','1647 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
 ['v99','2026-12-10','ऐप तेज़ और स्मूद: शब्द-सूची 2 गुना तेज़ लोड, खोज टाइप करते समय अटकती नहीं, कहानियों की सूची हल्की फ़ाइल से तुरंत, फ़ोन पर भारी ब्लर/एनिमेशन बंद'],
