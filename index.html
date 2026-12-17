@@ -380,7 +380,7 @@ html{-webkit-text-size-adjust:100%}img{max-width:100%}
 .sact button:hover{background:#eef3fb;color:var(--navy)}
 .sact .vsel{width:22px!important;margin-left:-6px}
 .sact .mic.rec{background:var(--accent);color:#fff;animation:pulse 1.2s infinite}
-.sact .spk.on{background:#10b981;color:#fff}
+.sact .spk{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#011f43!important;box-shadow:0 1px 2px rgba(15,23,42,.08)}.sact .spk:hover{background:#fff!important;border-color:#cbd5e1!important}.sact .spk.on{background:#fff!important;color:#1f5fae!important;border-color:#1f5fae!important;box-shadow:0 0 0 3px rgba(31,95,174,.12)}
 .searchbox select.vh+.chip{border-right:1px solid var(--line)}
 .vpop{position:fixed;z-index:400;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 44px -12px rgba(1,31,67,.4);padding:10px;width:280px;max-width:calc(100vw - 20px);animation:pop .16s ease}
 .vpop h6{margin:2px 6px 8px;font-size:13px;color:#6b7387;font-weight:600}
@@ -1099,7 +1099,7 @@ footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
       <h2 data-t="t1">संताली – हिन्दी – अंग्रेज़ी शब्दकोश</h2>
       <p class="lead" data-t="t2">संताली भाषा के <b id="count">हज़ारों</b> शब्द, उनके हिन्दी और अंग्रेज़ी अर्थ, रोमन और देवनागरी दोनों लिपि में, उच्चारण और उदाहरण के साथ।</p>
       <a class="capsule" href="#/about" data-modal="ss:about"><span class="ci">i</span><span data-t="t9">SantalSabad के बारे में</span><span class="ca">›</span></a>
-      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.20.0</small></span><span class="ca">›</span></button>
+      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.21.0</small></span><span class="ca">›</span></button>
       <button type="button" class="capsule capsub" onclick="openSub()"><span class="ci">🔔</span><span>ईमेल से अपडेट पाएँ</span><span class="ca">›</span></button>
       <div class="stat" id="stat"></div>
     </div>
@@ -3543,7 +3543,8 @@ async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
 const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
-const APPV={v:'v120',date:'2026-12-17',log:[
+const APPV={v:'v121',date:'2026-12-17',log:[
+['v121','2026-12-17','सर्च बॉक्स का रीडर (🔊) आइकन अब हल्का सफ़ेद, बिना हरे रंग के'],
 ['v120','2026-12-17','239 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
 ['v119','2026-12-17','158 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
 ['v118','2026-12-16','244 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
