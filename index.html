@@ -1099,7 +1099,7 @@ footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
       <h2 data-t="t1">संताली – हिन्दी – अंग्रेज़ी शब्दकोश</h2>
       <p class="lead" data-t="t2">संताली भाषा के <b id="count">हज़ारों</b> शब्द, उनके हिन्दी और अंग्रेज़ी अर्थ, रोमन और देवनागरी दोनों लिपि में, उच्चारण और उदाहरण के साथ।</p>
       <a class="capsule" href="#/about" data-modal="ss:about"><span class="ci">i</span><span data-t="t9">SantalSabad के बारे में</span><span class="ca">›</span></a>
-      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.21.0</small></span><span class="ca">›</span></button>
+      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.22.0</small></span><span class="ca">›</span></button>
       <button type="button" class="capsule capsub" onclick="openSub()"><span class="ci">🔔</span><span>ईमेल से अपडेट पाएँ</span><span class="ca">›</span></button>
       <div class="stat" id="stat"></div>
     </div>
@@ -3443,7 +3443,7 @@ document.addEventListener('click',e=>{if(localStorage.getItem('ss_tap')!=='1'||!
  const v=(c&&c.lang.slice(0,2)===lang.slice(0,2))?c:V.find(x=>x.lang.replace('_','-').startsWith(lang.slice(0,2)));if(v){u.voice=v;u.lang=v.lang}
  u.rate=+(localStorage.getItem('ss_rate')||0.85);el.classList.add('tapread');u.onend=u.onerror=()=>el.classList.remove('tapread');speechSynthesis.speak(u)},true);
 </script>
-<style>.tapread{background:#fff6cc!important;box-shadow:0 0 0 3px #fde68a;border-radius:6px;transition:background .2s}#rdbar button.on{background:#fde68a;color:#1f5fae}</style>
+<style>.tapread{background:#fff6cc!important;box-shadow:0 0 0 3px #fde68a;border-radius:6px;transition:background .2s}#rdbar{background:rgba(255,255,255,.72)!important;color:#011f43!important;border:1px solid rgba(15,23,42,.10);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 6px 18px -8px rgba(15,23,42,.25)!important}#rdbar button{color:#1e3a5f!important;filter:grayscale(.15)}#rdbar button:hover{background:rgba(31,95,174,.08)!important}#rdbar span{color:#475569}#rdbar button.on{background:rgba(31,95,174,.12)!important;color:#1f5fae!important;box-shadow:inset 0 0 0 1px rgba(31,95,174,.35)}</style>
 
 <script>
 document.addEventListener('click',e=>{const f=e.target.closest('[data-fc]');if(f){const k=f.dataset.fc;const a=BM();if(!a.includes(k)){a.push(k);localStorage.setItem('ss_bm',JSON.stringify(a))}
@@ -3543,7 +3543,8 @@ async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
 const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
-const APPV={v:'v121',date:'2026-12-17',log:[
+const APPV={v:'v122',date:'2026-12-17',log:[
+['v122','2026-12-17','नीचे बाएँ रीडर बार अब हल्का, पारदर्शी (frosted) और साफ़ डिज़ाइन'],
 ['v121','2026-12-17','सर्च बॉक्स का रीडर (🔊) आइकन अब हल्का सफ़ेद, बिना हरे रंग के'],
 ['v120','2026-12-17','239 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
 ['v119','2026-12-17','158 शब्दों के हिन्दी अर्थ जोड़े (जाँच बाकी)'],
