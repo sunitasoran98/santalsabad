@@ -24894,3 +24894,426 @@ sunne|1
 tham khunti|1
 tembe turuc|1
 tundạ|1
+calcul|2|fuzzy-xref
+abaria|2|fuzzy-xref
+adpạkoliạ|2|fuzzy-xref
+ade ode|2|fuzzy-xref
+agar digạr|2|fuzzy-xref
+age dige|2|fuzzy-xref
+athe athoh|1|fuzzy-xref
+domba ayah|1|fuzzy-xref
+ạkilman|1|fuzzy-xref
+arjhạ bạrjhạ|1|fuzzy-xref
+ạrthi pạrthi|1|fuzzy-xref
+aud a ạudi|1|fuzzy-xref
+baglat|2|fuzzy-xref
+bagnucạ|1|fuzzy-xref
+bahali a|1|fuzzy-xref
+bakhariạ|1|fuzzy-xref
+bapoti dhon|2|fuzzy-xref
+barah hạruh|1|fuzzy-xref
+bare at' buriut|1|fuzzy-xref
+batkundiạ|1|fuzzy-xref
+bay aba nd|1|fuzzy-xref
+bạki bokea|1|fuzzy-xref
+beyakaran|1|fuzzy-xref
+behcok|1|fuzzy-xref
+berhcok|1|fuzzy-xref
+besoj onta|1|fuzzy-xref
+besojonto|1|fuzzy-xref
+birih birih|2|fuzzy-xref
+bir suruj mukhi|1|fuzzy-xref
+bogor bogor|1|fuzzy-xref
+bosoc bosoc|1|fuzzy-xref
+bhahga suh|1|fuzzy-xref
+bhahgotiạ|1|fuzzy-xref
+bhantao|1|fuzzy-xref
+bhat dhunaha|1|fuzzy-xref
+bhạkurbhak|1|fuzzy-xref
+bhejan|1|fuzzy-xref
+bhejra bhijri|1|fuzzy-xref
+bhencao|1|fuzzy-xref
+bhinạ bhạni|1|fuzzy-xref
+bhornga|1|fuzzy-xref
+bhoc bhuci|1|fuzzy-xref
+bhojgoc|1|fuzzy-xref
+bhucer|1|fuzzy-xref
+bhukur bhundạn|1|fuzzy-xref
+cak an cokon|1|fuzzy-xref
+cand ar condor|1|fuzzy-xref
+cap cup|2|fuzzy-xref
+capot capot|1|fuzzy-xref
+carwahi|2|fuzzy-xref
+carak curuk|2|fuzzy-xref
+cata cal|2|fuzzy-xref
+cereh coreh|1|fuzzy-xref
+cerkot|1|fuzzy-xref
+ciho coho|1|fuzzy-xref
+cikisa|2|fuzzy-xref
+cindạr cander|1|fuzzy-xref
+cindạr condor|1|fuzzy-xref
+cindgạ candge|1|fuzzy-xref
+cindor candor|1|fuzzy-xref
+cipot|2|fuzzy-xref
+citi chand|1|fuzzy-xref
+coemor|2|fuzzy-xref
+cokon cokon|1|fuzzy-xref
+culur butur|1|fuzzy-xref
+culur bhutur|1|fuzzy-xref
+curkuc burkuc|1|fuzzy-xref
+curkuc curkuc|1|fuzzy-xref
+chaka chur|1|fuzzy-xref
+chak mạki|2|fuzzy-xref
+chapka chupka|1|fuzzy-xref
+chinạ puru|1|fuzzy-xref
+chinạ purun|1|fuzzy-xref
+chitri phutau|1|fuzzy-xref
+chucri|1|fuzzy-xref
+dalgae dolgoe|1|fuzzy-xref
+damae dhundrạu|1|fuzzy-xref
+dapan dapan|2|fuzzy-xref
+dapan dipin|1|fuzzy-xref
+dapan dupun|1|fuzzy-xref
+dar ak dorok|2|fuzzy-xref
+dạrun huruh|1|fuzzy-xref
+di ot doyof|1|fuzzy-xref
+dohgoe dohgoe|2|fuzzy-xref
+domok domok|2|fuzzy-xref
+dopot|1|fuzzy-xref
+dor pot|1|fuzzy-xref
+dut' duhger|1|fuzzy-xref
+dhak chakao|1|fuzzy-xref
+dhama dhur|1|fuzzy-xref
+dhama dhurại|1|fuzzy-xref
+dhama dhure|1|fuzzy-xref
+dhamae dhurại|1|fuzzy-xref
+dham dhur|1|fuzzy-xref
+dh ame dhure|1|fuzzy-xref
+dhar phar|1|fuzzy-xref
+dhatka latin|1|fuzzy-xref
+dhemakiạ|1|fuzzy-xref
+dhiạ dhabe|1|fuzzy-xref
+dhir karak|1|fuzzy-xref
+dhir kharak|1|fuzzy-xref
+dhiyot dhoyot|1|fuzzy-xref
+dh oa boa|1|fuzzy-xref
+dhok dhokao|1|fuzzy-xref
+dhoma dham|1|fuzzy-xref
+dhoma dhum|1|fuzzy-xref
+dhoyo dhopo|1|fuzzy-xref
+dhupuc|2|fuzzy-xref
+dhurbaj|2|fuzzy-xref
+dhur hak|1|fuzzy-xref
+dhur karak|1|fuzzy-xref
+dhur kharak|1|fuzzy-xref
+dhur mar|2|fuzzy-xref
+dhurmus|1|fuzzy-xref
+dorkiạ|1|fuzzy-xref
+dura da|1|fuzzy-xref
+dhapac dhopoc|1|fuzzy-xref
+dhenca|2|fuzzy-xref
+dhene mene|1|fuzzy-xref
+dh en men|1|fuzzy-xref
+dhep dhep|1|fuzzy-xref
+dhiko dhoko|1|fuzzy-xref
+dhopsa|1|fuzzy-xref
+dhum dhukạk|1|fuzzy-xref
+ejahar|1|fuzzy-xref
+eka gudiạ|1|fuzzy-xref
+ente nhete|1|fuzzy-xref
+esen doren|1|fuzzy-xref
+esen tor en|1|fuzzy-xref
+gal galak|1|fuzzy-xref
+ganda gundi|1|fuzzy-xref
+garlah gạrluh|1|fuzzy-xref
+garma gurmi|1|fuzzy-xref
+garpac gurpuc|2|fuzzy-xref
+garbar|1|fuzzy-xref
+garha gurhe|1|fuzzy-xref
+ga san gusuh|1|fuzzy-xref
+gerah huruh|1|fuzzy-xref
+givic godak|1|fuzzy-xref
+gohrag|2|fuzzy-xref
+gondogol|1|fuzzy-xref
+gob or ia|1|fuzzy-xref
+goenda|2|fuzzy-xref
+gohna gali|1|fuzzy-xref
+gudruc gudruc|1|fuzzy-xref
+gul gulạu|2|fuzzy-xref
+gundur gusạk|1|fuzzy-xref
+gurkau|1|fuzzy-xref
+gur mundiạ|1|fuzzy-xref
+ghadlak ghodlok|1|fuzzy-xref
+ghesa ghisi|1|fuzzy-xref
+ghi co ghoco|1|fuzzy-xref
+ghisor ghosor|1|fuzzy-xref
+ghor duạr|1|fuzzy-xref
+ghor mocao|1|fuzzy-xref
+ghor mocar|1|fuzzy-xref
+ghul ghul|1|fuzzy-xref
+ghurại alta|1|fuzzy-xref
+ghurại ult att|1|fuzzy-xref
+habak hicạr|1|fuzzy-xref
+hak daban|1|fuzzy-xref
+hak hak|2|fuzzy-xref
+hapamii|1|fuzzy-xref
+har a don|1|fuzzy-xref
+har la purla|1|fuzzy-xref
+har an hạpic|1|fuzzy-xref
+har pac|1|fuzzy-xref
+harr ap|1|fuzzy-xref
+hasa hos|1|fuzzy-xref
+hasa hiis|1|fuzzy-xref
+hayar huyuf|1|fuzzy-xref
+had uh pạduh|1|fuzzy-xref
+hạti sunda|1|fuzzy-xref
+he mal khiin|1|fuzzy-xref
+hepca hipci|1|fuzzy-xref
+he re phere|1|fuzzy-xref
+hel bol|1|fuzzy-xref
+hen hente|1|fuzzy-xref
+hen hende|1|fuzzy-xref
+hidin dipih|1|fuzzy-xref
+hi din pidin|1|fuzzy-xref
+hindgoc hindgoc|1|fuzzy-xref
+hindgoc hondgoc|1|fuzzy-xref
+hindol cạrkhi|1|fuzzy-xref
+hind oe hondoc|1|fuzzy-xref
+hocoh hocoh|1|fuzzy-xref
+hua huke|1|fuzzy-xref
+hu bak cabak|1|fuzzy-xref
+hue hucạu|1|fuzzy-xref
+hue huke|1|fuzzy-xref
+huka huka|1|fuzzy-xref
+huke huke|1|fuzzy-xref
+hura bura|2|fuzzy-xref
+hur musti|2|fuzzy-xref
+huve huke|1|fuzzy-xref
+huve huve|1|fuzzy-xref
+huyur huyur|2|fuzzy-xref
+ijạdar pạta|1|fuzzy-xref
+ilgoé tolgoc|1|fuzzy-xref
+jae gir|1|fuzzy-xref
+jam da jumda|1|fuzzy-xref
+jamka jomka|1|fuzzy-xref
+jaran jaran|1|fuzzy-xref
+jaran jnr un|1|fuzzy-xref
+jever jever|2|fuzzy-xref
+jegec jegec|1|fuzzy-xref
+jiki jạruh|1|fuzzy-xref
+jiu gat|1|fuzzy-xref
+jobho|1|fuzzy-xref
+jur un juruh|1|fuzzy-xref
+jhagra|1|fuzzy-xref
+jhah jhạdruk|1|fuzzy-xref
+jhạnte jhare|1|fuzzy-xref
+jharoe jhapoe|1|fuzzy-xref
+jhat ak jhutuk|1|fuzzy-xref
+jhil jhil|1|fuzzy-xref
+jhilon jhokoc|1|fuzzy-xref
+jhohot mohot|1|fuzzy-xref
+jhotkuriạ|1|fuzzy-xref
+jhulạ jhuli|1|fuzzy-xref
+jhurgusiạ|1|fuzzy-xref
+jhutuk jhutuk|2|fuzzy-xref
+kaban kaban|1|fuzzy-xref
+kabja kobjo|1|fuzzy-xref
+kacar macar|1|fuzzy-xref
+kadar pacar|1|fuzzy-xref
+kad gac kudguc|1|fuzzy-xref
+kạk birạli ghao|1|fuzzy-xref
+kambhao|1|fuzzy-xref
+kam bhạndur|1|fuzzy-xref
+kandet mandef|1|fuzzy-xref
+karcat korcot|1|fuzzy-xref
+katha bajari|1|fuzzy-xref
+katha bajariạ|1|fuzzy-xref
+katha bajori|1|fuzzy-xref
+katha bạjạriạ|2|fuzzy-xref
+katha bạjhạniạ|1|fuzzy-xref
+katrak kiitruk|1|fuzzy-xref
+ka bun kạbnh|1|fuzzy-xref
+ka ria jirạ|1|fuzzy-xref
+kecra kicri|1|fuzzy-xref
+kedra kidri|1|fuzzy-xref
+kethrec|2|fuzzy-xref
+kelen dolm|1|fuzzy-xref
+kevel bekel|1|fuzzy-xref
+kib kibi|1|fuzzy-xref
+kiriạ kosom|1|fuzzy-xref
+kiriạ kosot|1|fuzzy-xref
+konor konor|2|fuzzy-xref
+korboro|1|fuzzy-xref
+kobon kobon|2|fuzzy-xref
+kolon doboh|1|fuzzy-xref
+kucun kucun|1|fuzzy-xref
+kundruk kuddruk|1|fuzzy-xref
+kur kuria potam|1|fuzzy-xref
+khahja khohjo|2|fuzzy-xref
+khandrah khondroh|1|fuzzy-xref
+khar khạriạ|2|fuzzy-xref
+khạndi hundi|1|fuzzy-xref
+kherdo|1|fuzzy-xref
+khicih bidric|1|fuzzy-xref
+khondlak|2|fuzzy-xref
+khorha|1|fuzzy-xref
+khond lond|1|fuzzy-xref
+khond nond|1|fuzzy-xref
+khondok mondok|1|fuzzy-xref
+khonjon|1|fuzzy-xref
+khondroh khondroh|1|fuzzy-xref
+khudrạ mudra|1|fuzzy-xref
+khuhj muhjạu|1|fuzzy-xref
+ladak luduk|2|fuzzy-xref
+lajak lujuk|2|fuzzy-xref
+lajhar|1|fuzzy-xref
+laloc i|1|fuzzy-xref
+laru cạboriạ|1|fuzzy-xref
+lehjra ha|1|fuzzy-xref
+lehgra|1|fuzzy-xref
+lesramu|1|fuzzy-xref
+lege bhage|1|fuzzy-xref
+limar lamar|1|fuzzy-xref
+lindạr lapur|1|fuzzy-xref
+lindlapur|1|fuzzy-xref
+lind or lapur|1|fuzzy-xref
+lir ok phocok|1|fuzzy-xref
+lirwạ sarve|1|fuzzy-xref
+liwer lawar|1|fuzzy-xref
+liwer liwer|1|fuzzy-xref
+lopodah|1|fuzzy-xref
+loetor|1|fuzzy-xref
+lorok phocon|1|fuzzy-xref
+lujuk lujuk|1|fuzzy-xref
+lur kue lurkue|1|fuzzy-xref
+lutur hupạ|1|fuzzy-xref
+mae sal muisil|1|fuzzy-xref
+matha surạ|1|fuzzy-xref
+mạr muhim|1|fuzzy-xref
+mạsrạ mạsri|2|fuzzy-xref
+med ok|1|fuzzy-xref
+meloc mecon|1|fuzzy-xref
+melo meco|1|fuzzy-xref
+melon cetoh|1|fuzzy-xref
+melon mecon|1|fuzzy-xref
+mirighin|1|fuzzy-xref
+misr it|1|fuzzy-xref
+mod thotka|1|fuzzy-xref
+mohajon|1|fuzzy-xref
+momomoc|1|fuzzy-xref
+mon gor|1|fuzzy-xref
+more more|1|fuzzy-xref
+mormor|2|fuzzy-xref
+mo sil|1|fuzzy-xref
+mohkuma|2|fuzzy-xref
+moner moto|1|fuzzy-xref
+mukher joban|1|fuzzy-xref
+muhga|1|fuzzy-xref
+nara pirạ|1|fuzzy-xref
+nar ca nạrci|1|fuzzy-xref
+neo sorom|1|fuzzy-xref
+nirighim|1|fuzzy-xref
+hugum hugum|1|fuzzy-xref
+odhrok|1|fuzzy-xref
+grjon birjon|1|fuzzy-xref
+pachnao|1|fuzzy-xref
+pachna pạchni|1|fuzzy-xref
+pahlan|1|fuzzy-xref
+pah lon|1|fuzzy-xref
+palac puluc|2|fuzzy-xref
+palhan|1|fuzzy-xref
+pạli ke pasari|1|fuzzy-xref
+pạli pasa|1|fuzzy-xref
+pạli pasari|1|fuzzy-xref
+pari ke pasa|1|fuzzy-xref
+pạtu sạtu|1|fuzzy-xref
+pocoh hạndi|1|fuzzy-xref
+pocoh pocoh|1|fuzzy-xref
+phas ah phosoh|1|fuzzy-xref
+phatah phutuh|1|fuzzy-xref
+pheo pheo|2|fuzzy-xref
+phucuh phucuh|1|fuzzy-xref
+phur ti|2|fuzzy-xref
+race pacete|1|fuzzy-xref
+ranga rohga|1|fuzzy-xref
+ranga rohgo|1|fuzzy-xref
+rahgha rohgha|1|fuzzy-xref
+rahg ha rohgho|1|fuzzy-xref
+rayal royol|1|fuzzy-xref
+rank ur|1|fuzzy-xref
+rạundạu|1|fuzzy-xref
+rejistạri|1|fuzzy-xref
+reden dheh|1|fuzzy-xref
+redheh redheh|1|fuzzy-xref
+rek bundi|1|fuzzy-xref
+rim bo rombo|1|fuzzy-xref
+rimkạ tampe|1|fuzzy-xref
+rimpạ tampe|1|fuzzy-xref
+rimpo rompo|1|fuzzy-xref
+rogda rugdi|2|fuzzy-xref
+ron ga cohga|1|fuzzy-xref
+rond khond|1|fuzzy-xref
+rukhi jogao|1|fuzzy-xref
+sal sat|1|fuzzy-xref
+sandgạriạ|1|fuzzy-xref
+satak sutuk|2|fuzzy-xref
+sak i samna|1|fuzzy-xref
+sạhci sunum|1|fuzzy-xref
+sạhgri|1|fuzzy-xref
+sevec galah|1|fuzzy-xref
+sipic dupic|1|fuzzy-xref
+sir put|2|fuzzy-xref
+sir put sirput|2|fuzzy-xref
+sitic patak|2|fuzzy-xref
+sitik sitik|1|fuzzy-xref
+sitir sitir|1|fuzzy-xref
+sitpạ sare|1|fuzzy-xref
+sit hal mithạl|1|fuzzy-xref
+soda gor|2|fuzzy-xref
+sokao|1|fuzzy-xref
+sokat|1|fuzzy-xref
+soneao|1|fuzzy-xref
+son dk ap|1|fuzzy-xref
+son ke son|1|fuzzy-xref
+sant hol|1|fuzzy-xref
+sorpot sorpot|2|fuzzy-xref
+sorpot|1|fuzzy-xref
+sotmal|1|fuzzy-xref
+suntu bukue|1|fuzzy-xref
+surp ut|1|fuzzy-xref
+ta ga tugạ|1|fuzzy-xref
+tanak birạk|1|fuzzy-xref
+tapse kotap|1|fuzzy-xref
+ta raste|1|fuzzy-xref
+taram parom|2|fuzzy-xref
+tarah tirih|1|fuzzy-xref
+tạh up tạtup|1|fuzzy-xref
+tekhrao|2|fuzzy-xref
+tirhol|1|fuzzy-xref
+torma tukuc|1|fuzzy-xref
+tuniạl fasan|1|fuzzy-xref
+thaepok|2|fuzzy-xref
+thukra thukri|1|fuzzy-xref
+tha lak thuluk|1|fuzzy-xref
+thanak thạknr|1|fuzzy-xref
+thio thopo|1|fuzzy-xref
+thipoc thopoc|1|fuzzy-xref
+tabuk tabuk|1|fuzzy-xref
+teh tereh|2|fuzzy-xref
+tid hi bạdhi|1|fuzzy-xref
+timpạ tampe|1|fuzzy-xref
+timpo tompo|1|fuzzy-xref
+turuk turuk|1|fuzzy-xref
+turuh turuh|2|fuzzy-xref
+thanka tharan|1|fuzzy-xref
+thaskao|1|fuzzy-xref
+thipạn thapan|1|fuzzy-xref
+thundgạr|1|fuzzy-xref
+ujạl pajal|1|fuzzy-xref
+ujlạ ujli|1|fuzzy-xref
+uktạ pakta|1|fuzzy-xref
+ultạ pulta|1|fuzzy-xref
+ulti pulti|1|fuzzy-xref
+ultu pultu|1|fuzzy-xref
+umạr sumar|1|fuzzy-xref
+urum bhusum|1|fuzzy-xref
