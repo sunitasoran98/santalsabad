@@ -34,6 +34,7 @@ function doPost(e){
         htmlBody: 'जोहार!<br>आप ' + NAME + ' के अपडेट के लिए सब्सक्राइब हो गए हैं। नया कुछ आने पर हम आपको ईमेल करेंगे।<br><br><a href="' + SITE + '">' + SITE + '</a><br><small><a href="' + ScriptApp.getService().getUrl() + '?a=unsub&e=' + encodeURIComponent(em) + '&k=' + tok_(em) + '">अनसब्सक्राइब</a></small>'}); } catch (x) {}
       return out_({ok:true});
     }
+    if (d.a === 'rate' || d.a === 'rget') return out_(rate_(d));
     if (d.key !== ADMIN_KEY) return out_({ok:false, err:'key'});
     const act = rows.filter((r,j) => j > 0 && r[2] === 'active');
     if (d.a === 'count') return out_({ok:true, count: act.length, quota: MailApp.getRemainingDailyQuota()});
@@ -121,4 +122,30 @@ function sendAll_(subj, html, nid){
 function weeklyRetry_(){
   ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'weeklyRetry_') ScriptApp.deleteTrigger(t); });
   weeklyDigest();
+}
+
+
+/* ---------- शब्द रेटिंग (1–5 तारे) ----------
+   सबको सिर्फ़ 3 तारे और ऊपर की रेटिंग दिखती है; ADMIN_KEY वाले admin को 1–2 तारे भी। */
+function rsheet_(){
+  const ss = sheet_().getParent(); let sh = ss.getSheetByName('Ratings');
+  if (!sh) { sh = ss.insertSheet('Ratings'); sh.appendRow(['word','client','stars','date']); }
+  return sh;
+}
+function rate_(d){
+  const w = String(d.w || '').trim().toLowerCase().slice(0,80); if (!w) return {ok:false, err:'word'};
+  const sh = rsheet_(), rows = sh.getDataRange().getValues();
+  if (d.a === 'rate') {
+    const c = String(d.c || '').slice(0,40), s = Math.round(+d.s);
+    if (!c || !(s >= 1 && s <= 5)) return {ok:false, err:'bad'};
+    const i = rows.findIndex((r,j) => j > 0 && r[0] === w && r[1] === c);
+    if (i > 0) sh.getRange(i+1,3,1,2).setValues([[s, new Date()]]); else sh.appendRow([w, c, s, new Date()]);
+    rows.push([w, c, s]);
+    if (i > 0) rows[i][2] = s;
+  }
+  const admin = d.key && d.key === ADMIN_KEY, dist = [0,0,0,0,0,0], seen = {};
+  rows.forEach((r,j) => { if (j > 0 && r[0] === w && !seen[r[1]]) { seen[r[1]] = 1; dist[+r[2]]++; } });
+  if (!admin) { dist[1] = 0; dist[2] = 0; }
+  const n = dist.reduce((a,b) => a+b, 0), sum = dist.reduce((a,b,k) => a + b*k, 0);
+  return {ok:true, admin: !!admin, dist: dist.slice(1), count: n, avg: n ? Math.round(sum/n*10)/10 : 0};
 }
