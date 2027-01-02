@@ -1099,7 +1099,7 @@ footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
       <h2 data-t="t1">संताली – हिन्दी – अंग्रेज़ी शब्दकोश</h2>
       <p class="lead" data-t="t2">संताली भाषा के <b id="count">हज़ारों</b> शब्द, उनके हिन्दी और अंग्रेज़ी अर्थ, रोमन और देवनागरी दोनों लिपि में, उच्चारण और उदाहरण के साथ।</p>
       <a class="capsule" href="#/about" data-modal="ss:about"><span class="ci">i</span><span data-t="t9">SantalSabad के बारे में</span><span class="ca">›</span></a>
-      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.51.0</small></span><span class="ca">›</span></button>
+      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.52.0</small></span><span class="ca">›</span></button>
       <button type="button" class="capsule capsub" onclick="openSub()"><span class="ci">🔔</span><span>ईमेल से अपडेट पाएँ</span><span class="ca">›</span></button>
       <div class="stat" id="stat"></div>
     </div>
@@ -1175,13 +1175,13 @@ function parseCSV(t){/* v99: तेज़ पार्सर (indexOf/slice) */c
   return rows.filter(x=>x.some(v=>v.trim()))}
 
 let HEAD=[],ROWS=[],TEXTS={};
-const COLS=['Shabd','Uchcharan','Shabd-bhed','Arth no.','Hindi','English','Udaharan (Santali)','Udaharan ka anuvad','Sambandhit shabd','Devanagari'];
+const COLS=['Shabd','Uchcharan','Shabd-bhed','Arth no.','Hindi','English','Udaharan (Santali)','Udaharan ka anuvad','Sambandhit shabd','Devanagari','Srot'];
 const hasMeaning=r=>['Shabd-bhed','Hindi','English','Udaharan (Santali)','Udaharan ka anuvad'].some(c=>(r[c]||'').trim());
 const EPR={get dv(){return this._dv||(this._dv=deva(this.w))},set dv(v){this._dv=v}};
 function build(){entries={};order=[];AIX=null;HIX=null;ROWS=ROWS.filter(r=>(r['Shabd']||'').trim()&&hasMeaning(r));
   ROWS.forEach((r,i)=>{const g=n=>(r[n]||'').trim();const w=g('Shabd');if(!w)return;const k=key(w);
     if(!entries[k]){entries[k]=Object.assign(Object.create(EPR),{w,_dv:g('Devanagari'),ipa:g('Uchcharan'),rel:g('Sambandhit shabd'),pos:{},rows:[]});order.push(k)}
-    const e=entries[k];e.rows.push(i);if(!e.ipa)e.ipa=g('Uchcharan');if(!e.rel)e.rel=g('Sambandhit shabd');if(g('Devanagari'))e.dv=g('Devanagari');
+    const e=entries[k];e.rows.push(i);if(!e.ipa)e.ipa=g('Uchcharan');if(!e.rel)e.rel=g('Sambandhit shabd');if(g('Devanagari'))e.dv=g('Devanagari');{const sr=g('Srot');if(sr&&(e.src!=='Sunita'))e.src=sr}
     const p=g('Shabd-bhed');(e.pos[p]=e.pos[p]||[]).push({i,n:+g('Arth no.')||1,hi:g('Hindi'),en:g('English'),ex:g('Udaharan (Santali)'),tr:g('Udaharan ka anuvad')})});
   window.added=[];for(let i=ROWS.length-1;i>=0&&window.added.length<16;i--){const k=key(ROWS[i]['Shabd']||'');if(entries[k]&&!window.added.includes(k))window.added.push(k)}
   order.sort(new Intl.Collator().compare);
@@ -1225,9 +1225,13 @@ const ed=(i,f,v,cls='')=>EDIT?`<span class="ed ${cls}" contenteditable="true" da
 let ENIPA=null;fetch('en_ipa.json').then(r=>r.json()).then(j=>{ENIPA=j;if(/^#\/word\//.test(location.hash)&&typeof entries!=="undefined"&&entries&&Object.keys(entries).length)route()}).catch(()=>{});
 function enIpaHTML(en){en=(en||'').trim();if(!ENIPA||!en)return'<span class="na">—</span>';let g=en.split(/[,;\/(\[:]/)[0].trim().toLowerCase().replace(/[.!?]+$/,'').replace(/^(to|a|an|the)\s+/,'');const ws=g.match(/[a-z]+(?:'[a-z]+)?/g);if(!ws||ws.length>4||!ws.every(w=>ENIPA[w]))return'<span class="na">—</span>';const ip='/'+ws.map(w=>ENIPA[w]).join(' ')+'/';const full=en.toLowerCase().replace(/[.!?]+$/,'').replace(/^(to|a|an|the)\s+/,'');return (full===g?'':`<span class="lb">${esc(g)}</span> `)+`<span class="eip">${esc(ip)}</span>`}
 function exLink(t,self){return esc(t).replace(/[A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’]+/g,w=>{const k=key(w.replace(/’/g,"'"));const k2=entries[k]?k:entries[k.replace(/'$/,'')]?k.replace(/'$/,''):null;return k2&&k2!==self?`<a class="swd" href="#/word/${encodeURIComponent(k2)}" title="${esc(gloss(entries[k2]).slice(0,60))}">${w}</a>`:w})}
+const SRC={Bodding:['*','#1f5fae','Bodding'],Prasanta:['**','#7b3fb0','Prasanta Hembram (CC0)'],Sunita:['***','#1e8a4c','मेरा (Sunita)']};
+function srcCount(){const c={Bodding:0,Prasanta:0,Sunita:0};for(const k of order){const s=entries[k].src;if(c[s]!=null)c[s]++}return c}
+function srcBadge(e){const c=srcCount(),lg=Object.keys(SRC).map(x=>`<span style="color:${SRC[x][1]};font-weight:700">${SRC[x][0]}</span> ${SRC[x][2]}: ${c[x]}`).join(' · ');const t=SRC[e.src];
+ return `<div class="srcb" style="margin:4px 0 8px;font-size:13px;color:#41506e">${t?`<span style="display:inline-block;background:${t[1]};color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;margin-right:8px">${t[0]} ${t[2]}</span>`:''}<span style="opacity:.8">${lg}</span></div>`}
 function entryHTML(k){const e=entries[k];if(!e)return`<div class="card"><p class="empty">यह शब्द अभी शब्दकोश में नहीं है।</p></div>`;
   let h=`<div class="card"><div class="crumb"><a href="#/">Home</a> › ${esc(cap(e.w))}</div>
-  <h1 class="hw"${EDIT?` contenteditable="true" data-word="${esc(k)}"`:''}>${esc(EDIT?e.w:cap(e.w))}</h1>
+  <h1 class="hw"${EDIT?` contenteditable="true" data-word="${esc(k)}"`:''}>${esc(EDIT?e.w:cap(e.w))}</h1>${srcBadge(e)}
   <div class="dvh"><span${EDIT?` contenteditable="true" data-dv="${esc(k)}"`:''}>${esc(e.dv)}</span>${!EDIT&&e.w?`<span class="dvr">(${esc(cap(e.w))})</span>`:''}</div>${picHTML(k)}
   ${e.ipa?`<div class="meta">उच्चारण: /${esc(e.ipa)}/</div>`:''}
   <div class="tabs"><span>अर्थ और प्रयोग</span></div>
@@ -1581,12 +1585,12 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(EDIT&&t.closest('[contenteditable="true"]')&&t.closest('a'))e.preventDefault();
 },true);
 document.addEventListener('focusout',e=>{const el=e.target;if(!EDIT||!el.isContentEditable)return;const v=el.innerText.trim();
-  if(el.dataset.i!=null){const r=ROWS[+el.dataset.i];if(r&&r[el.dataset.f]!==v){r[el.dataset.f]=v;saveDraft();build()}}
-  else if(el.dataset.word){const e2=entries[el.dataset.word];if(v&&v!==e2.w){e2.rows.forEach(i=>ROWS[i]['Shabd']=v);saveDraft();build();location.hash='#/word/'+encodeURIComponent(key(v))}}
-  else if(el.dataset.dv){const e2=entries[el.dataset.dv];if(v!==e2.dv){e2.rows.forEach(i=>ROWS[i]['Devanagari']=v);saveDraft();build()}}
+  if(el.dataset.i!=null){const r=ROWS[+el.dataset.i];if(r&&r[el.dataset.f]!==v){r[el.dataset.f]=v;r.Srot='Sunita';saveDraft();build()}}
+  else if(el.dataset.word){const e2=entries[el.dataset.word];if(v&&v!==e2.w){e2.rows.forEach(i=>{ROWS[i]['Shabd']=v;ROWS[i].Srot='Sunita'});saveDraft();build();location.hash='#/word/'+encodeURIComponent(key(v))}}
+  else if(el.dataset.dv){const e2=entries[el.dataset.dv];if(v!==e2.dv){e2.rows.forEach(i=>{ROWS[i]['Devanagari']=v;ROWS[i].Srot='Sunita'});saveDraft();build()}}
   else if(el.dataset.pg){const k='pg_'+el.dataset.pg;TEXTS[k]=el.innerHTML;const d=JSON.parse(localStorage.getItem('ss_texts_draft')||'{}');d[k]=el.innerHTML;localStorage.setItem('ss_texts_draft',JSON.stringify(d));adminBar()}
   else if(el.dataset.t){TEXTS[el.dataset.t]=el.innerHTML;const d=JSON.parse(localStorage.getItem('ss_texts_draft')||'{}');d[el.dataset.t]=el.innerHTML;localStorage.setItem('ss_texts_draft',JSON.stringify(d));adminBar()}});
-document.addEventListener('change',e=>{if(e.target.classList.contains('possel')){ROWS[+e.target.dataset.i]['Shabd-bhed']=e.target.value;saveDraft();build()}});
+document.addEventListener('change',e=>{if(e.target.classList.contains('possel')){ROWS[+e.target.dataset.i]['Shabd-bhed']=e.target.value;ROWS[+e.target.dataset.i].Srot='Sunita';saveDraft();build()}});
 document.addEventListener('keydown',e=>{if(EDIT&&e.key==='Enter'&&e.target.isContentEditable&&!e.target.closest('[data-pg]')&&!e.shiftKey){e.preventDefault();e.target.blur()}});
 async function ghFetch(u,o,tries=3){let last;for(let n=0;n<tries;n++){try{return await fetch(u,o)}catch(e){last=e;await new Promise(r=>setTimeout(r,1200*(n+1)))}}
  throw new Error('GitHub से कनेक्ट नहीं हो पाया। इंटरनेट/मोबाइल डेटा बदलकर देखें, या ad-blocker/Brave shield बंद करें। ('+(last&&last.message)+')')}
@@ -1894,7 +1898,7 @@ function openEntry(k,o={}){closeModal();const e=k&&entries[k];const rows=(e?e.ro
  const msg=(t,ok)=>{const x=m.querySelector('#aemsg');x.className='aemsg on'+(ok?' ok':'');x.textContent=t};
  const need=()=>{if(isAdmin())return true;msg('सेव करने के लिए पहले Admin लॉगिन कीजिए (dulartolashinfo@gmail.com)। लॉगिन के बाद फिर से बटन दबाइए।');openLogin();return false};
  const collect=()=>{const M={};m.querySelectorAll('[data-m]').forEach(i=>M[i.dataset.m]=i.value.trim());
-  return [...m.querySelectorAll('.aes')].map(d=>{const r={};COLS.forEach(c=>r[c]='');Object.assign(r,M);d.querySelectorAll('[data-c]').forEach(i=>r[i.dataset.c]=i.value.trim());return r}).filter(r=>r.Hindi||r.English||r['Udaharan (Santali)']||r['Shabd-bhed'])};
+  return [...m.querySelectorAll('.aes')].map(d=>{const r={};COLS.forEach(c=>r[c]='');Object.assign(r,M);d.querySelectorAll('[data-c]').forEach(i=>r[i.dataset.c]=i.value.trim());r.Srot='Sunita';return r}).filter(r=>r.Hindi||r.English||r['Udaharan (Santali)']||r['Shabd-bhed'])};
  const apply=()=>{const nr=collect();if(!nr.length){msg('कम से कम एक अर्थ (हिन्दी या अंग्रेज़ी) भरिए।');return null}if(!nr[0].Shabd){msg('शब्द भरिए।');return null}
   const nk=key(nr[0].Shabd);if(nk!==k&&entries[nk]&&!confirm(`"${nr[0].Shabd}" पहले से है। इन अर्थों को उसमें जोड़ दें?`))return null;
   let pos=ROWS.length;if(e){const idx=[...e.rows].sort((a,b)=>b-a);pos=Math.min(...idx);idx.forEach(i=>ROWS.splice(i,1))}
@@ -2429,7 +2433,7 @@ XB.import=()=>{if(!isAdmin())return;const ta=$('#impta'),o=$('#impo');
    const same=e&&e.rows.some(i=>{const y=ROWS[i];return norm(y.Hindi)===norm(x.Hindi)&&norm(y.English)===norm(x.English)});(same?dup:nw).push(x)});IMP=nw;
   o.innerHTML=`<div class="fstat"><div><b>${nw.length}</b><small>नए</small></div><div><b>${dup.length}</b><small>पहले से हैं (छोड़े)</small></div><div><b>${bad.length}</b><small>अधूरे (छोड़े)</small></div></div>
   ${nw.length?`<div class="hil">${nw.slice(0,60).map(x=>`<div class="hir"><b>${esc(x.Shabd)}</b><span>${esc(x.Hindi||x.English)}${entries[key(x.Shabd)]?' <i>(नया अर्थ)</i>':''}</span></div>`).join('')}</div>${nw.length>60?`<p class="xsub">…और ${nw.length-60}</p>`:''}<div class="xact"><button class="xbtn" id="impgo">✓ ${nw.length} जोड़ें और लाइव करें</button></div><p id="impm" class="aemsg"></p>`:''}`;
-  const g=$('#impgo');if(g)g.onclick=async()=>{g.disabled=true;IMP.forEach(x=>ROWS.push(x));saveDraft();build();const m=$('#impm');await liveSave((t,ok)=>{m.className='aemsg on'+(ok?' ok':'');m.textContent=t});IMP=null}}};
+  const g=$('#impgo');if(g)g.onclick=async()=>{g.disabled=true;IMP.forEach(x=>{x.Srot='Sunita';ROWS.push(x)});saveDraft();build();const m=$('#impm');await liveSave((t,ok)=>{m.className='aemsg on'+(ok?' ok':'');m.textContent=t});IMP=null}}};
 XR.dups=()=>{if(!isAdmin())return XR.admintools();const sk=k=>norm(k).normalize('NFD').replace(/[\u0300-\u036f'’ʼ\-\s]/g,'').replace(/ń/g,'n');const G=new Map();order.forEach(k=>{const s=sk(k);if(!G.has(s))G.set(s,[]);G.get(s).push(k)});
  const D=[...G.values()].filter(a=>a.length>1).sort((a,b)=>b.length-a.length);
  return `<div class="card">${crumb('<a href="#/admintools">Admin टूल</a> › Duplicates')}<h2 class="dm xh">👯 एक जैसे शब्द <small>${D.length} समूह</small></h2><p class="xsub">ये शब्द सिर्फ़ चिह्न (ʼ, ̃, ạ, ă) या स्पेस से अलग हैं। हो सकता है ये एक ही शब्द की अलग spelling हों, या अलग शब्द। जाँचकर ज़रूरत हो तो एडिट कीजिए।</p>
@@ -3543,7 +3547,8 @@ async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
 const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
-const APPV={v:'v151',date:'2027-01-02',log:[
+const APPV={v:'v152',date:'2027-01-02',log:[
+['v152','2027-01-02','हर शब्द पर स्रोत निशान: Bodding *, Prasanta **, मेरा ***; Admin से बदला शब्द मेरा'],
 ['v151','2027-01-02','116 शब्द जोड़े, Prasanta Hembram CC0 सूची से'],
 ['v150','2026-12-20','20 शब्द जोड़े, Bodding पेज 658-659'],
 ['v149','2026-12-20','33 शब्द जोड़े, Bodding पेज 656-657'],
