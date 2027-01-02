@@ -861,6 +861,7 @@ html{-webkit-tap-highlight-color:transparent}
 @media (max-width:900px){.hebtn button,.hebtn .h,.hebtn .e{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}.c3{backdrop-filter:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.sgal{display:inline-block;margin-right:8px;padding:4px 16px;border-radius:999px;color:#fff;font-weight:700;letter-spacing:.3px;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.55) 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.5) 0 1px,transparent 2px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.45) 0 1px,transparent 2px),linear-gradient(120deg,#1b1464,#6a1b9a,#c2185b,#ff8f00,#00897b,#1565c0);background-size:auto,auto,auto,300% 300%;animation:sgal 8s ease infinite;box-shadow:0 0 10px rgba(156,39,176,.55);text-shadow:0 0 6px rgba(255,255,255,.7)}@keyframes sgal{0%,100%{background-position:0 0,0 0,0 0,0% 50%}50%{background-position:0 0,0 0,0 0,100% 50%}}
 </style>
 <style>
 .ddw{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.ddb{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}.ddb.rg{background:#fff7ed;color:#9a3412;border-color:#fed7aa}.ddb.lk{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;text-decoration:none}
@@ -1099,7 +1100,7 @@ footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
       <h2 data-t="t1">संताली – हिन्दी – अंग्रेज़ी शब्दकोश</h2>
       <p class="lead" data-t="t2">संताली भाषा के <b id="count">हज़ारों</b> शब्द, उनके हिन्दी और अंग्रेज़ी अर्थ, रोमन और देवनागरी दोनों लिपि में, उच्चारण और उदाहरण के साथ।</p>
       <a class="capsule" href="#/about" data-modal="ss:about"><span class="ci">i</span><span data-t="t9">SantalSabad के बारे में</span><span class="ca">›</span></a>
-      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.52.0</small></span><span class="ca">›</span></button>
+      <button type="button" class="capsule capsub capupd" onclick="openUpd()"><span class="ci">✦</span><span>नया अपडेट <small class="uv rgbv">SSD Ver 001.53.0</small></span><span class="ca">›</span></button>
       <button type="button" class="capsule capsub" onclick="openSub()"><span class="ci">🔔</span><span>ईमेल से अपडेट पाएँ</span><span class="ca">›</span></button>
       <div class="stat" id="stat"></div>
     </div>
@@ -1227,7 +1228,7 @@ function enIpaHTML(en){en=(en||'').trim();if(!ENIPA||!en)return'<span class="na"
 function exLink(t,self){return esc(t).replace(/[A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’]+/g,w=>{const k=key(w.replace(/’/g,"'"));const k2=entries[k]?k:entries[k.replace(/'$/,'')]?k.replace(/'$/,''):null;return k2&&k2!==self?`<a class="swd" href="#/word/${encodeURIComponent(k2)}" title="${esc(gloss(entries[k2]).slice(0,60))}">${w}</a>`:w})}
 const SRC={Bodding:['*','#1f5fae','Bodding'],Prasanta:['**','#7b3fb0','Prasanta Hembram (CC0)'],Sunita:['***','#1e8a4c','मेरा (Sunita)']};
 function srcCount(){const c={Bodding:0,Prasanta:0,Sunita:0};for(const k of order){const s=entries[k].src;if(c[s]!=null)c[s]++}return c}
-function srcBadge(e){const c=srcCount(),lg=Object.keys(SRC).map(x=>`<span style="color:${SRC[x][1]};font-weight:700">${SRC[x][0]}</span> ${SRC[x][2]}: ${c[x]}`).join(' · ');const t=SRC[e.src];
+function srcBadge(e){const c=srcCount(),lg=Object.keys(SRC).map(x=>`<span style="color:${SRC[x][1]};font-weight:700">${SRC[x][0]}</span> ${SRC[x][2]}: ${c[x]}`).join(' · ');const t=SRC[e.src];if(e.src==='Sunita')return `<div class="srcb" style="margin:6px 0 10px;font-size:13px;color:#41506e"><span class="sgal">★★★ मेरा (Sunita) <b>[BY BT&amp;E]</b> · ${c.Sunita} शब्द</span><span style="opacity:.8">${lg}</span></div>`;
  return `<div class="srcb" style="margin:4px 0 8px;font-size:13px;color:#41506e">${t?`<span style="display:inline-block;background:${t[1]};color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;margin-right:8px">${t[0]} ${t[2]}</span>`:''}<span style="opacity:.8">${lg}</span></div>`}
 function entryHTML(k){const e=entries[k];if(!e)return`<div class="card"><p class="empty">यह शब्द अभी शब्दकोश में नहीं है।</p></div>`;
   let h=`<div class="card"><div class="crumb"><a href="#/">Home</a> › ${esc(cap(e.w))}</div>
@@ -3547,7 +3548,8 @@ async function subCall(d){const r=await fetch(SUB_URL(),{method:'POST',headers:{
 function subClose(){const m=document.getElementById('subm');if(m)m.remove()}
 function subBox(html){subClose();const m=document.createElement('div');m.id='subm';m.innerHTML='<div class="bx">'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-sx]'))subClose()});document.body.appendChild(m);return m}
 const SSDV=v=>{const n=parseInt(String(v).replace(/\D/g,''))||0;return 'SSD Ver '+String(Math.floor(n/100)).padStart(3,'0')+'.'+String(n%100).padStart(2,'0')+'.0'};
-const APPV={v:'v152',date:'2027-01-02',log:[
+const APPV={v:'v153',date:'2027-01-02',log:[
+['v153','2027-01-02','मेरे शब्दों पर रंगीन गैलेक्सी कैप्सूल ★★★ [BY BT&E] शब्द-गिनती के साथ'],
 ['v152','2027-01-02','हर शब्द पर स्रोत निशान: Bodding *, Prasanta **, मेरा ***; Admin से बदला शब्द मेरा'],
 ['v151','2027-01-02','116 शब्द जोड़े, Prasanta Hembram CC0 सूची से'],
 ['v150','2026-12-20','20 शब्द जोड़े, Bodding पेज 658-659'],
